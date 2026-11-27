@@ -14,6 +14,7 @@ $QualityModeScript = if (Test-Path -LiteralPath $LocalQualityMode -PathType Leaf
 
 $Text = $Brief.Trim()
 $Lower = $Text.ToLowerInvariant()
+$IsGod = $Text -match '\AGOD[ \t]+MODE(?:[ \t]*:|[ \t]*(?:\r?\n|\z))'
 
 $TurboPatterns = @(
     '(^|\s)turbo(\s|$)',
@@ -98,6 +99,31 @@ if (Test-Path -LiteralPath $QualityModeScript -PathType Leaf) {
     }
 }
 
+$RecommendGod = -not $IsGod -and [string]$Quality.quality_mode -eq "critical"
+if ($IsGod) {
+    $Mode = "god"
+    $Critical = if (Test-Path -LiteralPath $QualityModeScript -PathType Leaf) {
+        & $QualityModeScript -QualityMode "critical" -Json | ConvertFrom-Json
+    } else {
+        [pscustomobject]@{
+            budget = "deep"
+            max_capabilities = 32
+            validation_gates = @("status-check", "doctor-if-system-change", "tests-build-lint", "security-risk-review", "rollback-review", "multi-pass-review")
+            group_policy = "allow_group_3_for_high_risk_evidence"
+        }
+    }
+    $Budget = if ($IsTurbo) { "turbo" } else { $Critical.budget }
+    $MaxCapabilities = if ($IsTurbo) { 48 } else { $Critical.max_capabilities }
+    if (-not $IsTurbo) { $Quality.group_policy = $Critical.group_policy }
+    $Quality.quality_mode = "critical"
+    $GodGates = @($Critical.validation_gates) + @(
+        "baseline", "root-cause", "red-green", "scope", "contract",
+        "independent-review", "verified-evidence", "publication-approval"
+    )
+    if ($IsTurbo) { $GodGates += @($Quality.validation_gates) }
+    $Quality.validation_gates = @($GodGates | Select-Object -Unique)
+}
+
 $Result = [ordered]@{
     name = "Srednoff OS mode router"
     version = "v2.1.2"
@@ -106,9 +132,11 @@ $Result = [ordered]@{
     budget = $Budget
     max_capabilities = $MaxCapabilities
     turbo = $IsTurbo
+    god_mode = $IsGod
+    recommend_god_mode = $RecommendGod
     validation_gates = @($Quality.validation_gates)
     group_policy = [string]$Quality.group_policy
-    reason = if ($IsTurbo) { "explicit TURBO trigger" } elseif ($IsDeep) { "high-value/deep-work trigger without TURBO" } else { "normal scoped work" }
+    reason = if ($IsGod) { "explicit GOD MODE command" } elseif ($IsTurbo) { "explicit TURBO trigger" } elseif ($IsDeep) { "high-value/deep-work trigger without TURBO" } else { "normal scoped work" }
     safety = [ordered]@{
         destructive_confirmation_required = $true
         paid_confirmation_required = $true

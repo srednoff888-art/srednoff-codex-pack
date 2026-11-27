@@ -2,6 +2,8 @@
 
 ExecPlan — это living document, который позволяет Codex вести большую задачу от исследования до production-ready результата.
 
+Active Principal Engineering work: [checkpoint state and evidence](../PRINCIPAL_ENGINEERING_UPGRADE_REPORT.md).
+
 Используй ExecPlan, когда задача:
 
 - занимает больше 30 минут;

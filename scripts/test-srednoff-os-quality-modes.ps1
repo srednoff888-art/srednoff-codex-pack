@@ -51,4 +51,27 @@ foreach ($Fixture in $Fixtures) {
     $Passed++
 }
 
-Write-Output "Srednoff OS quality mode evals passed: $Passed/$($Fixtures.Count)"
+$God = & $ModeRouter -Brief "GOD MODE: inspect" -Json | ConvertFrom-Json
+if ($God.mode -ne "god" -or $God.budget -ne "deep" -or $God.turbo -or
+    $God.validation_gates -notcontains "independent-review" -or
+    $God.validation_gates -notcontains "security-risk-review" -or
+    $God.validation_gates -notcontains "rollback-review" -or
+    -not $God.safety.production_confirmation_required) {
+    throw "Explicit GOD MODE did not preserve budget and safety gates"
+}
+$Combined = & $ModeRouter -Brief "GOD MODE: TURBO" -Json | ConvertFrom-Json
+if ($Combined.mode -ne "god" -or -not $Combined.turbo -or $Combined.budget -ne "turbo" -or
+    $Combined.validation_gates -notcontains "rollback-review") {
+    throw "GOD MODE and TURBO must compose"
+}
+foreach ($Mention in @('Document GOD MODE usage', '> GOD MODE: change', 'GOD MODE handbook')) {
+    $Passive = & $ModeRouter -Brief $Mention -Json | ConvertFrom-Json
+    if ($Passive.god_mode) { throw "Passive mention activated GOD MODE: $Mention" }
+}
+$DomainRouter = Join-Path $Root "scripts\srednoff-os-domain-router.ps1"
+$Domain = & $DomainRouter -ProjectPath $Root -Brief "GOD MODE: audit" -Json | ConvertFrom-Json
+if (-not $Domain.god_mode -or $Domain.skill_packs -notcontains "staff-debugger-agent" -or
+    $Domain.validation_gates -notcontains "red-green") {
+    throw "Domain router lost GOD MODE selection or gates"
+}
+Write-Output "Srednoff OS quality mode evals passed: $Passed/$($Fixtures.Count); GOD MODE routing passed"

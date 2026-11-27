@@ -154,13 +154,18 @@ if ($DomainList -contains "programming") {
     $ValidationGates += "code-review"
 }
 
-if ($Mode.mode -eq "turbo") {
+if ($Mode.mode -eq "turbo" -or ($Mode.god_mode -and $Mode.turbo)) {
     $SkillPacks += "turbo-mode-controller"
     $SkillPacks += "turbo-source-benchmark"
     $SkillPacks += "turbo-multi-agent-review"
     $SkillPacks += "turbo-validation-gate"
     $ValidationGates += "multi-agent-critique"
     $ValidationGates += "top-solutions-matrix"
+}
+
+if ($Mode.god_mode) {
+    $SkillPacks += @("staff-debugger-agent", "test-driven-development", "principal-code-reviewer-agent")
+    $ValidationGates += @($Mode.validation_gates)
 }
 
 $Registry = @()
@@ -178,6 +183,8 @@ $Result = [ordered]@{
     project = Resolve-PathOrLiteral -Path $ProjectPath
     mode = $Mode.mode
     turbo = [bool]$Mode.turbo
+    god_mode = [bool]$Mode.god_mode
+    recommend_god_mode = [bool]$Mode.recommend_god_mode
     budget = $Mode.budget
     max_capabilities = $Mode.max_capabilities
     domains = @($DomainList)
