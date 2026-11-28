@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-11-28",
+  "components": [
+    {
+      "repository": "obra/superpowers",
+      "revision": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "path": "skills/systematic-debugging/SKILL.md",
+      "sha256": "51c6435d98c83c42c96ba7c35725a0b2c376cd487fb1a4e6bd0ddbe7e33ef202",
+      "license": "MIT",
+      "canonical_skill": "staff-debugger-agent",
+      "decision": "ADAPT"
+    },
+    {
+      "repository": "obra/superpowers",
+      "revision": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "path": "skills/verification-before-completion/SKILL.md",
+      "sha256": "2befe7fc55bcadaa3d97dd9e8efeb633d2561c0ebe74c5a8b17c4d9e7e4520b3",
+      "license": "MIT",
+      "canonical_skill": "test-driven-development",
+      "decision": "ADAPT"
+    },
+    {
+      "repository": "samber/cc-skills-golang",
+      "revision": "d68d80aec298e1b74b37c2a472c002b5217248b3",
+      "path": "skills/golang-concurrency/SKILL.md",
+      "sha256": "b56255b765a50c1052c5d71cd60ddb1c2ef643ce3b447aa195ba81f31d10bd1c",
+      "license": "MIT",
+      "canonical_skill": "staff-debugger-agent",
+      "decision": "ADAPT"
+    },
+    {
+      "repository": "samber/cc-skills-golang",
+      "revision": "d68d80aec298e1b74b37c2a472c002b5217248b3",
+      "path": "skills/golang-testing/SKILL.md",
+      "sha256": "55eea3ed4536df0c95fc1247382d3027d45b1d1af0a94fc9de653debae5df0f2",
+      "license": "MIT",
+      "canonical_skill": "test-driven-development",
+      "decision": "ADAPT"
+    },
+    {
+      "repository": "getsentry/skills",
+      "revision": "a582c51ee29d0f35e6ac321340796f77d43da733",
+      "path": "skills/code-review/SKILL.md",
+      "sha256": "ec5fc8855cb4648b4f2c79b608f8c8824a2da6a683330524c4d6283e4a3954c4",
+      "license": "Apache-2.0",
+      "canonical_skill": "principal-code-reviewer-agent",
+      "decision": "REFERENCE_ONLY"
+    },
+    {
+      "repository": "trailofbits/skills",
+      "revision": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/differential-review/skills/differential-review/SKILL.md",
+      "sha256": "f9af6a8193fc1a9f8ca3c54bb8d19095a5f20c9472ca6d014488bbde50b67da0",
+      "license": "CC-BY-SA-4.0",
+      "canonical_skill": "principal-code-reviewer-agent",
+      "decision": "REFERENCE_ONLY"
+    },
+    {
+      "repository": "trailofbits/skills",
+      "revision": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "path": "plugins/second-opinion/skills/second-opinion/SKILL.md",
+      "sha256": "e274353992ba838ff006322565479dc1fb16adde917765fa271397c2770254e9",
+      "license": "CC-BY-SA-4.0",
+      "canonical_skill": "principal-code-reviewer-agent",
+      "decision": "REFERENCE_ONLY"
+    },
+    {
+      "repository": "openai/skills",
+      "revision": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/gh-fix-ci/SKILL.md",
+      "sha256": "7b326b4a2f0f5f85122144628ec02077e48841e0e0e82efce88b3415bcfb7c26",
+      "license": "Apache-2.0 component",
+      "canonical_skill": "pr-review-response-agent",
+      "decision": "ADAPT"
+    },
+    {
+      "repository": "openai/skills",
+      "revision": "49f948faa9258a0c61caceaf225e179651397431",
+      "path": "skills/.curated/gh-address-comments/SKILL.md",
+      "sha256": "77389eefd3fb6584210668ca8e43f4b8de87e7722ddd953474bc9e24cdfaaedd",
+      "license": "not yet verified",
+      "canonical_skill": "pr-review-response-agent",
+      "decision": "REFERENCE_ONLY"
+    },
+    {
+      "repository": "wshobson/agents",
+      "revision": "c96b5f6552dba32e4492307493ee613581430715",
+      "path": "plugins/python-development/skills/async-python-patterns/SKILL.md",
+      "sha256": "c2da0b41953cda62a960d37126c0a5cb387b8f8b0093e3f71cc1c78455cb815a",
+      "license": "MIT repository",
+      "canonical_skill": "staff-debugger-agent",
+      "decision": "REFERENCE_ONLY"
+    },
+    {
+      "repository": "wshobson/agents",
+      "revision": "c96b5f6552dba32e4492307493ee613581430715",
+      "path": "plugins/systems-programming/skills/rust-async-patterns/SKILL.md",
+      "sha256": "8e9a951c21bb1ee671dd2e7391b193e8e3d362b95ef29c470915837d73bf87df",
+      "license": "MIT repository",
+      "canonical_skill": "staff-debugger-agent",
+      "decision": "REFERENCE_ONLY"
+    },
+    {
+      "repository": "anthropics/skills",
+      "revision": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "path": "skills/mcp-builder/SKILL.md",
+      "sha256": "b483b56d6673134497e45489c317f26ae0f1429c194db0297e43073e17e6748c",
+      "license": "Apache-2.0 component",
+      "canonical_skill": "source-first-api-verifier",
+      "decision": "REFERENCE_ONLY"
+    },
+    {
+      "repository": "modelcontextprotocol/modelcontextprotocol",
+      "revision": "fdc75bd0668db05f5b43e4fc76c2e5aa54296a42",
+      "path": "docs/specification/2025-11-25/basic/lifecycle.mdx",
+      "sha256": "45a6e8b7fb8c96e7b9ba1b0a3c727e8451c1e55bf56bb62f3ab63fddc365b919",
+      "license": "repository mixed; docs not redistributed",
+      "canonical_skill": "source-first-api-verifier",
+      "decision": "REFERENCE_ONLY"
+    }
+  ]
+}

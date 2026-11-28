@@ -134,3 +134,47 @@ contracts or negative examples, not the complete upstream implementations.
 - Selector smoke with deep/max 6 selected the intended staff debugger and
   cross-language gate. Bounded native profile selected 6 of max 8 skills
   (7,221 characters of SKILL.md bodies; no token or ROI claim).
+
+## Upstream-first continuation
+
+Five existing skills now select focused, pinned upstream methodologies.
+The [upstream inventory](UPSTREAM_ENGINEERING_RESEARCH.md) and
+[file lock](registry/UPSTREAM_SKILLS_LOCK.json) distinguish full path review
+from repository-level discovery; no duplicate skill, external reviewer or
+third-party installer was activated. The existing GOD MODE router adds
+MCP and CI workflows only when relevant. The optional tool planner detects
+manifest-scoped commands without running them.
+
+The Python oracle now requires a pinned local Linux Docker image, keeps
+expected values outside candidate execution, and does not fall back to a
+host process evaluating source. The [benchmark evidence](ENGINEERING_BENCHMARK_REPORT.md)
+records what was verified. A separate agent-side boundary is still required
+for blind comparisons. No Docker daemon or WSL distro was available here.
+
+Independent review identified three priority issues: agent-side environment
+exposure, candidate file validation races, and incorrect attribution of
+runtime failures. The pilot now uses an environment allowlist, prohibits
+local candidate execution in its instructions, requires Linux descriptor-
+relative reads, and records runtime failures as BLOCKED rather than scored
+candidate defects. Host/agent isolation remains unverified; the pilot stays
+non-publishable. Also added missing-file and input-immutability contract
+checks and lock-to-skill-link coverage; updated the pilot commands.
+
+Local validation: Windows clean-install suite, benchmark regressions,
+selector, quality modes, upstream lock and generated catalog freshness.
+A disposable project initialized from `7f13d71` applied 15 file updates,
+preserved both generated profile caches, and passed the installed
+upstream lock validator. No global installation changed.
+
+- Final local Python suites: 73 application tests passed / 1 Unix-only skip;
+  25 benchmark tests passed / 2 Linux-or-Docker skips.
+- Re-fetched pinned GitHub file bytes and independently matched SHA-256 for
+  13/13 components. Final doctor: 49 OK, 0 FAIL, 1 unchanged old-session
+  warning; selector 61/61, security fixtures 18/18, quality modes 5/5 and
+  conditional GOD MODE passed.
+- TypeScript MCP async brief: 6 selected skill entrypoints of max 8,
+  including the protocol verifier, debugger and TDD; 12,688 entrypoint
+  characters. This is not measured model context or token savings.
+- Release evidence is still incomplete: no verified live Docker boundary,
+  isolated agent-side runtime, historical PostHog build, or live provider
+  comparison. No release or remote changes were authorized in this phase.

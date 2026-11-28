@@ -1092,6 +1092,8 @@ PRINCIPAL_BRIEF_ALIASES = (
     ("production-review", ("blast-radius analysis",)),
     ("api-contract-test-generator", ("backward-compatibility guardian",)),
     ("cross-language-test-gate", ("cross-sdk parity",)),
+    ("source-first-api-verifier", ("mcp protocol conformance", "mcp async lifecycle")),
+    ("pr-review-response-agent", ("mcp ci diagnosis", "github checks diagnosis", "review thread resolution")),
 )
 
 

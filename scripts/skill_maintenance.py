@@ -20,6 +20,45 @@ def canonical_hash(path: Path) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def upstream_lock(lock: dict, skills: Path) -> dict:
+    if type(lock["schema_version"]) is not int or lock["schema_version"] != 1:
+        raise ValueError("unsupported upstream lock version")
+    date.fromisoformat(lock["checked_on"])
+    allowed = {"ADAPT", "REFERENCE_ONLY"}
+    known = {item["name"]: Path(item["path"]) for item in index(skills)}
+    canonical = {"staff-debugger-agent", "test-driven-development", "principal-code-reviewer-agent",
+                 "source-first-api-verifier", "pr-review-response-agent"}
+    identities = set()
+    for item in lock["components"]:
+        repo, revision, path = item["repository"], item["revision"], item["path"]
+        if not (re.fullmatch(r"[\w.-]+/[\w.-]+", repo, re.ASCII)
+                and all(part not in {".", ".."} for part in repo.split("/"))
+                and re.fullmatch(r"[a-f0-9]{40}", revision)
+                and re.fullmatch(r"[a-f0-9]{64}", item["sha256"])
+                and re.fullmatch(r"[A-Za-z0-9_./-]+", path)
+                and all(part not in {"", ".", ".."} for part in path.split("/"))):
+            raise ValueError("invalid immutable component identity")
+        key = (item["canonical_skill"], repo, revision, path)
+        if key in identities:
+            raise ValueError("duplicate upstream component")
+        if item["canonical_skill"] not in known or item["decision"] not in allowed:
+            raise ValueError("invalid canonical mapping or redistribution decision")
+        if not item["license"].strip() or (item["decision"] == "ADAPT"
+                                          and item["license"] not in {"MIT", "Apache-2.0 component"}):
+            raise ValueError("missing or unapproved workflow adaptation license")
+        identities.add(key)
+    linked = set()
+    for name in canonical:
+        _, body = metadata(known[name] / "SKILL.md")
+        for repo, revision, path in re.findall(
+                r"https://github\.com/([\w.-]+/[\w.-]+)/blob/([a-f0-9]{40})/([A-Za-z0-9_./-]+)", body):
+            linked.add((name, repo, revision, path))
+    if not identities or identities != linked:
+        raise ValueError("upstream lock differs from pinned links in canonical skill bodies")
+    return {"status": "PASS", "components": len(identities),
+            "scope": "offline identity/mapping validation; remote bytes not queried"}
+
+
 def inventory(skills: Path, source_set: dict, checked_on: str) -> dict:
     date.fromisoformat(checked_on)
     known = {item["id"] for item in source_set["sources"]}
@@ -105,7 +144,8 @@ def upstream_drift(baseline: dict, current: dict) -> dict:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=["inventory", "discovery", "drift"])
+    parser.add_argument("action", choices=["inventory", "discovery", "drift", "upstream-lock"])
+    parser.add_argument("--upstream-lock", type=Path, default=ROOT / "registry/UPSTREAM_SKILLS_LOCK.json")
     parser.add_argument("--skills-root", type=Path, default=SKILLS)
     parser.add_argument("--sources", type=Path, default=DATA / "maintenance-sources.json")
     parser.add_argument("--checked-on", default="2026-11-16")
@@ -122,6 +162,8 @@ def main() -> int:
             if not args.root:
                 raise ValueError("discovery requires at least one explicit --root")
             result = discovery(args.root, args.include_paths)
+        elif args.action == "upstream-lock":
+            result = upstream_lock(json.loads(args.upstream_lock.read_text(encoding="utf-8")), args.skills_root)
         else:
             if not args.current:
                 raise ValueError("drift requires --current")
@@ -138,7 +180,7 @@ def main() -> int:
             return 1
         print(f"skill maintenance {args.action}: OK")
         return 0
-    except (ValueError, OSError) as exc:
+    except (ValueError, OSError, KeyError, TypeError, AttributeError) as exc:
         print(f"skill maintenance: FAIL: {exc}")
         return 1
 

@@ -80,4 +80,10 @@ if ($ContractDomain.skill_packs -notcontains "api-contract-test-generator" -or
     $Domain.skill_packs -contains "api-contract-test-generator") {
     throw "GOD MODE contract skills must remain conditional"
 }
+$UpstreamDomain = & $DomainRouter -ProjectPath $Root -Brief "GOD MODE: MCP CI diagnosis" -Json | ConvertFrom-Json
+if ($UpstreamDomain.skill_packs -notcontains "source-first-api-verifier" -or
+    $UpstreamDomain.skill_packs -notcontains "pr-review-response-agent" -or
+    $Domain.skill_packs -contains "pr-review-response-agent") {
+    throw "Upstream engineering routes must remain conditional"
+}
 Write-Output "Srednoff OS quality mode evals passed: $Passed/$($Fixtures.Count); GOD MODE routing passed"

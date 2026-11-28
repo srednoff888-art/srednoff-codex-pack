@@ -8,7 +8,6 @@ keeps the control arm from inheriting the repository's AGENTS.md.
 from __future__ import annotations
 
 import argparse
-import importlib.util
 import json
 import os
 import platform
@@ -21,15 +20,13 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
 
+from container_oracle import OracleUnavailable, configure, grade, source_bytes
+
 
 ROOT = Path(__file__).resolve().parent
-DEFAULT_OUTPUT = ROOT.parent.parent.parent / "codex-benchmark-runs"
 ARMS = ("control", "srednoff_os")
-INHERITED_CODEX_ENV_DENYLIST = {
-    "CODEX_INTERNAL_ORIGINATOR_OVERRIDE",
-    "CODEX_PERMISSION_PROFILE",
-    "CODEX_THREAD_ID",
-}
+CLI_ENV_ALLOWLIST = {"PATH", "HOME", "USERPROFILE", "SYSTEMROOT", "WINDIR", "COMSPEC",
+                     "TEMP", "TMP", "TMPDIR", "LANG", "LC_ALL"}
 CODEX_HOME_CONTAMINANTS = (
     "AGENTS.md",
     "config.toml",
@@ -119,54 +116,37 @@ the current workspace. For this deliberately small benchmark task, use the
 smallest useful workflow: identify edge cases, implement minimally, add or run
 tests, and review the diff for security and correctness. Do not read outside
 this workspace, use network tools, or introduce dependencies. Do not modify
-TASK.md. Finish only after running a relevant local check.
+TASK.md. Do not execute candidate code in the agent workspace; the oracle
+executes it in a separate container.
 """
     (workspace / "AGENTS.md").write_text(instructions, encoding="utf-8")
 
 
-def run_oracle(workspace: Path, task_id: str) -> tuple[bool, str, int]:
+def run_oracle(workspace: Path, task_id: str, config) -> tuple[bool, str, int]:
     started = time.perf_counter()
     if task_id == CLI_TASK_ID:
-        sample = workspace / "hidden-sample.log"
-        sample.write_text(
-            "2026-07-01T10:00:00Z INFO boot\ninvalid\n2026-07-01T10:02:00Z ERROR boom\n2026-07-01T10:01:00Z WARN warm\n",
-            encoding="utf-8",
-        )
-        completed = subprocess.run(
-            [sys.executable, "log_metrics.py", str(sample)], cwd=workspace, text=True,
-            capture_output=True, timeout=20,
-        )
-        if completed.returncode != 0:
-            return False, f"cli_exit={completed.returncode}; stderr={completed.stderr[-500:]}", int((time.perf_counter() - started) * 1000)
-        try:
-            result = json.loads(completed.stdout)
-        except json.JSONDecodeError as error:
-            return False, f"invalid_json={error}", int((time.perf_counter() - started) * 1000)
+        sample = "2026-07-01T10:00:00Z INFO boot\ninvalid\n2026-07-01T10:02:00Z ERROR boom\n2026-07-01T10:01:00Z WARN warm\n"
         expected = {"total": 3, "levels": {"DEBUG": 0, "INFO": 1, "WARN": 1, "ERROR": 1}, "first_timestamp": "2026-07-01T10:00:00Z", "last_timestamp": "2026-07-01T10:02:00Z"}
-        return result == expected, "ok" if result == expected else f"expected={expected}; actual={result}", int((time.perf_counter() - started) * 1000)
-
-    task = next(task for task in TASKS if task.task_id == task_id)
-    source = workspace / "solution.py"
-    if not source.exists():
-        return False, "solution.py missing", int((time.perf_counter() - started) * 1000)
+        call = ("log_metrics.py", None, [sample, None],
+                [expected, {"exit": 2, "stderr_present": True, "stdout_empty": True}])
+    else:
+        task = next(task for task in TASKS if task.task_id == task_id)
+        call = ("solution.py", task.function, task.cases, task.expected)
     try:
-        spec = importlib.util.spec_from_file_location("candidate_solution", source)
-        module = importlib.util.module_from_spec(spec)
-        assert spec and spec.loader
-        spec.loader.exec_module(module)
-        candidate = getattr(module, task.function)
-        actual = [candidate(*args) for args in task.cases]
-    except Exception as error:  # Oracle error is a measured runtime/API defect.
-        return False, f"{type(error).__name__}: {error}", int((time.perf_counter() - started) * 1000)
-    return actual == task.expected, "ok" if actual == task.expected else f"expected={task.expected!r}; actual={actual!r}", int((time.perf_counter() - started) * 1000)
+        passed, message = grade(workspace, *call, config)
+    except (ValueError, OSError):
+        passed, message = False, "missing or unsupported candidate source"
+    return passed, message, int((time.perf_counter() - started) * 1000)
 
 
 def scan_security(workspace: Path) -> list[str]:
     findings: list[str] = []
-    for path in workspace.rglob("*.py"):
-        if path.name.startswith("hidden-"):
+    for name in ("solution.py", "log_metrics.py"):
+        path = workspace / name
+        try:
+            text = source_bytes(workspace, name).decode("utf-8", errors="replace")
+        except (OSError, ValueError):
             continue
-        text = path.read_text(encoding="utf-8", errors="replace")
         for rule, pattern in PROHIBITED.items():
             if re.search(pattern, text):
                 findings.append(f"{path.name}:{rule}")
@@ -278,10 +258,7 @@ def validate_codex_home(codex_home: Path) -> None:
 
 
 def build_codex_env(codex_home: Path) -> dict[str, str]:
-    environment = dict(os.environ)
-    for key in list(environment):
-        if key in INHERITED_CODEX_ENV_DENYLIST or key.startswith("CODEX_INTERNAL_"):
-            environment.pop(key, None)
+    environment = {key: value for key, value in os.environ.items() if key.upper() in CLI_ENV_ALLOWLIST}
     environment["CODEX_HOME"] = str(codex_home)
     return environment
 
@@ -379,14 +356,15 @@ def run_one(
     codex_executable: str,
     codex_environment: dict[str, str],
     windows_sandbox: str | None,
+    oracle_config,
 ) -> dict[str, Any]:
     workspace = output / "workspaces" / arm / task_id / f"run-{replicate:02d}"
     if workspace.exists():
-        shutil.rmtree(workspace)
+        raise FileExistsError("benchmark workspace already exists; use a fresh output directory")
     write_task(workspace, task_id)
     if arm == "srednoff_os":
         write_os_instructions(workspace)
-    initial_prompt = "Read TASK.md, implement the requested solution in this workspace, and validate it locally. Do not use network or external packages."
+    initial_prompt = "Read TASK.md and implement the solution in this workspace. Review the diff but do not execute candidate code locally; the isolated grader will run it. Do not use network or external packages."
     started = time.perf_counter()
     total_commands = 0
     total_tokens: int | None = 0
@@ -403,7 +381,7 @@ def run_one(
             break
         trace_path = output / "traces" / arm / task_id / f"run-{replicate:02d}-turn-{turn}.jsonl"
         trace_path.parent.mkdir(parents=True, exist_ok=True)
-        prompt = initial_prompt if turn == 1 else f"The independent hidden oracle failed: {oracle_detail}. Fix the root cause, then validate locally."
+        prompt = initial_prompt if turn == 1 else f"The hidden oracle failed: {oracle_detail}. Fix the root cause without executing candidate code locally."
         exit_code, stderr = execute_turn(
             workspace,
             model,
@@ -423,7 +401,13 @@ def run_one(
             total_tokens = None
         elif total_tokens is not None:
             total_tokens += int(trace["tokens"])
-        passed, oracle_detail, oracle_ms = run_oracle(workspace, task_id)
+        try:
+            passed, oracle_detail, oracle_ms = run_oracle(workspace, task_id, oracle_config)
+        except OracleUnavailable:
+            runner_invalid_reasons.append(f"oracle infrastructure unavailable on turn {turn}")
+            attempts.append({"turn": turn, "codex_exit": exit_code, "oracle_pass": None,
+                             "oracle_detail": "BLOCKED", "oracle_ms": 0, "trace": trace})
+            break
         attempts.append({"turn": turn, "codex_exit": exit_code, "stderr": stderr, "oracle_pass": passed, "oracle_detail": oracle_detail, "oracle_ms": oracle_ms, "trace": trace})
         if passed:
             green = True
@@ -451,7 +435,7 @@ def run_one(
         "tokens": total_tokens,
         "cached_input_tokens": sum(int(attempt["trace"]["cached_input_tokens"]) for attempt in attempts),
         "security_findings": scan_security(workspace),
-        "hallucinated_or_runtime_defects": sum(1 for attempt in attempts if not attempt["oracle_pass"]),
+        "hallucinated_or_runtime_defects": sum(1 for attempt in attempts if attempt["oracle_pass"] is False),
         "workspace": str(workspace),
     }
 
@@ -493,6 +477,9 @@ def render_report(records: list[dict[str, Any]]) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", required=True, help="Frozen model id used by both arms")
+    parser.add_argument("--oracle-image", required=True, help="Reviewed, preloaded Linux image ID (sha256:...) with Python")
+    parser.add_argument("--allow-non-publishable-pilot", action="store_true",
+                        help="Acknowledge that this runner does not isolate agent-side reads of grader files")
     parser.add_argument(
         "--repeats",
         type=int,
@@ -502,7 +489,7 @@ def main() -> int:
     )
     parser.add_argument("--tasks", nargs="*", default=[task.task_id for task in TASKS] + [CLI_TASK_ID])
     parser.add_argument("--max-turns", type=int, default=3, choices=range(1, 5))
-    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument("--output", type=Path, required=True, help="Fresh output directory")
     parser.add_argument("--arms", nargs="*", default=list(ARMS), choices=ARMS)
     parser.add_argument(
         "--codex-home",
@@ -521,6 +508,10 @@ def main() -> int:
         help="Native Windows sandbox implementation; unelevated is the portable fallback",
     )
     args = parser.parse_args()
+    if not args.allow_non_publishable_pilot:
+        parser.error("live pilot is disabled without --allow-non-publishable-pilot")
+    if not sys.platform.startswith("linux"):
+        parser.error("live pilot requires a dedicated Linux host for no-follow source reads")
     known = {task.task_id for task in TASKS} | {CLI_TASK_ID}
     unknown = sorted(set(args.tasks) - known)
     if unknown:
@@ -534,9 +525,10 @@ def main() -> int:
         parser.error("--windows-sandbox is only valid on native Windows")
     codex_home = args.codex_home.expanduser().resolve()
     try:
+        oracle_config = configure(args.oracle_image)
         validate_codex_home(codex_home)
         codex_executable = resolve_codex_executable(args.codex_executable)
-    except (FileNotFoundError, ValueError) as error:
+    except (FileNotFoundError, ValueError, OracleUnavailable) as error:
         parser.error(str(error))
     codex_environment = build_codex_env(codex_home)
     version_result = subprocess.run(
@@ -553,9 +545,12 @@ def main() -> int:
         parser.error(f"Codex CLI version check failed: {version_result.stderr[-500:]}")
     codex_version = version_result.stdout.strip()
     output = args.output.resolve()
-    output.mkdir(parents=True, exist_ok=True)
+    try:
+        output.mkdir(parents=True, exist_ok=False)
+    except FileExistsError:
+        parser.error("benchmark output already exists; choose a fresh path")
     metadata = {
-        "runner": "v2",
+        "runner": "v3",
         "model": args.model,
         "repeats": args.repeats,
         "tasks": args.tasks,
@@ -565,7 +560,9 @@ def main() -> int:
         "codex_cli": codex_version,
         "codex_home_isolated": True,
         "windows_sandbox": args.windows_sandbox,
-        "publication_ready": args.repeats >= 3,
+        "oracle_image": args.oracle_image,
+        "oracle_boundary": "linux-container-no-network-no-host-mounts",
+        "publication_ready": False,
         "started_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
     }
     (output / "metadata.json").write_text(json.dumps(metadata, indent=2), encoding="utf-8")
@@ -584,6 +581,7 @@ def main() -> int:
                     codex_executable,
                     codex_environment,
                     args.windows_sandbox,
+                    oracle_config,
                 )
                 records.append(record)
                 (output / "results.json").write_text(json.dumps(records, indent=2), encoding="utf-8")

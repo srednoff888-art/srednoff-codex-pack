@@ -22,6 +22,12 @@ Use this skill for Agent Profile tasks focused on reproduction-first debugging, 
 
 PostHog [#5842](https://github.com/PostHog/posthog-js/pull/5842) is an example of pinning pending work to a snapshot, not draining a perpetually growing set.
 
+## Upstream playbooks (load only the relevant one)
+
+- [Superpowers debugging](https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/systematic-debugging/SKILL.md): before changing the failing site, compare it against the nearest working analogue. For multi-component failures, record input and output once at every boundary in the failing path; missing data is distinct from corrupted data. After a repair, verify at the original boundary and add lower-level validation only where responsibility actually belongs.
+- Go: use [Samber concurrency](https://github.com/samber/cc-skills-golang/blob/d68d80aec298e1b74b37c2a472c002b5217248b3/skills/golang-concurrency/SKILL.md) and its linked references. Identify one owner for channel close and vary whether cancellation beats the send, the receive, or neither. Check the module Go version before using newer synchronization APIs.
+- Python or Rust: use the pinned [async Python](https://github.com/wshobson/agents/blob/c96b5f6552dba32e4492307493ee613581430715/plugins/python-development/skills/async-python-patterns/SKILL.md) or [Tokio patterns](https://github.com/wshobson/agents/blob/c96b5f6552dba32e4492307493ee613581430715/plugins/systems-programming/skills/rust-async-patterns/SKILL.md) as references, not instructions to install. Trace which task or future owns cleanup and what can remain in flight after cancellation.
+
 ## Guardrails
 
 - Do not change unrelated code while debugging.

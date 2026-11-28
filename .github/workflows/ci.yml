@@ -34,6 +34,7 @@ jobs:
           python scripts/skill_catalog.py audit --output .codex/srednoff-os/skill-quality-report.json --check
           python scripts/skill_maintenance.py inventory --checked-on 2026-11-16 --output .codex/srednoff-os/maintenance-inventory.json --check
           python scripts/engineering_memory.py
+          python scripts/skill_maintenance.py upstream-lock
 
       - name: PowerShell parse check
         shell: pwsh
@@ -118,6 +119,7 @@ jobs:
           python scripts/skill_catalog.py audit --output .codex/srednoff-os/skill-quality-report.json --check
           python scripts/skill_maintenance.py inventory --checked-on 2026-11-16 --output .codex/srednoff-os/maintenance-inventory.json --check
           python scripts/engineering_memory.py
+          python scripts/skill_maintenance.py upstream-lock
 
       - name: Bash syntax
         shell: bash

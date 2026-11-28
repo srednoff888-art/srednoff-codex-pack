@@ -394,6 +394,12 @@ if ((Test-Path -LiteralPath $MaintenanceScript) -and (Test-Path -LiteralPath $Ma
     $MaintenanceOutput = & python $MaintenanceScript inventory --skills-root $MaintenanceRoot --sources $MaintenanceSources --checked-on $Inventory.checked_on --output $MaintenanceInventory --check 2>&1
     $MaintenanceState = if ($LASTEXITCODE -eq 0) { "OK" } elseif (@($Index).Count -gt [int]$Inventory.skills) { "WARN" } else { "FAIL" }
     Add-Check -Name "maintenance-evidence" -Status $MaintenanceState -Detail (($MaintenanceOutput | Out-String).Trim())
+    $UpstreamLock = Join-Path $ProjectRoot "registry\UPSTREAM_SKILLS_LOCK.json"
+    if (Test-Path -LiteralPath $UpstreamLock -PathType Leaf) {
+        $UpstreamOutput = & python $MaintenanceScript upstream-lock --skills-root $SkillRoot --upstream-lock $UpstreamLock 2>&1
+        $UpstreamOk = $LASTEXITCODE -eq 0
+        Add-Check -Name "upstream-engineering-lock" -Status ($(if ($UpstreamOk) { "OK" } else { "FAIL" })) -Detail (($UpstreamOutput | Out-String).Trim())
+    }
 }
 
 if ($RunEvals) {

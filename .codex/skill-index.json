@@ -2326,8 +2326,8 @@
     "description": "Use this skill for addressing PR review comments, preserving unrelated changes, responding with evidence and tests.",
     "path": ".codex/skills/pr-review-response-agent",
     "has_openai_yaml": true,
-    "skill_md_bytes": 1040,
-    "content_sha256": "8bd3233902a197d52a698010cc6ba54fc69804cc7ffba8482b78ea3cd3d99e8a",
+    "skill_md_bytes": 1724,
+    "content_sha256": "3bba88f09ee637dc8c2be3360674761f1f73bc8a68021a71a1296a58535da834",
     "instruction_tier": "workflow"
   },
   {
@@ -2362,8 +2362,8 @@
     "description": "Agent profile for principal-level programming review before merge, release, or production handoff.",
     "path": ".codex/skills/principal-code-reviewer-agent",
     "has_openai_yaml": true,
-    "skill_md_bytes": 1993,
-    "content_sha256": "816788ab2d97611652138a7496f1a0ef974fc32c55aa715f92d809440e656344",
+    "skill_md_bytes": 3006,
+    "content_sha256": "098d1b8d9c4d483c9d284f46d9ad2bee82d935cd65408c50cccaa2aaa83ee32d",
     "instruction_tier": "workflow"
   },
   {
@@ -3127,8 +3127,8 @@
     "description": "Use when implementing with APIs, SDKs, libraries, frameworks, or project-local contracts that may differ from memory or have changed recently.",
     "path": ".codex/skills/source-first-api-verifier",
     "has_openai_yaml": true,
-    "skill_md_bytes": 1423,
-    "content_sha256": "80b048651b5d76bf9447f96555dce3df20f2b9dd73697eed2eb40d590af71681",
+    "skill_md_bytes": 2164,
+    "content_sha256": "3f2ab34776c98ca30873f75a797d094ea65ce0ab5afaf9a845ef102fe0c42dfd",
     "instruction_tier": "workflow"
   },
   {
@@ -3181,8 +3181,8 @@
     "description": "Use for root-cause forensics, execution tracing, race conditions, cancellation, async lifecycle and regression reproduction.",
     "path": ".codex/skills/staff-debugger-agent",
     "has_openai_yaml": true,
-    "skill_md_bytes": 2393,
-    "content_sha256": "f2df6e4487112f533b5fc7d6998ec9063e8b597a6448551bd33fcfebd25c9688",
+    "skill_md_bytes": 3798,
+    "content_sha256": "11b42e0f58cae7a45a2324eb368e8361e4c8df67a1f6735bb00c0a49a020dcc5",
     "instruction_tier": "workflow"
   },
   {
@@ -3379,8 +3379,8 @@
     "description": "Use this skill for unit tests, regression tests, red-green-refactor workflow, testable design.",
     "path": ".codex/skills/test-driven-development",
     "has_openai_yaml": true,
-    "skill_md_bytes": 1289,
-    "content_sha256": "a1b8f71dc7955be83da321c94650ef07abcbfe6c0d2677b119634c637b42f04c",
+    "skill_md_bytes": 2191,
+    "content_sha256": "62f5dfe50c8c23ee722ee0e5a26192b9837f8a05d469c3d5d46662a6666186fd",
     "instruction_tier": "workflow"
   },
   {

@@ -168,6 +168,12 @@ if ($Mode.god_mode) {
     if ($Lower -match '\b(api|sdk|protocol|compatibility|parity)\b') {
         $SkillPacks += @("api-contract-test-generator", "cross-language-test-gate")
     }
+    if ($Lower -match '\bmcp\b') {
+        $SkillPacks += "source-first-api-verifier"
+    }
+    if ($Lower -match '\b(ci failure|ci diagnosis|review thread|github checks)\b') {
+        $SkillPacks += "pr-review-response-agent"
+    }
     $ValidationGates += @($Mode.validation_gates)
 }
 
@@ -200,6 +206,7 @@ $Result = [ordered]@{
         design_brief = "scripts\srednoff-os-design-brief.ps1"
         source_ranker = "scripts\srednoff-os-source-ranker.ps1"
         engineering_evidence = "scripts\engineering_evidence.py"
+        engineering_tool_plan = "scripts\engineering_tool_plan.py"
     }
 }
 

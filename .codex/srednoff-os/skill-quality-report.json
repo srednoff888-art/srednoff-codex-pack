@@ -1821,7 +1821,7 @@
     {
       "name": "pr-review-response-agent",
       "description_chars": 115,
-      "body_words": 121,
+      "body_words": 184,
       "findings": [],
       "validation": "structural-only"
     },
@@ -1849,7 +1849,7 @@
     {
       "name": "principal-code-reviewer-agent",
       "description_chars": 98,
-      "body_words": 255,
+      "body_words": 349,
       "findings": [],
       "validation": "structural-only"
     },
@@ -2437,7 +2437,7 @@
     {
       "name": "source-first-api-verifier",
       "description_chars": 142,
-      "body_words": 169,
+      "body_words": 236,
       "findings": [],
       "validation": "structural-only"
     },
@@ -2479,7 +2479,7 @@
     {
       "name": "staff-debugger-agent",
       "description_chars": 124,
-      "body_words": 319,
+      "body_words": 450,
       "findings": [],
       "validation": "structural-only"
     },
@@ -2633,7 +2633,7 @@
     {
       "name": "test-driven-development",
       "description_chars": 94,
-      "body_words": 159,
+      "body_words": 256,
       "findings": [],
       "validation": "structural-only"
     },

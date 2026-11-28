@@ -4268,12 +4268,12 @@
     },
     {
       "name": "pr-review-response-agent",
-      "content_sha256": "8bd3233902a197d52a698010cc6ba54fc69804cc7ffba8482b78ea3cd3d99e8a",
+      "content_sha256": "3bba88f09ee637dc8c2be3360674761f1f73bc8a68021a71a1296a58535da834",
       "resources": {
         "agents/openai.yaml": "94937040442540f6ad107f324371c0488809a7c51085f4d7a9058cc24658d3c8",
-        "SKILL.md": "8bd3233902a197d52a698010cc6ba54fc69804cc7ffba8482b78ea3cd3d99e8a"
+        "SKILL.md": "3bba88f09ee637dc8c2be3360674761f1f73bc8a68021a71a1296a58535da834"
       },
-      "body_chars": 868,
+      "body_chars": 1552,
       "description_chars": 115,
       "topic_sources": [
         "openai-authoring",
@@ -4334,12 +4334,12 @@
     },
     {
       "name": "principal-code-reviewer-agent",
-      "content_sha256": "816788ab2d97611652138a7496f1a0ef974fc32c55aa715f92d809440e656344",
+      "content_sha256": "098d1b8d9c4d483c9d284f46d9ad2bee82d935cd65408c50cccaa2aaa83ee32d",
       "resources": {
         "agents/openai.yaml": "53f538f534951e1020e7b4ec8299931c665ba248d8a7051ced73056b3c665164",
-        "SKILL.md": "816788ab2d97611652138a7496f1a0ef974fc32c55aa715f92d809440e656344"
+        "SKILL.md": "098d1b8d9c4d483c9d284f46d9ad2bee82d935cd65408c50cccaa2aaa83ee32d"
       },
-      "body_chars": 1835,
+      "body_chars": 2848,
       "description_chars": 98,
       "topic_sources": [
         "openai-authoring",
@@ -4684,7 +4684,7 @@
         "references/core-3000-capabilities-summary.md": "1279561b723b7df3dc2c66fbc01319e2f6113117dd640ed87a8bdb0e34dfa38e",
         "references/core-3000-capabilities.json": "06a909a6a405ddd4a26e965059669c0bde0f7e5b368c642d5d55c89ed00ef0f7",
         "scripts/build_core_catalog.py": "ea9c4804b0c82432c66615aa451764ae6129b64880b99e0bd577501c044ae251",
-        "scripts/select_core_capabilities.py": "7dfd2ba888573debd712cfbe4f3b75c634853ce04debface4565bcd5f9dc985d",
+        "scripts/select_core_capabilities.py": "f88926327d549a2d53ceb3c9cfbe3a29cdab8a0dbb6a3d43f7f40efe8ef88f6b",
         "scripts/validate_core_catalog.py": "04bc89d75d7c2e754da76b30646ef60113465043f03811864cfbdf16d4fddf48",
         "SKILL.md": "f230782ff1ade5abaf2712207009a90f14c7d34e46ebf9cb33d620ff817ffd02"
       },
@@ -5850,12 +5850,12 @@
     },
     {
       "name": "source-first-api-verifier",
-      "content_sha256": "80b048651b5d76bf9447f96555dce3df20f2b9dd73697eed2eb40d590af71681",
+      "content_sha256": "3f2ab34776c98ca30873f75a797d094ea65ce0ab5afaf9a845ef102fe0c42dfd",
       "resources": {
         "agents/openai.yaml": "2453f6b34565728bf48504ae27b2293adb96d8258aa2483eacbe0c3ae2bbf6e5",
-        "SKILL.md": "80b048651b5d76bf9447f96555dce3df20f2b9dd73697eed2eb40d590af71681"
+        "SKILL.md": "3f2ab34776c98ca30873f75a797d094ea65ce0ab5afaf9a845ef102fe0c42dfd"
       },
-      "body_chars": 1225,
+      "body_chars": 1966,
       "description_chars": 142,
       "topic_sources": [
         "openai-authoring",
@@ -5948,12 +5948,12 @@
     },
     {
       "name": "staff-debugger-agent",
-      "content_sha256": "f2df6e4487112f533b5fc7d6998ec9063e8b597a6448551bd33fcfebd25c9688",
+      "content_sha256": "11b42e0f58cae7a45a2324eb368e8361e4c8df67a1f6735bb00c0a49a020dcc5",
       "resources": {
         "agents/openai.yaml": "f71efe7dd77bd486540b8ebf1331aae82773d2589ee39120064a10aa8af78456",
-        "SKILL.md": "f2df6e4487112f533b5fc7d6998ec9063e8b597a6448551bd33fcfebd25c9688"
+        "SKILL.md": "11b42e0f58cae7a45a2324eb368e8361e4c8df67a1f6735bb00c0a49a020dcc5"
       },
-      "body_chars": 2216,
+      "body_chars": 3621,
       "description_chars": 124,
       "topic_sources": [
         "openai-authoring",
@@ -6301,12 +6301,12 @@
     },
     {
       "name": "test-driven-development",
-      "content_sha256": "a1b8f71dc7955be83da321c94650ef07abcbfe6c0d2677b119634c637b42f04c",
+      "content_sha256": "62f5dfe50c8c23ee722ee0e5a26192b9837f8a05d469c3d5d46662a6666186fd",
       "resources": {
         "agents/openai.yaml": "90b38e02d01be95aeaf1821395d69a8425f36103cd1a5c9144c561c51591a689",
-        "SKILL.md": "a1b8f71dc7955be83da321c94650ef07abcbfe6c0d2677b119634c637b42f04c"
+        "SKILL.md": "62f5dfe50c8c23ee722ee0e5a26192b9837f8a05d469c3d5d46662a6666186fd"
       },
-      "body_chars": 1139,
+      "body_chars": 2041,
       "description_chars": 94,
       "topic_sources": [
         "openai-authoring",

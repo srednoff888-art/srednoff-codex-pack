@@ -5,6 +5,12 @@ choice from the initial audit; the final column records this checkpoint's
 actual file-level coverage and open proof. A workflow is not a runtime
 certification. Unattested benchmark and provider claims remain open.
 
+The [upstream component lock](../registry/UPSTREAM_SKILLS_LOCK.json) maps
+selected files to canonical skills. It applies to every row using those
+canonical skills; other rows gained no upstream component in this phase.
+See the [source-by-source review](../UPSTREAM_ENGINEERING_RESEARCH.md)
+and [benchmark boundary](../ENGINEERING_BENCHMARK_REPORT.md).
+
 | # | Requested capability | Disposition | Canonical target | File-level result and limits |
 |---:|---|---|---|---|
 | 1 | `deep-codebase-intelligence` | EXISTING_AND_SUFFICIENT | `codebase-archaeologist-agent` | Input-to-state mapping added |

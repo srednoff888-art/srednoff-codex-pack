@@ -8,11 +8,11 @@ of the conditions below.
 
 - identical model, CLI version, task prompt, time limit, and machine;
 - a fresh Codex session for every `task x arm x replicate` run;
-- hidden, deterministic Python oracles that are outside the agent workspace;
+- expected results held by the parent grader; isolated Docker execution of candidate code;
 - no project `AGENTS.md`, user config, or rules in the control arm;
 - a task-local Srednoff OS `AGENTS.md` in the OS arm;
-- JSONL traces, elapsed time, tool-command count, validation output, and source
-  diff retained under the run output directory.
+- JSONL traces, elapsed time, tool-command count, validation output and
+  graded source hashes retained under the run output directory.
 
 The initial corpus contains nine medium algorithmic tasks and one reproducible
 CLI task. The separate OSS-repair tranche is intentionally not counted until
@@ -36,20 +36,18 @@ An unsuccessful run is not silently dropped. It remains in the aggregate with
 
 ## Run a pilot
 
+A pilot is not a blind evaluation. The agent-facing runtime must be
+configured separately; this runner only isolates code executed by its
+oracle. A trusted local Linux daemon and a reviewed, preloaded Python
+image with no volumes are required. See the
+[benchmark report](../ENGINEERING_BENCHMARK_REPORT.md).
+
 Use a dedicated Codex home for the benchmark. It must contain authentication,
 but no `AGENTS.md`, `config.toml`, hooks, plugins, or skills. This prevents both
 arms from inheriting personal Srednoff OS state.
 
-Authenticate once on Windows:
-
-```powershell
-$benchmarkHome = Join-Path $env:LOCALAPPDATA "SrednoffCodexBenchmark"
-New-Item -ItemType Directory -Force -Path $benchmarkHome | Out-Null
-$env:CODEX_HOME = $benchmarkHome
-codex login
-```
-
-Authenticate once on macOS or Linux:
+Authenticate once as an otherwise credential-free user on a dedicated
+Linux host. Native Windows and macOS pilots are not supported:
 
 ```bash
 export CODEX_BENCHMARK_HOME="$HOME/.codex-benchmark-clean"
@@ -60,26 +58,23 @@ CODEX_HOME="$CODEX_BENCHMARK_HOME" codex login
 Treat the resulting `auth.json` like a password. Never commit, upload, or share
 the benchmark home.
 
-From the repository root, run the Windows pilot:
+From the repository root on that Linux host, run a pilot:
 
-```powershell
-python benchmarks/run_codex_benchmark.py `
-  --model gpt-5.4 `
-  --repeats 3 `
-  --tasks log_metrics_cli `
-  --codex-home $benchmarkHome
+```bash
+python benchmarks/run_codex_benchmark.py \
+  --model gpt-5.4 --repeats 3 --tasks log_metrics_cli \
+  --oracle-image "$reviewed_image_id" --allow-non-publishable-pilot \
+  --output "$fresh_run_directory" --codex-home "$CODEX_BENCHMARK_HOME"
 ```
 
 Run the complete algorithmic corpus:
 
-```powershell
-python benchmarks/run_codex_benchmark.py `
-  --model gpt-5.4 `
-  --repeats 3 `
-  --codex-home $benchmarkHome
+```bash
+python benchmarks/run_codex_benchmark.py \
+  --model gpt-5.4 --repeats 3 \
+  --oracle-image "$reviewed_image_id" --allow-non-publishable-pilot \
+  --output "$another_fresh_run_directory" --codex-home "$CODEX_BENCHMARK_HOME"
 ```
-
-On macOS or Linux, pass `--codex-home "$CODEX_BENCHMARK_HOME"`.
 
 The runner resolves `codex` from `PATH`, records the exact CLI version, closes
 stdin, strips parent Codex policy variables, applies `workspace-write` with
@@ -88,10 +83,7 @@ session ID. Use `--codex-executable` to pin another installed executable.
 Results are written outside this repository by default, so the control
 workspace cannot inherit this repository's `AGENTS.md`.
 
-On native Windows, the runner records and defaults to
-`--windows-sandbox unelevated`, the documented fallback when elevated sandbox
-setup is unavailable. Use `--windows-sandbox elevated` only after that sandbox
-has been configured successfully. Do not mix the two modes in one comparison.
+Every v3 pilot is recorded as non-publishable regardless of replicate count.
 
 The Principal Engineering tranche pins the [PostHog #5842 base](https://github.com/PostHog/posthog-js/pull/5842)
 in `posthog-5842-baseline.json`. Use `python benchmarks/check_principal_pair.py --repository PATH`
@@ -99,7 +91,7 @@ to verify local Git objects and `--pair CONTROL.json ENHANCED.json` to check
 paired receipts with equivalent environment, immutable prompt/oracle,
 tool and isolation profile digests and distinct run sessions. Neither
 operation executes a contestant, verifies isolation or scores a patch.
-Do not use the existing in-process grader for untrusted candidates.
+The former in-process grader is removed. No equivalent host fallback exists.
 The synthetic fixtures are local contract checks, not historical or
 model-comparison results.
 

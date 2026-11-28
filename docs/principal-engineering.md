@@ -75,6 +75,19 @@ The [capability matrix](principal-capability-matrix.md) points to existing
 skills and remaining work. [The checkpoint report](../PRINCIPAL_ENGINEERING_UPGRADE_REPORT.md)
 separates executable evidence from planned capabilities.
 
+### Upstream references and tool discovery
+
+The [upstream research](../UPSTREAM_ENGINEERING_RESEARCH.md) records source
+decisions. Run `python scripts/skill_maintenance.py upstream-lock` to check
+coverage of pinned links against the installed canonical skill bodies. It
+does not fetch upstream files or attest legal compatibility.
+
+Run `python scripts/engineering_tool_plan.py --project . --language go`
+to inspect a scoped validation plan. The command detects local launchers
+and reports NOT_RUN; it never installs or invokes a tool. Rust, Python and
+OpenAPI plans are also available. Confirm the project's toolchain,
+dependency/cache behavior and expected runtime before running any plan.
+
 ## Кратко по-русски
 
 Начните запрос с `GOD MODE:` для углублённого инженерного режима.
