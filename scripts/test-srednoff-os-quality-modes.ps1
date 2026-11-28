@@ -74,4 +74,10 @@ if (-not $Domain.god_mode -or $Domain.skill_packs -notcontains "staff-debugger-a
     $Domain.validation_gates -notcontains "red-green") {
     throw "Domain router lost GOD MODE selection or gates"
 }
+$ContractDomain = & $DomainRouter -ProjectPath $Root -Brief "GOD MODE: SDK compatibility" -Json | ConvertFrom-Json
+if ($ContractDomain.skill_packs -notcontains "api-contract-test-generator" -or
+    $ContractDomain.skill_packs -notcontains "cross-language-test-gate" -or
+    $Domain.skill_packs -contains "api-contract-test-generator") {
+    throw "GOD MODE contract skills must remain conditional"
+}
 Write-Output "Srednoff OS quality mode evals passed: $Passed/$($Fixtures.Count); GOD MODE routing passed"

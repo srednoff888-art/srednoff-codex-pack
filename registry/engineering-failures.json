@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "failures": [
+    {
+      "id": "drain-moving-target",
+      "version": 1,
+      "pattern": "A flush documented as draining work captured so far waits on a continually growing set.",
+      "trigger": "An operation is registered after flush starts and before the early operations settle.",
+      "consequence": "The first caller can wait on unrelated work and fail to make progress.",
+      "detection": "Gate one early and one late operation independently and observe completion of two flushes.",
+      "prevention": "Make flush scope explicit and capture a stable boundary before awaiting.",
+      "sources": ["https://github.com/PostHog/posthog-js/pull/5842#discussion_r4672729276"],
+      "skill": "staff-debugger-agent",
+      "case": "DrainRaceTest.test_concurrent_snapshot_boundaries",
+      "fixture": "evals/principal_contracts.py"
+    },
+    {
+      "id": "unsupported-filter-as-false",
+      "version": 1,
+      "pattern": "A local SDK treats an unsupported filter as false or evaluates it as a known type.",
+      "trigger": "A newer filter appears inside a negated condition or alongside a decisive sibling.",
+      "consequence": "A local result can disagree with the authoritative evaluator.",
+      "detection": "Compare unsupported, omitted, null, empty and definite false on a shared vector set.",
+      "prevention": "Represent indeterminacy separately, and verify the pinned compatibility and composition semantics.",
+      "sources": ["https://github.com/PostHog/sdk-specs/pull/251#discussion_r4705643591"],
+      "skill": "cross-language-test-gate",
+      "case": "ContractFixtureTest.test_legacy_and_future_filter_wire_semantics",
+      "fixture": "evals/principal_contracts.py"
+    }
+  ]
+}

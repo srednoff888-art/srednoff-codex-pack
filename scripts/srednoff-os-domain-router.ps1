@@ -165,6 +165,9 @@ if ($Mode.mode -eq "turbo" -or ($Mode.god_mode -and $Mode.turbo)) {
 
 if ($Mode.god_mode) {
     $SkillPacks += @("staff-debugger-agent", "test-driven-development", "principal-code-reviewer-agent")
+    if ($Lower -match '\b(api|sdk|protocol|compatibility|parity)\b') {
+        $SkillPacks += @("api-contract-test-generator", "cross-language-test-gate")
+    }
     $ValidationGates += @($Mode.validation_gates)
 }
 
@@ -196,6 +199,7 @@ $Result = [ordered]@{
     helper_scripts = [ordered]@{
         design_brief = "scripts\srednoff-os-design-brief.ps1"
         source_ranker = "scripts\srednoff-os-source-ranker.ps1"
+        engineering_evidence = "scripts\engineering_evidence.py"
     }
 }
 

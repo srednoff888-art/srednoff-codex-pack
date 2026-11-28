@@ -292,8 +292,8 @@
     "description": "Use this skill for OpenAPI, JSON schema, typed clients, contract tests, compatibility assertions.",
     "path": ".codex/skills/api-contract-test-generator",
     "has_openai_yaml": true,
-    "skill_md_bytes": 1047,
-    "content_sha256": "d7a01b3c756fefe5c0e6aa42e8fe7b042b0a044cdeebc6603019550e98d4b568",
+    "skill_md_bytes": 1803,
+    "content_sha256": "a926e497d8d6418917b9f5b7f16dfdda2ad6dca2b62c8871f68bb52df4fca8e9",
     "instruction_tier": "workflow"
   },
   {
@@ -301,8 +301,8 @@
     "description": "Design or revise an HTTP/API contract, including errors, validation, pagination, retries, and backward compatibility.",
     "path": ".codex/skills/api-interface-design",
     "has_openai_yaml": true,
-    "skill_md_bytes": 829,
-    "content_sha256": "a55ff31b1f8fa7999aae154a635a3d5dabb92e699ee1ef0f2f13d2b69e2cd98c",
+    "skill_md_bytes": 1142,
+    "content_sha256": "7a6c1bdfcddbab25bc0eb2a634bd2b0f98180da711862ca7563335ab2cf19e68",
     "instruction_tier": "workflow"
   },
   {
@@ -391,8 +391,8 @@
     "description": "Agent profile for design and implement backend services, API logic, data access, jobs, auth boundaries, and error handling. Use when Codex needs a specialist agent perspective for planning, implementation, review, debugging, validation, or handoff in this domain.",
     "path": ".codex/skills/backend-engineer-agent",
     "has_openai_yaml": true,
-    "skill_md_bytes": 1781,
-    "content_sha256": "b51e3630f865d91f14678867d9029c2cdc4804fb1860bc5c010151e942e8ee9a",
+    "skill_md_bytes": 2218,
+    "content_sha256": "a66021a85f158421d8f9033729e99eb4d60a35185eb154acb2b4940904762381",
     "instruction_tier": "workflow"
   },
   {
@@ -571,8 +571,8 @@
     "description": "Agent profile for understand unfamiliar legacy code, trace behavior, reconstruct intent, and identify safe change points. Use when Codex needs a specialist agent perspective for planning, implementation, review, debugging, validation, or handoff in this domain.",
     "path": ".codex/skills/codebase-archaeologist-agent",
     "has_openai_yaml": true,
-    "skill_md_bytes": 1789,
-    "content_sha256": "4e7f6fdbb2ce86195c39bbccc7363fc67b5c79123bbc33caf39f414ecdce535d",
+    "skill_md_bytes": 2120,
+    "content_sha256": "6e2d41780f70a557a05f71195f02f0787ea7962cd7b6a89e6109b1d2d0023b91",
     "instruction_tier": "workflow"
   },
   {
@@ -778,8 +778,8 @@
     "description": "Use before finishing programming work in any language or framework to pick the right validation gates.",
     "path": ".codex/skills/cross-language-test-gate",
     "has_openai_yaml": true,
-    "skill_md_bytes": 1102,
-    "content_sha256": "ae51db8bd06cf0aa548a16d264892509c6af0a79a641b700869f41916f0fb846",
+    "skill_md_bytes": 1882,
+    "content_sha256": "d51a5d2c8311570cb90c711a6fbfd2cb1d33240fdb519a59230e8e4306f553d6",
     "instruction_tier": "workflow"
   },
   {
@@ -886,8 +886,8 @@
     "description": "Use this skill for reproduction, root cause isolation, logs, minimal fixes, regression protection.",
     "path": ".codex/skills/debugging-error-recovery",
     "has_openai_yaml": true,
-    "skill_md_bytes": 569,
-    "content_sha256": "156ab33d9642c81cc8d5e8299458a3eb941dd5193521b7b04d954ab26b6d9d99",
+    "skill_md_bytes": 886,
+    "content_sha256": "5e5dbf123cfb05186ce71669b404fc0b35f611d4f72e1827a1b4ce8c238ddd64",
     "instruction_tier": "workflow"
   },
   {
@@ -1363,8 +1363,8 @@
     "description": "Use this skill before architecture, dependency, integration, parser, bot, UI, deployment, or non-trivial bugfix tasks. It forces Codex to search GitHub, compare open-source solutions, check licenses, and extract reusable patterns without copying unsafe code.",
     "path": ".codex/skills/github-research",
     "has_openai_yaml": true,
-    "skill_md_bytes": 1097,
-    "content_sha256": "0332ef32aa24db673eb130d6f62a57333f5a77eb1d1664c6eca2ea9cd2e83e4f",
+    "skill_md_bytes": 1405,
+    "content_sha256": "3d12f831a2e105cc6290ca06be3332fcc0690c455bd573d67039fcbdbc12bfce",
     "instruction_tier": "workflow"
   },
   {
@@ -2227,8 +2227,8 @@
     "description": "Use this skill for performance, reliability, observability, SLO risk, production diagnostics.",
     "path": ".codex/skills/performance-sre-agent",
     "has_openai_yaml": true,
-    "skill_md_bytes": 985,
-    "content_sha256": "7f21295c5a8ea97ee051e353ff4c38314c00b50e807d95d26272b58d6f337203",
+    "skill_md_bytes": 1317,
+    "content_sha256": "c0ffc3f01173691b0ec3f57eda9384f60d2b707609681b815e4bdb25b375271b",
     "instruction_tier": "workflow"
   },
   {
@@ -2353,8 +2353,8 @@
     "description": "Use this skill for principal-level architecture decisions, tradeoffs, risk review, phased implementation plans.",
     "path": ".codex/skills/principal-architect-agent",
     "has_openai_yaml": true,
-    "skill_md_bytes": 1071,
-    "content_sha256": "d2e2c4ee4ba4d9b1cb81ec706d34013d0ef53d8c900e82e1a58b2dc133be21aa",
+    "skill_md_bytes": 1378,
+    "content_sha256": "3827016b00e27150ecda8d7c657760504eb220ad95152fd6df66187ad4feb282",
     "instruction_tier": "workflow"
   },
   {
@@ -2362,8 +2362,8 @@
     "description": "Agent profile for principal-level programming review before merge, release, or production handoff.",
     "path": ".codex/skills/principal-code-reviewer-agent",
     "has_openai_yaml": true,
-    "skill_md_bytes": 1015,
-    "content_sha256": "405030fe70ab8bc48ac0e60d34ce19d89bae477594ef9a5d8032068cec862199",
+    "skill_md_bytes": 1993,
+    "content_sha256": "816788ab2d97611652138a7496f1a0ef974fc32c55aa715f92d809440e656344",
     "instruction_tier": "workflow"
   },
   {
@@ -2398,8 +2398,8 @@
     "description": "Use this skill before merging, deploying, or shipping changes. It reviews code for bugs, security, auth, data loss, migrations, observability, performance, and rollback risks.",
     "path": ".codex/skills/production-review",
     "has_openai_yaml": true,
-    "skill_md_bytes": 933,
-    "content_sha256": "1ece3688f13429a7ecf5a1f6249c44b523957928e3007abc4e6c90e1ecc417d2",
+    "skill_md_bytes": 1691,
+    "content_sha256": "1e41c89d9e787d334c8aa9cb255c02119aeb055fbf0e5fec33b91e61cf7051d2",
     "instruction_tier": "workflow"
   },
   {
@@ -2659,8 +2659,8 @@
     "description": "Agent profile for plan safe refactors, characterization tests, extraction steps, and behavior-preserving simplification. Use when Codex needs a specialist agent perspective for planning, implementation, review, debugging, validation, or handoff in this domain.",
     "path": ".codex/skills/refactoring-coach-agent",
     "has_openai_yaml": true,
-    "skill_md_bytes": 1780,
-    "content_sha256": "6a74816e16cf473618db72e6dc13001f9910b6c945cf58a585f161c2df42cd44",
+    "skill_md_bytes": 2025,
+    "content_sha256": "d2458f2bb274a46cb5d79e573d0ead3970ef90eb09184cb87d44644157329fdf",
     "instruction_tier": "workflow"
   },
   {
@@ -2668,8 +2668,8 @@
     "description": "Use this skill for release readiness, rollback plans, changelogs, deployment checks, production risk.",
     "path": ".codex/skills/release-manager-agent",
     "has_openai_yaml": true,
-    "skill_md_bytes": 993,
-    "content_sha256": "44d3e6fb1bd1a8c78053918acfa797b0c8d61f4a5e9daaa70a9bb7c9092f2d20",
+    "skill_md_bytes": 1303,
+    "content_sha256": "ceac5f5249d0e9112b91e0568c191ff4da7bec89417f585cc2ad05318489c595",
     "instruction_tier": "workflow"
   },
   {
@@ -3127,8 +3127,8 @@
     "description": "Use when implementing with APIs, SDKs, libraries, frameworks, or project-local contracts that may differ from memory or have changed recently.",
     "path": ".codex/skills/source-first-api-verifier",
     "has_openai_yaml": true,
-    "skill_md_bytes": 1082,
-    "content_sha256": "2bab08261a05e1911fbfeb8c2c7d117e3680665f96c2cbd6efe14e16484b3770",
+    "skill_md_bytes": 1423,
+    "content_sha256": "80b048651b5d76bf9447f96555dce3df20f2b9dd73697eed2eb40d590af71681",
     "instruction_tier": "workflow"
   },
   {
@@ -3178,11 +3178,11 @@
   },
   {
     "name": "staff-debugger-agent",
-    "description": "Use this skill for reproduction-first debugging, root cause isolation, minimal fixes, regression tests.",
+    "description": "Use for root-cause forensics, execution tracing, race conditions, cancellation, async lifecycle and regression reproduction.",
     "path": ".codex/skills/staff-debugger-agent",
     "has_openai_yaml": true,
-    "skill_md_bytes": 987,
-    "content_sha256": "9e6f314ab4190101086528ede3701aba970a6c89353ffbe66b244a0b047c4c73",
+    "skill_md_bytes": 2393,
+    "content_sha256": "f2df6e4487112f533b5fc7d6998ec9063e8b597a6448551bd33fcfebd25c9688",
     "instruction_tier": "workflow"
   },
   {
@@ -3370,8 +3370,8 @@
     "description": "Agent profile for design test strategy across unit, integration, contract, E2E, visual, performance, and regression layers. Use when Codex needs a specialist agent perspective for planning, implementation, review, debugging, validation, or handoff in this domain.",
     "path": ".codex/skills/test-architect-agent",
     "has_openai_yaml": true,
-    "skill_md_bytes": 1767,
-    "content_sha256": "2be0c66f83ccf6985d2035450acbb211e91c420af5985217acd5d71c88d20a79",
+    "skill_md_bytes": 2194,
+    "content_sha256": "a9b8342414b60411a530ab4144d8a8a5b3115a0bdde50fd1404f9a9e303fb3db",
     "instruction_tier": "workflow"
   },
   {
@@ -3379,8 +3379,8 @@
     "description": "Use this skill for unit tests, regression tests, red-green-refactor workflow, testable design.",
     "path": ".codex/skills/test-driven-development",
     "has_openai_yaml": true,
-    "skill_md_bytes": 574,
-    "content_sha256": "629f60f1f3f046d1b0f5e9b115b300df4ce5257003c476e1e80492f3f12d5703",
+    "skill_md_bytes": 1289,
+    "content_sha256": "a1b8f71dc7955be83da321c94650ef07abcbfe6c0d2677b119634c637b42f04c",
     "instruction_tier": "workflow"
   },
   {

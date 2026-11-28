@@ -1,4 +1,5 @@
 import importlib.util
+import hashlib
 from pathlib import Path
 import shutil
 from tempfile import TemporaryDirectory
@@ -70,17 +71,74 @@ class EngineeringEvidenceTest(unittest.TestCase):
         second = self.git("rev-parse", "HEAD").decode("ascii").strip()
         self.git("config", "diff.ignoreSubmodules", "all")
         self.git("update-index", "--cacheinfo", f"160000,{second},vendor")
-        self.assertEqual(evidence.scope(self.state(), [])["unexpected"], ["vendor"])
+        state = self.state()
+        self.assertEqual(evidence.scope(state, [])["unexpected"], ["vendor"])
+        nested = self.root / "empty"
+        nested.mkdir()
+        record = {"schema_version": 2, "git": state, "base_revision": second}
+        self.assertEqual(evidence.verify_handoff(record, state, nested, self.root)["status"], "BLOCKED")
 
     def test_snapshot_blocks_used_external_filter(self):
         self.git("config", "filter.external.clean", "unused-test-command")
         self.assertEqual(self.state()["paths"], [])
-        (self.root / ".gitattributes").write_text("test.txt filter=external\n", encoding="utf-8")
+        (self.root / "a.txt").write_text("other tracked file\n", encoding="utf-8")
+        self.git("add", "a.txt")
+        (self.root / ".gitattributes").write_text("a.txt filter=\ntest.txt filter=external\n", encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "external Git filters"):
             self.state()
 
+    def test_v2_handoff_binds_regressions_and_blocks_critical_findings(self):
+        fixtures = self.root / "reports"
+        fixtures.mkdir()
+        self.git("config", "core.excludesFile", str(self.root / ".git" / "info" / "exclude"))
+        (self.root / ".git" / "info" / "exclude").write_text("reports/\n", encoding="utf-8")
+        state = self.state()
+        record = {
+            "schema_version": 2, "git": state, "base_revision": state["revision"],
+            "objective": "Verify the known failure", "next_action": "Recheck the caller",
+            "prior_fixes": [state["revision"]], "open_findings": [],
+        }
+        trial = {"case": ["", "case"]}
+        for phase, child in (("baseline", "<failure/>"), ("patched", "")):
+            name = f"{phase}.xml"
+            data = f'<testsuite><testcase name="case">{child}</testcase></testsuite>'.encode()
+            (fixtures / name).write_bytes(data)
+            trial[phase] = {"path": name, "sha256": hashlib.sha256(data).hexdigest()}
+        record["regressions"] = [trial]
+        self.assertEqual(evidence.verify_handoff(record, state, self.root, fixtures)["status"], "PASS")
+        record["open_findings"] = [{"severity": "P1", "summary": "Known regression"}]
+        self.assertEqual(evidence.verify_handoff(record, state, self.root, fixtures)["status"], "BLOCKED")
+        (fixtures / "patched.xml").write_text("replaced", encoding="utf-8")
+        self.assertEqual(evidence.verify_handoff(record, state, self.root, fixtures)["status"], "FAIL")
+
+    def test_vector_diff_distinguishes_boolean_numeric_and_missing(self):
+        result = evidence.vector_diff({"a": False, "b": {"flag": None}, "c": 0},
+                                      {"a": 0, "b": {}, "d": 0})
+        self.assertEqual(result, {"status": "FAIL", "missing": ["c"], "extra": ["d"],
+                                  "mismatched": ["a", "b"]})
+
+    def test_snapshot_rejects_assume_unchanged_and_skip_worktree(self):
+        for flag in ("assume-unchanged", "skip-worktree"):
+            with self.subTest(flag=flag):
+                self.git("update-index", f"--{flag}", "test.txt")
+                with self.assertRaisesRegex(ValueError, "skip-worktree"):
+                    self.state()
+                self.git("update-index", f"--no-{flag}", "test.txt")
+
 
 class JUnitEvidenceTest(unittest.TestCase):
+    def test_junit_rejects_unaccounted_suite_failures(self):
+        with self.assertRaisesRegex(ValueError, "inconsistent"):
+            evidence.junit_data(b'<testsuite tests="1" failures="1"><testcase name="case"/></testsuite>')
+
+    def test_vectors_parse_precise_decimal_numbers(self):
+        with TemporaryDirectory() as directory:
+            report = Path(directory) / "vectors.json"
+            report.write_text('{"same":1.0,"different":0.10000000000000001}', encoding="utf-8")
+            first = evidence.read_json(report)
+            report.write_text('{"same":1,"different":0.1}', encoding="utf-8")
+            self.assertEqual(evidence.vector_diff(first, evidence.read_json(report))["mismatched"],
+                             ["different"])
     def test_new_failure_takes_precedence_over_unverified_cases(self):
         before = {("", "stale"): "failure", ("", "removed"): "passed", ("", "green"): "passed"}
         after = {("", "stale"): "skipped", ("", "green"): "error"}

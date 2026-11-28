@@ -1,0 +1,12 @@
+{
+  "repository": "https://github.com/PostHog/posthog-js",
+  "revision": "02d707e4898bcf5921ee8b353bd08c07b3ce58df",
+  "tree": "66f0c9c3f974c6220c906fe2889c57f111b15c15",
+  "blobs": {
+    "package.json": "89876dc3d1a9e0ea6d8d522819021a9a0d87ed42",
+    "pnpm-lock.yaml": "9ff72b302e81f1f6df7ddb6d2dca4244d42419aa",
+    "packages/mcp/package.json": "36e0f91d07f069663825e770848bb5ba2cb06666",
+    "packages/mcp/src/extensions/sink.ts": "2432920101a3fddeb2d5c00667030785e2e8aeb0",
+    "packages/mcp/src/index.ts": "aa89aa4f16f5a0150b0480faadff5ec358efa79b"
+  }
+}

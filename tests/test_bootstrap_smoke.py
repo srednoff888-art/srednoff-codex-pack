@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -46,6 +47,10 @@ class BootstrapTests(unittest.TestCase):
         metadata = self.ps(project / "scripts/quick-validate-all-skills.ps1",
                            "-SkillsRoot", project / ".codex/skills")
         self.assertIn("416", metadata.stdout)
+        memory = subprocess.run([sys.executable, str(project / "scripts/engineering_memory.py"),
+                                 "--package", str(project)], check=False, capture_output=True)
+        self.assertEqual(memory.returncode, 0, memory.stdout + memory.stderr)
+        self.assertEqual(json.loads(memory.stdout)["promoted"], [])
         result = self.ps(project / "scripts/init-codex-project.ps1", "-ProjectPath", self.root / "other", success=False)
         self.assertIn("distribution template", result.stderr)
 

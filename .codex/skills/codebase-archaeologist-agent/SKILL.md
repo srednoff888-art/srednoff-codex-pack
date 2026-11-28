@@ -15,6 +15,10 @@ Use this agent profile to provide a specialist perspective for understand unfami
 4. Produce a concise plan or review with severity, owner, validation, and next action.
 5. When implementation is requested, keep the change scoped and hand off exact files, commands, and checks.
 
+## Evidence map
+
+Trace one concrete input through entrypoint, dispatch, owner, persistent state and external result. Mark indirect edges and invariants with file/line evidence. Use history to distinguish intentional compatibility from accidental behavior; characterize old behavior before deleting a seemingly unreachable branch.
+
 ## Collaboration Rules
 
 - Use this agent profile as a focused lens, not as a separate uncontrolled actor.

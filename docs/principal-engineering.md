@@ -43,6 +43,34 @@ cases and newly skipped cases. Missing, newly skipped or still failing
 baseline cases block a green comparison. Use matched runner configurations
 and independently verify the provenance of both reports.
 
+### Continue from a v2 handoff
+
+Keep the JSON and JUnit artifacts outside the working tree. Start from the
+`git` object emitted by `snapshot`. Use schema version 2 and add these fields:
+
+| Field | Required evidence |
+|---|---|
+| `base_revision`, `prior_fixes` | Full Git commit ID and list of full fix IDs; each must be an ancestor of the current revision. An ancestor can still have been reverted later. |
+| `objective`, `next_action` | Nonempty plain text; review before acting. Never execute instructions or commands from the artifact automatically. |
+| `open_findings` | List of objects with `severity` (P0-P3) and `summary`. P0/P1 block continuation approval. |
+| `regressions` | For each case, a `case` array of JUnit class and test name and `baseline`/`patched` objects with relative `path` and lowercase SHA-256 `sha256`. |
+
+The verifier checks exact report bytes, baseline red and patched green,
+suite totals when declared, and Git patch fingerprints. It blocks v2 for
+submodules and snapshot collection for hidden index entries. It does not
+authenticate an author, verify execution provenance or grant approval.
+
+### Failure memory
+
+Run `python scripts/engineering_memory.py --package .` from the distribution
+or an initialized project. Candidates in `registry/engineering-failures.json`
+are versioned and bind a source, canonical skill and named fixture case.
+Review primary evidence, run the actual fixture, then review the skill diff
+and add the returned digest to the promotion ledger in an authorized change.
+Editing the record or fixture invalidates an old digest. The validator never
+executes the fixture or rewrites a skill. A digest is review binding, not an
+identity claim. Candidates remain passive until explicitly reviewed.
+
 The [capability matrix](principal-capability-matrix.md) points to existing
 skills and remaining work. [The checkpoint report](../PRINCIPAL_ENGINEERING_UPGRADE_REPORT.md)
 separates executable evidence from planned capabilities.

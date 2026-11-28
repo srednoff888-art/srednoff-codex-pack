@@ -1085,6 +1085,16 @@ def map_existing_skills(record: dict, skill_index: list[dict], limit: int = 3) -
     return mapped
 
 
+PRINCIPAL_BRIEF_ALIASES = (
+    ("staff-debugger-agent", ("root-cause forensics", "race-condition hunter", "async lifecycle")),
+    ("test-driven-development", ("regression-first engineering", "red-green proof")),
+    ("principal-code-reviewer-agent", ("adversarial diff review",)),
+    ("production-review", ("blast-radius analysis",)),
+    ("api-contract-test-generator", ("backward-compatibility guardian",)),
+    ("cross-language-test-gate", ("cross-sdk parity",)),
+)
+
+
 def apply_direct_skill_aliases(enriched: list[dict], skill_index: list[dict], brief_haystack: str) -> None:
     if not enriched:
         return
@@ -1092,7 +1102,7 @@ def apply_direct_skill_aliases(enriched: list[dict], skill_index: list[dict], br
     target = enriched[0].setdefault("mapped_skills", [])
     direct: list[dict] = []
     direct_names: set[str] = set()
-    for skill_name, triggers in DIRECT_SKILL_ALIASES:
+    for skill_name, triggers in (*DIRECT_SKILL_ALIASES, *PRINCIPAL_BRIEF_ALIASES):
         if skill_name in direct_names:
             continue
         if not any(contains_term(brief_haystack, trigger) for trigger in triggers):
@@ -1279,7 +1289,7 @@ def main() -> int:
         skills_root = default_root.parent
     skill_index = load_skill_index(skill_index_path, skills_root)
     skill_names = {str(skill.get("name", "")) for skill in skill_index}
-    for skill_name, _ in DIRECT_SKILL_ALIASES:
+    for skill_name, _ in (*DIRECT_SKILL_ALIASES, *PRINCIPAL_BRIEF_ALIASES):
         if skill_name not in skill_names:
             close = difflib.get_close_matches(skill_name, skill_names, n=3)
             print(

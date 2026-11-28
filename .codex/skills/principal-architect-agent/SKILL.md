@@ -12,6 +12,10 @@ description: "Use this skill for principal-level architecture decisions, tradeof
 
 Use this skill for Agent Profile tasks focused on principal-level architecture decisions, tradeoffs, risk review, phased implementation plans.
 
+## Dependency impact
+
+Start with changed interfaces and identify each dependent module, package and deployment in both directions. Use build manifests and search imports/registrations, then verify discovered edges at source. Explicitly note dynamic dispatch and configuration edges static analysis misses.
+
 ## Guardrails
 
 - Do not over-engineer when the repo and user outcome call for a smaller solution.

@@ -93,6 +93,16 @@ On native Windows, the runner records and defaults to
 setup is unavailable. Use `--windows-sandbox elevated` only after that sandbox
 has been configured successfully. Do not mix the two modes in one comparison.
 
+The Principal Engineering tranche pins the [PostHog #5842 base](https://github.com/PostHog/posthog-js/pull/5842)
+in `posthog-5842-baseline.json`. Use `python benchmarks/check_principal_pair.py --repository PATH`
+to verify local Git objects and `--pair CONTROL.json ENHANCED.json` to check
+paired receipts with equivalent environment, immutable prompt/oracle,
+tool and isolation profile digests and distinct run sessions. Neither
+operation executes a contestant, verifies isolation or scores a patch.
+Do not use the existing in-process grader for untrusted candidates.
+The synthetic fixtures are local contract checks, not historical or
+model-comparison results.
+
 Before a publishable comparison, run the harness regressions:
 
 ```powershell

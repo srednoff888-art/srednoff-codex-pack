@@ -397,6 +397,16 @@ if ((Test-Path -LiteralPath $MaintenanceScript) -and (Test-Path -LiteralPath $Ma
 }
 
 if ($RunEvals) {
+    $FailureMemory = Join-Path $ScriptDir "engineering_memory.py"
+    if ((Test-Path -LiteralPath $FailureMemory -PathType Leaf) -and
+        (Test-Path -LiteralPath (Join-Path $ProjectRoot "registry\engineering-failures.json") -PathType Leaf)) {
+        $MemoryOutput = & python $FailureMemory --package $ProjectRoot 2>&1
+        $MemoryOk = $LASTEXITCODE -eq 0
+        Add-Check -Name "engineering-failure-memory" -Status ($(if ($MemoryOk) { "OK" } else { "FAIL" })) -Detail (($MemoryOutput | Out-String).Trim())
+        $ContractsOutput = & python (Join-Path $ProjectRoot "evals\principal_contracts.py") 2>&1
+        $ContractsOk = $LASTEXITCODE -eq 0
+        Add-Check -Name "engineering-contract-fixtures" -Status ($(if ($ContractsOk) { "OK" } else { "FAIL" })) -Detail (($ContractsOutput | Out-String).Trim())
+    }
     $EvalScript = Resolve-LocalOrHome "scripts\test-srednoff-os-selector.ps1" "scripts\test-srednoff-os-selector.ps1" "Leaf"
     if (Test-Path -LiteralPath $EvalScript -PathType Leaf) {
         $global:LASTEXITCODE = 0

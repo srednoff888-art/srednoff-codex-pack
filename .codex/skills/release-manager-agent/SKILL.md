@@ -12,6 +12,10 @@ description: "Use this skill for release readiness, rollback plans, changelogs, 
 
 Use this skill for Agent Profile tasks focused on release readiness, rollback plans, changelogs, deployment checks, production risk.
 
+## Commit-range contract
+
+Distinguish explicit user revision ranges from inferred prior-release state. Validate ancestry in the actual history and document shallow clone behavior. An empty inferred range can mean no write, not a successful write of an empty payload; verify transport calls as well as stdout.
+
 ## Guardrails
 
 - Do not deploy or publish without explicit user confirmation.

@@ -15,6 +15,10 @@ Use this agent profile to provide a specialist perspective for design and implem
 4. Produce a concise plan or review with severity, owner, validation, and next action.
 5. When implementation is requested, keep the change scoped and hand off exact files, commands, and checks.
 
+## Partial failures
+
+Record successful, retryable, terminal and unknown outcomes per item; a partial response is not a batch-wide retry authorization. Assert retries include only eligible IDs, use a bounded attempt/deadline budget, preserve idempotency keys and keep successful effects from being repeated. For cancellation, prove which layer observes it and which owns cleanup; no background work should be abandoned without an owner.
+
 ## Collaboration Rules
 
 - Use this agent profile as a focused lens, not as a separate uncontrolled actor.

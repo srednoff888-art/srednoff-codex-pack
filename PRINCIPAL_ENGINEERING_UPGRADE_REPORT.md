@@ -75,3 +75,62 @@ No claims about token savings, cost, model quality gains or production
 readiness. Resume with verifiable evidence states and contract checks, then
 provider/benchmark isolation and portability coverage. Do not promote
 unverified historical anecdotes into rules.
+
+## Continuation from 02beed1
+
+The [60-capability file-level matrix](docs/principal-capability-matrix.md)
+now records what each existing skill body provides, what changed, and where
+executable proof is still missing. Seventeen canonical skill bodies were
+upgraded without adding another catalog or duplicate skill.
+
+| Checkpoint | Evidence now | Remaining |
+|---|---|---|
+| 0 Baseline | All 60 capability mappings and their existing skill bodies inspected. GitHub queried for all 28 requested PRs; two Rust references did not resolve at their listed repository path. | Full upstream diff/review audit outside the selected examples. |
+| 1 Integration | Canonical skill aliases and conditional GOD SDK routing; generated index and inventory refreshed. | Empirical routing remains blocked on measured comparable runs. |
+| 2 Core skills | Root-cause forensics, forced scheduling, progress boundaries, red/green, differential review and scope procedures updated. | Real language-specific runtime matrix. |
+| 3 Advanced skills | Old/new contract checks, wire parity, selective retries, stable typed errors and release-range handling; local synthetic fixtures. | Actual compatibility checks across SDKs and language versions. |
+| 4 Portability | V2 handoff verifies Git state, ancestry, patch fingerprints and hash-bound JUnit regression evidence; versioned candidate memory and explicit review-digest ledger. | Provenance and actual provider integration runs; no candidates promoted. |
+| 5 Gates | JUnit suite-total reconciliation, exact JSON vector comparators, red/green and unresolved P0/P1 gating, index fail-closed guards. | Root-cause correctness and authorization need trusted evidence/review. |
+| 6 Benchmarks | Eight synthetic contract tests, pinned PostHog base and offline pair validation. | Actual historical build and model comparison: existing grader imports candidate code in its own process, so no isolated trial was claimed or run. |
+| 7 Deployment | Existing package copy paths carry skill, script, fixture and registry; CI/doctor checks added. An isolated Windows project initialized from 02beed1 then applied 30 updates; its two generated cache files were preserved and its installed memory and fixture suite passed. | Unix runtime and installed provider validation beyond local tests. |
+| 8 Review | Separate same-model agent reported two P1 and three P2 findings; targeted fixes cover all five. | No release or remote changes. |
+
+### Source Evidence
+
+GitHub API confirmed PostHog #5842 was merged and based on the requested
+`02d707e4898bcf5921ee8b353bd08c07b3ce58df`. The returned commit tree
+matches the pinned tree; downloaded blob bytes for five files were hashed
+independently using the Git blob format and matched all pinned IDs. That is
+object-level validation, not a cloned/installed/running historical package.
+
+| Source inspected | Practical rule exercised locally |
+|---|---|
+| [PostHog #5842 and snapshot review](https://github.com/PostHog/posthog-js/pull/5842#discussion_r4672729276) | A flush bounded by accepted work must not wait on later work; count two independently staged callers and one rejected callback. |
+| [PostHog SDK spec #251, maintainer follow-up](https://github.com/PostHog/sdk-specs/pull/251#discussion_r4705643591) | Preserve missing/null/empty legacy values under this pinned spec; unknown is not false, including under negation. |
+| [PostHog #5843, open](https://github.com/PostHog/posthog-js/pull/5843) | Verify that user-provided keys cannot replace authoritative metadata. Treat the PR as a proposal. |
+| [Elastic esdiag #470](https://github.com/elastic/esdiag/pull/470) and [#483, open](https://github.com/elastic/esdiag/pull/483) | Retry only per-item transient results; separate typed failure from mutable display text. |
+| [Elastic #4245](https://github.com/elastic/elastic-package/pull/4245) and [#4258 feedback, open](https://github.com/elastic/elastic-package/pull/4258#discussion_r4693044980) | Assert effective config when the inherited default differs; pin runner environment in the test. |
+| [Sentry #2478 follow-up](https://github.com/getsentry/toolkit/pull/2478#discussion_r4708533370) | An empty inferred range must leave the release untouched; test no write, not just output text. |
+| [Vercel #17856, open](https://github.com/vercel/vercel/pull/17856) | Verify cancellation configuration crosses the adapter and preserve absent versus explicit false. This does not prove production cancellation. |
+
+No upstream code was copied into the fixtures; all local examples model
+contracts or negative examples, not the complete upstream implementations.
+
+### Reproducible Checks
+
+- `python -m unittest discover -s tests`: 70 passed, 1 Unix-only skip (exit 0).
+- `python -m unittest discover -s benchmarks -p 'test_*.py'`: 19 passed (exit 0).
+- `python evals/principal_contracts.py`: 8 passed under Windows PowerShell
+  5.1 and in the upgraded project (exit 0). An initial doctor integration
+  run failed because Windows PowerShell treated unittest's default stderr
+  progress as a terminating native error; the installed entrypoint now uses
+  stdout and preserves unittest's exit status.
+- Skill index, quality report, maintenance inventory freshness, memory
+  validator and `git diff --check`: exit 0. No approved memory candidates.
+- Final Windows PowerShell `doctor -RunEvals`: exit 0, 48 OK, 0 FAIL,
+  1 unchanged old-session warning (17 of 39 entries missing instructions).
+  Selector 61/61, security fixtures 18/18, legacy quality modes 5/5 and
+  conditional GOD MODE routing passed.
+- Selector smoke with deep/max 6 selected the intended staff debugger and
+  cross-language gate. Bounded native profile selected 6 of max 8 skills
+  (7,221 characters of SKILL.md bodies; no token or ROI claim).
