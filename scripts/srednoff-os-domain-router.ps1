@@ -164,7 +164,7 @@ if ($Mode.mode -eq "turbo" -or ($Mode.god_mode -and $Mode.turbo)) {
 }
 
 if ($Mode.god_mode) {
-    $SkillPacks += @("staff-debugger-agent", "test-driven-development", "principal-code-reviewer-agent")
+    $SkillPacks = @("staff-debugger-agent", "test-driven-development", "principal-code-reviewer-agent") + $SkillPacks
     if ($Lower -match '\b(api|sdk|protocol|compatibility|parity)\b') {
         $SkillPacks += @("api-contract-test-generator", "cross-language-test-gate")
     }

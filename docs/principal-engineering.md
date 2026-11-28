@@ -6,6 +6,17 @@ mode without activating it. GOD MODE uses the deep selector budget unless
 TURBO is also explicitly requested. Neither mode changes permissions or
 execution policy.
 
+```powershell
+python scripts/skill_catalog.py profile --project . --brief "GOD MODE: SDK compatibility" --route --install
+```
+
+The installed profile records actual router budget and maximum, selected and
+omitted packs, and named validation gates. A lower explicit skill or character
+cap may omit packs; resolve the omission before treating the workflow as ready.
+The installer does not delete earlier skills. `installation` reports the
+current selection and all native entrypoints under project `.agents/skills`;
+Codex can discover additional user, plugin, or ancestor scopes.
+
 1. Capture the Git state, task scope, runtime and relevant baseline tests.
 2. Trace the defect to its cause. Record the contract, affected callers and
    a regression case before editing when feasible.
@@ -67,9 +78,13 @@ or an initialized project. Candidates in `registry/engineering-failures.json`
 are versioned and bind a source, canonical skill and named fixture case.
 Review primary evidence, run the actual fixture, then review the skill diff
 and add the returned digest to the promotion ledger in an authorized change.
-Editing the record or fixture invalidates an old digest. The validator never
-executes the fixture or rewrites a skill. A digest is review binding, not an
-identity claim. Candidates remain passive until explicitly reviewed.
+The digest is SHA-256 over the canonical JSON record followed by the binary
+SHA-256 of the whole fixture file with CRLF normalized to LF. It does not
+cover a skill diff, upstream response bytes, test execution or approver
+identity. Editing the record or fixture invalidates a prior digest. A
+candidate, ledger-approved record, and merged skill change are separate
+states. The validator does not execute tests, author changes or learn
+autonomously; review and apply any skill change separately.
 
 The [capability matrix](principal-capability-matrix.md) points to existing
 skills and remaining work. [The checkpoint report](../PRINCIPAL_ENGINEERING_UPGRADE_REPORT.md)
@@ -87,6 +102,11 @@ to inspect a scoped validation plan. The command detects local launchers
 and reports NOT_RUN; it never installs or invokes a tool. Rust, Python and
 OpenAPI plans are also available. Confirm the project's toolchain,
 dependency/cache behavior and expected runtime before running any plan.
+
+Run `python scripts/validate_engineering_examples.py` for bounded local
+examples. Missing tools are reported as BLOCKED; an available check that
+fails exits nonzero. The command never installs a toolchain or runs an
+open-ended fuzz campaign. The TypeScript runtime check is not type checking.
 
 ## Кратко по-русски
 

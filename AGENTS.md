@@ -15,10 +15,11 @@ This file is intentionally compact. Detailed rules live in:
 Read only the specific reference file needed for the current task. Do not load broad catalogs or all reference docs by default.
 
 Native project skills live in `.agents/skills`; `.codex/skills` is the legacy
-library used by the selector. After selecting a task's workflows, use
+library used by the selector. For an ordinary task after selecting its workflows, use
 `python scripts/skill_catalog.py profile --project . --brief "<task>" --max-skills 12 --install`
-to provision a bounded native set. The profile is a cache, never a restriction
-on calling a necessary skill. Preserve user-owned resources and instructions.
+to provision a bounded task selection. Earlier managed entrypoints can remain
+discoverable; inspect `installation` in the profile. Preserve user-owned
+resources and instructions. A profile is not a security boundary.
 
 For managed compact discovery, the full library is passive under
 `srednoff-os/library` beside the active skills root. Keep its discovery marker
@@ -60,7 +61,9 @@ powershell -ExecutionPolicy Bypass -File "$HOME\.codex\scripts\srednoff-os-docto
 
 # Router And Selector Rule
 
-Before substantial work in UI/UX, web design, 3D web design, mobile/apps, SEO/PPC/growth, programming, architecture, production, security, migration, launch, or Srednoff OS maintenance tasks, run:
+Before substantial work, use the GOD MODE workflow below when explicitly
+requested. For other substantial tasks (including UI/UX, engineering,
+security and OS maintenance), run:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File "$HOME\.codex\scripts\srednoff-os-mode-router.ps1" -Brief "<task>" -Json
@@ -71,6 +74,13 @@ powershell -ExecutionPolicy Bypass -File "$HOME\.codex\scripts\select-quality-co
 Use `-Budget lean` for small fixes, `-Budget balanced` for normal implementation, `-Budget deep` for high-risk architecture/security/production/SEO/PPC/crypto/migration/launch work, and `-Budget turbo -Max 48` only after the user explicitly writes `TURBO`.
 
 Do not load the full 4500-record quality/cost kernel into model context. Use the selector and open only relevant selected `SKILL.md` files.
+
+For a user brief starting with `GOD MODE:`, run
+`python scripts/skill_catalog.py profile --project . --brief "<verbatim user brief>" --route --install`.
+Use the router's budget, capability limit, skill packs and validation gates
+recorded under `routing`. If routing fails or required packs do not fit,
+report the blocker instead of using a balanced profile. `TURBO` can combine
+with GOD MODE but neither changes permissions.
 
 ---
 
@@ -112,7 +122,9 @@ When `TURBO` is active:
 - Keep changes minimal, tested, and aligned with existing project style.
 - Add or update evals/tests for behavior-changing work.
 - Update README/QUALITY/CHANGELOG when public behavior or release evidence changes.
-- After each requested checkpoint, validate, commit, push, wait for GitHub Actions, then report a short status table.
+- Validate each checkpoint and commit when requested. Push, open a PR, merge,
+  deploy or release only within explicit user authorization. Passing validation
+  never grants publication permission.
 
 ---
 

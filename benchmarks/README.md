@@ -1,5 +1,27 @@
 # Reproducible Codex Benchmark
 
+The current `srednoff_os` arm is a **static prompt pilot**: it writes a
+short task-local AGENTS.md. It does not install the OS, run its routers,
+provision a native profile, or execute its quality gates. Do not report it
+as a measurement of the real OS.
+
+## Real-OS comparison procedure (not executed)
+
+1. Pin OS, task and oracle commits, identical model/CLI/runtime and tool and
+   approval policies. Use clean isolated Linux environments and separate
+   authenticated homes. Verify neither agent can read the oracle or either
+   peer workspace before using hidden cases.
+2. Start from identical task snapshots and briefs. Prove the control has
+   no OS instructions, hooks or skills. In the OS arm, install the pinned
+   distribution and initialize the project. Capture status and discovery.
+3. Run `profile --route --install` for the exact brief in the OS arm. Keep
+   profile JSON, routed gates, evidence of checks performed, model and
+   policy details. Run each arm in a separate fresh agent session.
+4. Keep expected answers outside both workspaces. Grade the patches with
+   the same independent oracle and retain artifact digests and environment
+   manifests. Include failures, skips, costs and human interventions. The
+   existing pilot neither performs this procedure nor proves isolation.
+
 This benchmark measures a clean Codex CLI control against the Srednoff OS policy
 arm. It deliberately does not call the control arm "raw" unless it meets all
 of the conditions below.

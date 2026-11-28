@@ -1,0 +1,140 @@
+"""Run the shipped, local engineering examples without installing toolchains."""
+
+import argparse
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def run_examples(package, seconds, go=None, typescript_js=None):
+    findings = {}
+    roots = (package / ".codex/skills", package / ".codex/srednoff-os/library",
+             package / "skills", package / "srednoff-os/library")
+
+    def fixture(skill, filename):
+        for root in roots:
+            path = root / skill / "references" / filename
+            if path.is_file():
+                return str(path)
+        raise ValueError(f"missing packaged example: {skill}/{filename}")
+
+    def blocked(name, reason):
+        findings[name] = {"status": "BLOCKED", "reason": reason}
+
+    def check(name, command, scratch, env=None):
+        try:
+            result = subprocess.run(command, cwd=scratch, env=env, timeout=seconds,
+                                    stdin=subprocess.DEVNULL, capture_output=True, text=True,
+                                    encoding="utf-8", errors="replace")
+            findings[name] = {"status": "PASS" if result.returncode == 0 else "FAIL",
+                              "exit_code": result.returncode}
+            if result.returncode:
+                findings[name]["diagnostic"] = (result.stderr or result.stdout).strip()[-1200:]
+            return result.returncode == 0
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            findings[name] = {"status": "FAIL", "reason": type(exc).__name__}
+            return False
+
+    debugger = "staff-debugger-agent"
+    property_skill = "property-based-testing"
+    specialist = "language-specialist-agent"
+    node = shutil.which("node")
+    go = go or shutil.which("go")
+    rustc = shutil.which("rustc")
+    clang = shutil.which("clang++")
+    tsc = shutil.which("tsc")
+    with TemporaryDirectory(prefix="srednoff-examples-") as scratch:
+        if sys.version_info >= (3, 11):
+            check("python", [sys.executable, fixture("python-async-await-patterns", "test_asyncio_ownership.py")],
+                  scratch)
+        else:
+            blocked("python", "Python 3.11+ required for TaskGroup")
+        ts_sample = fixture("typescript-strictness-migration", "api_type_contract.ts")
+        version = ()
+        if node:
+            try:
+                raw = subprocess.check_output([node, "--version"], cwd=scratch, timeout=min(10, seconds),
+                                              text=True, stdin=subprocess.DEVNULL)
+                match = re.fullmatch(r"v(\d+)\.(\d+)\.\d+", raw.strip())
+                version = tuple(map(int, match.groups())) if match else ()
+            except (OSError, subprocess.SubprocessError):
+                pass
+        if version >= (18, 0):
+            check("node", [node, "--test", fixture(debugger, "node-flush-snapshot.test.mjs"),
+                           fixture(property_skill, "stateful-queue.test.mjs")], scratch)
+        else:
+            blocked("node", "Node.js 18+ with node:test required")
+        if version >= (22, 6):
+            check("typescript-runtime", [node, "--experimental-strip-types", ts_sample], scratch)
+        else:
+            blocked("typescript-runtime", "Node.js 22.6+ required for TypeScript type stripping")
+        compiler = ([node, typescript_js] if node and typescript_js else [tsc] if tsc else None)
+        if compiler:
+            check("typescript-compiler", [*compiler, "--strict", "--noEmit", "--target", "ES2022",
+                                          "--noUncheckedIndexedAccess", "--exactOptionalPropertyTypes", ts_sample],
+                  scratch)
+        else:
+            blocked("typescript-compiler", "TypeScript 5.4+ compiler not found")
+        if go:
+            env = dict(os.environ, GOTOOLCHAIN="local", GOPROXY="off", GOSUMDB="off", GOENV="off")
+            check("go", [go, "test", "-count=1", fixture(debugger, "go_lifecycle_test.go")], scratch, env)
+            check("go-fuzz-seeds", [go, "test", "-count=1", fixture(property_skill, "line_endings_fuzz_test.go")],
+                  scratch, env)
+        else:
+            blocked("go", "Go compiler not found")
+            blocked("go-fuzz-seeds", "Go compiler not found")
+        suffix = ".exe" if os.name == "nt" else ""
+        if rustc:
+            binary = str(Path(scratch) / ("ownership" + suffix))
+            if check("rust-compile", [rustc, "--test", fixture(debugger, "rust_ownership.rs"), "-o", binary], scratch):
+                check("rust", [binary], scratch)
+            else:
+                blocked("rust", "Rust compilation failed")
+        else:
+            blocked("rust", "rustc not found")
+        if clang:
+            binary = str(Path(scratch) / ("projection" + suffix))
+            if check("cpp-compile", [clang, "-std=c++17", fixture(specialist, "owned_projection.cpp"),
+                                     "-o", binary], scratch):
+                check("cpp", [binary], scratch)
+            else:
+                blocked("cpp", "C++ compilation failed")
+        else:
+            blocked("cpp", "compatible clang++ and linker not found")
+        blocked("kotlin", "requires a configured JVM test project with kotlin-test and kotlinx-coroutines-test")
+    return findings
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--go", type=Path, help="Explicit local Go executable")
+    parser.add_argument("--typescript-js", type=Path, help="Explicit local TypeScript tsc.js")
+    parser.add_argument("--timeout", type=int, default=90)
+    args = parser.parse_args()
+    if not 1 <= args.timeout <= 180:
+        parser.error("timeout must be between 1 and 180 seconds")
+    for binary in (args.go, args.typescript_js):
+        if binary is not None and not binary.is_file():
+            parser.error("explicit tool path must be an existing file")
+    try:
+        checks = run_examples(ROOT, args.timeout, str(args.go.resolve()) if args.go else None,
+                              str(args.typescript_js.resolve()) if args.typescript_js else None)
+    except ValueError as exc:
+        print(json.dumps({"status": "FAIL", "reason": str(exc)}))
+        return 1
+    failed = any(check["status"] == "FAIL" for check in checks.values())
+    status = "FAIL" if failed else "PARTIAL" if any(x["status"] == "BLOCKED" for x in checks.values()) else "PASS"
+    print(json.dumps({"status": status, "checks": checks}, indent=2))
+    return int(failed)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

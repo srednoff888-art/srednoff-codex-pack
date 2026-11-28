@@ -18,7 +18,7 @@ Repository-level SPDX metadata is not permission to reuse a component.
 | [Sentry Skills](https://github.com/getsentry/skills) | main | `a582c51ee29d0f35e6ac321340796f77d43da733` | Apache 2.0 root | Reference-only evidence-backed review. Avoid default PR operations. |
 | [Sentry application](https://github.com/getsentry/sentry) | master | `8dd7ca92a1d8dc717eacb352d04ed38a68d91d42` | GitHub NOASSERTION | Inspected `.agents/skills/sentry-backend-bugs/SKILL.md`; product-specific examples and incident counts not generalized. |
 | [Samber Go](https://github.com/samber/cc-skills-golang) | main | `d68d80aec298e1b74b37c2a472c002b5217248b3` | MIT root and checked skill frontmatter | Adapt version-aware concurrency checks and testing; read supporting references only on demand. |
-| [OpenAI Skills](https://github.com/openai/skills) | main | `49f948faa9258a0c61caceaf225e179651397431` | `gh-fix-ci/LICENSE.txt`: Apache 2.0; comment component not established | Adapt log identity and approval workflow; no GitHub helpers executed. |
+| [OpenAI Skills](https://github.com/openai/skills) | main | `49f948faa9258a0c61caceaf225e179651397431` | `gh-fix-ci/LICENSE.txt` and `gh-address-comments/LICENSE.txt`: Apache 2.0 | Adapt log identity and approval workflow; comments remain reference-only; no GitHub helpers executed. |
 | [WSHObson](https://github.com/wshobson/agents) | main | `c96b5f6552dba32e4492307493ee613581430715` | MIT root | Pinned references for Python/Rust only. Validate examples against actual toolchains. |
 | [Anthropic Skills](https://github.com/anthropics/skills) | main | `e4bb5d960d87126ff3b3a8af1a104b7db67560ba` | `skills/mcp-builder/LICENSE.txt`: Apache 2.0 | Reference-only MCP design/evaluation workflow, no built-in external services copied. |
 | [MCP specification](https://github.com/modelcontextprotocol/modelcontextprotocol) | main | `fdc75bd0668db05f5b43e4fc76c2e5aa54296a42` | Mixed / NOASSERTION | Revision-specific lifecycle reference, not an Agent Skill. |
@@ -51,3 +51,13 @@ bodies and supporting artifacts, MCP SDK conformance suites, JVM/TypeScript
 specialization, empirical context/quality comparisons, and external reviewer
 runtime validation. No numerical quality scores assigned without an agreed
 review of the full candidate and its supporting material.
+
+RC provenance check: 31 unique pinned component files matched their
+SHA-256 digests; ten are classified ADAPT and twenty-one REFERENCE_ONLY.
+Adapted MIT technical material has local notices for Samuel Berthe, Seth
+Hobson and Jesse Vincent. The OpenAI CI workflow is a conceptual adaptation
+under its component Apache-2.0 license; its sources and helper were not
+redistributed. Restricted C++ guideline text and Trail of Bits reciprocal
+material remain link-only. A matching hash proves identity, not license
+compatibility or legal clearance; unresolved reference-only license fields
+are not permission to redistribute.

@@ -1123,6 +1123,30 @@ ENGINEERING_LANGUAGE_RULES = (
      ("fuzz", "property", "corpus", "generator", "shrink", "invariant")),
 )
 
+RUSSIAN_ENGINEERING_RULES = (
+    ("staff-debugger-agent",
+     ("golang", "go", "горутин", "rust", "tokio", "node", "typescript", "javascript"),
+     ("асинхрон", "жизненный цикл задач", "жизненного цикла задач", "отмена контекста",
+      "отмена задач", "отмена запроса", "гонк", "гонок", "взаимоблокиров", "дедлок",
+      "утечк горутин", "утечка горутин", "утечки горутин", "обёртыван", "обертыван",
+      "оборачиван", "цепочк ошибок", "владен", "безопасность памяти", "потоков")),
+    ("python-async-await-patterns", ("python", "питон", "asyncio", "taskgroup"),
+     ("асинхрон", "отмен", "жизненн", "утечк задач", "очеред", "таймаут")),
+    ("typescript-strictness-migration", ("typescript", "тайпскрипт", "tsc"),
+     ("совместимост типов", "совместимость типов", "совместимости типов", "вывод типов",
+      "деклараци", "условн тип", "условные тип", "дискриминируем")),
+    ("language-specialist-agent", ("kotlin", "котлин", "jvm", "c++", "c/c++", "clang"),
+     ("корутин", "сопрограм", "отмен", "утечк", "владен", "безопасност памят",
+      "безопасность памяти", "неопределённ", "неопределенн", "санитайзер", "дамп поток")),
+    ("database-engineer-agent", ("postgresql", "postgres", "постгрес", "sqlstate"),
+     ("изоляци", "сериализац", "идемпотент", "аномали транзакц")),
+    ("test-driven-development", ("регрессион", "регрессия", "регрессий"),
+     ("тест", "провер", "воспроизвед")),
+    ("property-based-testing", ("фаззинг", "фазз-тест", "фаззинг-тест", "тестирование на основе свойств",
+                                "тестирование свойств", "тесты на свойства", "генеративное тестирование"),
+     ("фазз", "фаззинг", "свойств", "генератив", "инвариант", "корпус")),
+)
+
 
 def apply_direct_skill_aliases(enriched: list[dict], skill_index: list[dict], brief_haystack: str) -> None:
     if not enriched:
@@ -1136,7 +1160,7 @@ def apply_direct_skill_aliases(enriched: list[dict], skill_index: list[dict], br
     candidates.extend(
         (name, all(any(contains_term(brief_haystack, term) for term in terms)
                    for terms in (languages, risks)))
-        for name, languages, risks in ENGINEERING_LANGUAGE_RULES
+        for name, languages, risks in (*ENGINEERING_LANGUAGE_RULES, *RUSSIAN_ENGINEERING_RULES)
     )
     for skill_name, matched in candidates:
         if skill_name in direct_names:

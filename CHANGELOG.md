@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- Connect explicit GOD MODE to the installed native workflow with actual
+  router budgets, packs and validation gates. Record retained native skills
+  without pruning user files; add Russian engineering routing cases.
+- Propagate individual Windows CI check failures; report runnable and
+  blocked engineering examples separately. Scope the static benchmark
+  pilot accurately. No release version bump or new skills.
+
 ## 2026-11-16
 
 ### Added

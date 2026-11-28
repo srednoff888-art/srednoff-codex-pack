@@ -79,7 +79,7 @@
       "revision": "49f948faa9258a0c61caceaf225e179651397431",
       "path": "skills/.curated/gh-address-comments/SKILL.md",
       "sha256": "77389eefd3fb6584210668ca8e43f4b8de87e7722ddd953474bc9e24cdfaaedd",
-      "license": "not yet verified",
+      "license": "Apache-2.0 component",
       "canonical_skill": "pr-review-response-agent",
       "decision": "REFERENCE_ONLY"
     },

@@ -154,7 +154,7 @@ flowchart TB
 
     subgraph V["4. Evidence"]
         J --> K["Doctor, evals, validators"]
-        K --> L["Commit, push, CI"]
+        K --> L["Local commit; remote only with approval"]
         L --> M["Short factual report"]
     end
 
@@ -238,8 +238,18 @@ Design principle: the kernel is not model context. It is a script-readable catal
 | `production` | deep | 24 | Launch, deploy, SEO/PPC/growth, mobile, 3D |
 | `critical` | deep | 32 | Security, auth, data, payments, migrations, audits |
 | `TURBO` | turbo | 48 | Only after the literal user command `TURBO` |
+| `GOD MODE:` | deep (turbo when combined) | 32 (48 when combined) | Explicit prefix for the critical engineering workflow |
 
 TURBO raises useful validation depth. It does not bypass destructive, paid, production, secret-sensitive, license-sensitive, or irreversible-action confirmation rules.
+
+Use `python scripts/skill_catalog.py profile --project . --brief "GOD MODE: SDK compatibility" --route --install`.
+The installed profile records the actual router budget, packs, omissions
+and gates. Passing a check never authorizes a push, merge or release.
+The distribution remains v2.1.2: 416 indexed skills, a script-only
+4,500-record kernel and 31 pinned upstream component references.
+These are not counts of installed skills or proof of model effectiveness.
+See the [Principal Engineering RC report](docs/principal-engineering-rc.md)
+for local evidence and remaining release blockers.
 
 ## Release Evidence
 
@@ -281,6 +291,10 @@ workflows for code, design, advertising, 3D, websites, and UI/UX.
 ```powershell
 python scripts/skill_catalog.py profile --project . --brief "Your task" --max-skills 12 --install
 ```
+
+The limit bounds this task's selection, not every previously installed
+entrypoint. See `installation` in profile JSON for project-native counts.
+Earlier files are retained; user resources are not deleted.
 
 Read the [Russian introduction](README.ru.md). Model effectiveness and monetary
 ROI require actual task benchmarks; structural validation is reported separately.
