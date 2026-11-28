@@ -27,7 +27,7 @@ $RecommendedCommand = if ($ResolvedManifest) {
 
 $Result = [ordered]@{
     name = "Srednoff OS RU import wrapper"
-    version = "v2.1.2"
+    version = "v2.2.0"
     project = $Root
     mode = "recommendation-only"
     executed = $false

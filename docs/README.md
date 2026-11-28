@@ -1,6 +1,6 @@
 # Srednoff OS Documentation
 
-This directory is the public documentation layer for Srednoff OS v2.1.2.
+This directory is the public documentation layer for Srednoff OS v2.2.0.
 
 ## Navigation
 
@@ -15,7 +15,8 @@ This directory is the public documentation layer for Srednoff OS v2.1.2.
 | [Risk Model](risk-model.md) | Risk classes, allowed actions, blocked actions, residual risks, and review triggers |
 | [Validation](validation.md) | Local and CI release gates, doctor checks, and evidence table |
 | [Benchmark v2 plan](benchmark-v2-plan.md) | Measurement integrity, arm definitions, selector ROI, and public-claim gates |
-| [Principal Engineering](principal-engineering.md) | Explicit GOD MODE, Git evidence checks, and current checkpoint limitations |
+| [Principal Engineering](principal-engineering.md) | GOD MODE, regression gates, Git evidence, memory, and handoff V2 |
+| [Release and upgrade](../RELEASE.md) | Verified release checks, installation, and known limits |
 | [Growth, Web, and Mini Apps pack](growth-web-miniapps-skill-pack.md) | 54 selector-first skills for paid media, SEO, websites, Telegram, and Mini Apps |
 
 ## Documentation Principles

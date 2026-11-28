@@ -83,7 +83,7 @@ if ($Questions.Count -eq 0) {
 
 $Result = [ordered]@{
     name = "Srednoff OS design brief generator"
-    version = "v2.1.2"
+    version = "v2.2.0"
     project = Resolve-PathOrLiteral -Path $ProjectPath
     mode = $Domain.mode
     domains = @($Domains)

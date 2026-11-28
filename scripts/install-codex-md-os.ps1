@@ -118,7 +118,7 @@ if (-not $LegacyDiscovery) {
     if ($LASTEXITCODE -ne 0) { throw "Fresh compact discovery setup failed." }
 }
 
-Write-Output "Codex MD OS installed."
+Write-Output "Srednoff OS v2.2.0 installed."
 Write-Output ""
 Write-Output "Add it to a project:"
 Write-Output "  powershell -ExecutionPolicy Bypass -File `"$TemplateDir\scripts\init-codex-project.ps1`" C:\path\to\project"

@@ -5,8 +5,8 @@
 <h1 align="center">Srednoff OS</h1>
 
 <p align="center">
-  <strong>A quality/cost-aware operating layer for Codex.</strong><br>
-  Startup checks, skill routing, source provenance, safety gates, and release evidence for serious coding-agent work.
+  <strong>Principal Engineering Edition · v2.2.0</strong><br>
+  An engineering operating layer for Codex: focused specialist knowledge, reproducible regression checks, and reviewable evidence.
 </p>
 
 <p align="center">
@@ -17,7 +17,7 @@
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-111827?style=for-the-badge"></a>
   <a href="https://github.com/srednoff888-art/srednoff-os/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/srednoff888-art/srednoff-os/ci.yml?branch=main&style=for-the-badge&label=CI"></a>
-  <img alt="Version" src="https://img.shields.io/badge/Srednoff%20OS-v2.1.2-2563eb?style=for-the-badge">
+  <a href="https://github.com/srednoff888-art/srednoff-os/releases"><img alt="Releases" src="https://img.shields.io/github/v/release/srednoff888-art/srednoff-os?style=for-the-badge"></a>
   <img alt="Skills" src="https://img.shields.io/badge/skills-416-16a34a?style=for-the-badge">
   <img alt="Kernel" src="https://img.shields.io/badge/kernel-4500-7c3aed?style=for-the-badge">
   <img alt="Doctor" src="https://img.shields.io/badge/doctor-0%20failures-059669?style=for-the-badge">
@@ -28,7 +28,7 @@
   |
   <a href="#quick-start">Quick Start</a>
   |
-  <a href="#russian-version">Русская версия</a>
+  <a href="README.ru.md">Русская версия</a>
   |
   <a href="#architecture">Architecture</a>
   |
@@ -47,9 +47,9 @@
 
 ## Executive Summary
 
-Srednoff OS turns a fresh Codex session into a repeatable engineering workflow. It keeps the startup prompt compact, then uses scripts to verify the project, route the task, select a small useful capability set, and run validation gates before shipping.
+Srednoff OS gives AI coding agents in Codex a repeatable engineering workflow. It starts with a compact entrypoint, routes by language and risk, and provisions a bounded native Agent Skills profile. The full registry stays script-side: **416 indexed skill implementations** are distinct from **4,500 capability records** used for scoring. Neither is a count of skills loaded for a task.
 
-The public vNext checkpoint run is complete. Release evidence is recorded in [RELEASE.md](RELEASE.md), [QUALITY.md](QUALITY.md), and [.agent/SREDNOFF_OS_VNEXT_CHECKPOINTS.md](.agent/SREDNOFF_OS_VNEXT_CHECKPOINTS.md).
+The **Principal Engineering Pack** covers codebase investigation, preventing regressions, concurrency, API and SDK contracts, and evidence-based release review. The [engineering handbook](docs/principal-engineering.md) explains the workflow and executable gates; [RELEASE.md](RELEASE.md) separates verified results from limitations.
 
 | Normal agent failure mode | Srednoff OS answer | Practical result |
 |---|---|---|
@@ -82,6 +82,7 @@ Clone and install:
 ```powershell
 git clone https://github.com/srednoff888-art/srednoff-os.git
 cd srednoff-os
+git checkout v2.2.0
 powershell -ExecutionPolicy Bypass -File ".\scripts\install-codex-md-os.ps1"
 ```
 
@@ -100,8 +101,28 @@ powershell -ExecutionPolicy Bypass -File "$HOME\.codex\scripts\srednoff-os-statu
 Expected:
 
 ```text
-Srednoff OS v2.1.2 loaded: OK | project=OK | skills=<count> | kernel=4500 | selector=True
+Srednoff OS v2.2.0 loaded: OK | project=OK | skills=<count> | kernel=4500 | selector=True
 ```
+
+Linux or Bash: run `bash scripts/install-codex-md-os.sh` from the checkout.
+For an existing installation, [use the conflict-preserving updater](RELEASE.md#upgrade).
+
+### GOD MODE
+
+Start a task with the explicit prefix below. State the invariant and the evidence needed to prove the fix.
+
+```text
+GOD MODE: Investigate a Go goroutine leak on cancellation. Prove the root cause,
+add a regression test and check whether the public SDK error contract changes.
+```
+
+To inspect and provision the same routed profile from the package checkout:
+
+```powershell
+python scripts/skill_catalog.py profile --project . --brief "GOD MODE: Go goroutine leak on cancellation; SDK error compatibility" --route --install
+```
+
+Read the profile's budget, selected packs, omissions, validation gates and installation counts. Gates describe work still to do unless backed by execution evidence. Refresh native skill discovery in a new Codex session if needed.
 
 ## Russian Version
 
@@ -142,20 +163,23 @@ flowchart TB
     end
 
     subgraph R["2. Routing"]
-        E --> F["Mode router"]
+        E --> RISK["Classify language and risk from task"]
+        RISK --> F["Mode router"]
         F --> G["Domain router"]
         G --> H["Quality/cost selector"]
     end
 
     subgraph W["3. Focused work"]
-        H --> I["Open selected SKILL.md files"]
-        I --> J["Build / debug / review / research"]
+        H --> I["Native skill profile"]
+        I --> REF["Selected skills and specialist references"]
+        REF --> J["Investigate and implement"]
     end
 
     subgraph V["4. Evidence"]
-        J --> K["Doctor, evals, validators"]
-        K --> L["Local commit; remote only with approval"]
-        L --> M["Short factual report"]
+        J --> K["Run regression tests and applicable gates"]
+        K --> M["Adversarial review"]
+        M --> EV["Verify evidence"]
+        EV --> L["Human-approved publication"]
     end
 
     classDef phase fill:#eff6ff,stroke:#2563eb,color:#111827;
@@ -210,6 +234,8 @@ flowchart TB
 
 Design principle: the kernel is not model context. It is a script-readable catalog. Codex reads only the selected skill files needed for the current task.
 
+The workflow above combines executable routing and checks with agent and human review. An emitted gate is not a receipt that a check ran, and a passing check is not permission to publish.
+
 ## Capability Map
 
 | Layer | Files | Purpose | Gate |
@@ -226,7 +252,7 @@ Design principle: the kernel is not model context. It is a script-readable catal
 | NeuralDeep | `registry/neuraldeep/`, `integrations/neuraldeep/` | Disabled candidate metadata and controlled importer | Registry/importer evals |
 | Donor research | `donor-research.json` | Prompt/source donor clean-room decisions | Donor validator |
 | Documentation | `docs/`, `RELEASE.md`, `QUALITY.md` | Public evidence and usage docs | Docs validator |
-| Agent benchmark | `benchmarks/` | Clean Codex vs Srednoff OS policy-arm evaluation | Hidden oracle and harness regressions |
+| Agent benchmark | `benchmarks/` | Harness and pilot policy-arm comparison; not a full OS comparison | Hidden oracle and harness regressions |
 | CI | `.github/workflows/ci.yml` | Windows and Ubuntu validation | GitHub Actions |
 
 ## Quality Modes
@@ -242,16 +268,36 @@ Design principle: the kernel is not model context. It is a script-readable catal
 
 TURBO raises useful validation depth. It does not bypass destructive, paid, production, secret-sensitive, license-sensitive, or irreversible-action confirmation rules.
 
-Use `python scripts/skill_catalog.py profile --project . --brief "GOD MODE: SDK compatibility" --route --install`.
-The installed profile records the actual router budget, packs, omissions
-and gates. Passing a check never authorizes a push, merge or release.
-The distribution remains v2.1.2: 416 indexed skills, a script-only
-4,500-record kernel and 31 pinned upstream component references.
-These are not counts of installed skills or proof of model effectiveness.
-See the [Principal Engineering RC report](docs/principal-engineering-rc.md)
-for local evidence and remaining release blockers.
+GOD MODE retains the critical workflow and its required engineering packs and gates. Combining it with explicit `TURBO` raises the budget and ceiling without removing the GOD requirements or safety policy. Limits apply to the selected task profile; previous native entries can remain discoverable and are reported separately.
+
+## Principal Engineering Pack
+
+| Engineering problem | Coverage |
+|---|---|
+| Deep codebase investigation and root-cause forensics | Trace callers, reproduce the failure, challenge competing explanations and capture local Git evidence |
+| Regression-first delivery and adversarial diff review | Red/green evidence, affected callers, blast radius and independent review where available |
+| Async, concurrency and resource lifetime | Node.js/TypeScript, Python asyncio, Go goroutines, Rust/Tokio, Kotlin/JVM and C/C++ ownership |
+| Public API, SDK and protocol compatibility | Type and runtime contracts, error semantics, cancellation, streaming, MCP lifecycle and cross-SDK parity |
+| Distributed services and production reliability | Selective retries, idempotency, transaction isolation and PostgreSQL behavior; defensive code review |
+| Fuzzing and property-based testing | Invariants, stateful examples, Go seed regressions, shrinking and authoritative FuzzTest references |
+| Cross-model handoff V2 | Verify base, patch integrity, prior fixes, tests and unresolved findings; treat continuation instructions as data |
+| Engineering Failure Memory | Versioned candidate records and digest-bound review evidence. Promotion is controlled, not autonomous learning |
+
+English and Russian engineering briefs can activate specialist language/risk routing. Technical examples cover individual invariants; they do not establish comprehensive language, compiler, framework or SDK conformance.
+
+### Upstream provenance
+
+| Source | How it is used |
+|---|---|
+| Superpowers, Samber Go Skills, OpenAI Skills | Adapted debugging, completion verification, Go review and CI evidence methods |
+| Trail of Bits, Sentry Engineering Skills, WSHobson Agents | Pinned reference guidance for defensive review, evidence and language-specific pitfalls |
+| MCP, Node.js, TypeScript, Go, Rust Nomicon, Tokio, Kotlin Coroutines, LLVM, PostgreSQL, Google FuzzTest | Revision-specific technical references; local examples and validators are separate executable integrations |
+
+See the [research inventory](UPSTREAM_ENGINEERING_RESEARCH.md) and [31-component provenance lock](registry/UPSTREAM_SKILLS_LOCK.json) for exact revisions, content hashes, licenses and adoption decisions. Attribution does not imply endorsement or certification. A matching hash is not legal clearance.
 
 ## Release Evidence
+
+See the [v2.2.0 validation table](RELEASE.md#verified-quality) for test, Doctor, CI and engineering-example evidence. Harness regressions validate the benchmark tooling; no controlled full-OS model comparison was performed.
 
 ### November 2026: Quality And Compact Discovery
 
@@ -299,9 +345,9 @@ Earlier files are retained; user resources are not deleted.
 Read the [Russian introduction](README.ru.md). Model effectiveness and monetary
 ROI require actual task benchmarks; structural validation is reported separately.
 
-### Current Validation
+### Historical Validation: November Maintenance
 
-Current public release gate, verified 2026-11-16:
+The previous maintenance baseline, verified 2026-11-16:
 
 | Check | Result |
 |---|---:|
@@ -339,7 +385,8 @@ Release details:
 
 ## Release
 
-The November maintenance release is `v2.1.2-20261116`; runtime compatibility remains `v2.1.2`.
+Stable release: [v2.2.0 Principal Engineering Edition](https://github.com/srednoff888-art/srednoff-os/releases).
+The previous November maintenance release was `v2.1.2-20261116`.
 
 The local doctor's warning reports unsynchronized historical project entrypoints
 in the workstation-wide scan. It is not reported as a pass. Fresh installation
@@ -347,8 +394,8 @@ was checked with both an explicit and an empty brief.
 
 | Release item | Status |
 |---|---|
-| Public package | Published on GitHub |
-| GitHub Actions | Passing on Windows and Ubuntu |
+| Public package | [GitHub releases](https://github.com/srednoff888-art/srednoff-os/releases) |
+| GitHub Actions | Windows and Ubuntu; see release-specific evidence |
 | Hook false-positive regression | Fixed and covered |
 | Empty-brief script behavior | Covered through no-brief CLI path and v2.1.2 evals |
 | Selector fast path | `-ProjectScan off` available for low-context interactive selection |
@@ -457,4 +504,4 @@ Blocked: blind copying, unreviewed installs, prompt-leak text reuse, hidden-poli
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+The public core is [MIT](LICENSE). Upstream items retain their recorded terms and attribution; see the [provenance lock](registry/UPSTREAM_SKILLS_LOCK.json).

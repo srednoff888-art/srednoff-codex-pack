@@ -188,7 +188,7 @@ if (Test-Path -LiteralPath $RegistryPath -PathType Leaf) {
 
 $Result = [ordered]@{
     name = "Srednoff OS domain router"
-    version = "v2.1.2"
+    version = "v2.2.0"
     project = Resolve-PathOrLiteral -Path $ProjectPath
     mode = $Mode.mode
     turbo = [bool]$Mode.turbo

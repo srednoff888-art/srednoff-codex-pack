@@ -118,7 +118,7 @@ foreach ($Source in $Sources) {
 $IssueItems = @($Issues.ToArray())
 $Result = [ordered]@{
     name = "Srednoff OS donor research validator"
-    version = "v2.1.2"
+    version = "v2.2.0"
     manifest = $ManifestPath
     sources = $Sources.Count
     issues = $IssueItems.Count

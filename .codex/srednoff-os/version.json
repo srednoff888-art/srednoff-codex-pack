@@ -1,10 +1,11 @@
 {
   "name": "Srednoff OS",
-  "version": "v2.1.2",
-  "maintenance_release": "v2.1.2-20261116",
-  "maintained_at": "2026-11-16",
+  "version": "v2.2.0",
+  "edition": "Principal Engineering Edition",
+  "maintenance_release": "v2.2.0",
+  "maintained_at": "2026-11-28",
   "installable_skills": 416,
-  "released_at": "2026-06-30",
+  "released_at": "2026-11-28",
   "baseline": {
     "kernel_records": 4500,
     "skill_records": 3300,
@@ -51,6 +52,12 @@
     "mcp-tool-inventory-diff",
     "entrypoint-character-budget",
     "project-safe-three-way-update",
-    "persisted-design-brief"
+    "persisted-design-brief",
+    "god-mode-native-engineering-routing",
+    "bilingual-language-and-risk-routing",
+    "pinned-upstream-engineering-references",
+    "engineering-failure-memory",
+    "cross-model-handoff-v2",
+    "deterministic-engineering-gates"
   ]
 }
