@@ -1098,21 +1098,29 @@ PRINCIPAL_BRIEF_ALIASES = (
 
 ENGINEERING_LANGUAGE_RULES = (
     ("staff-debugger-agent", ("golang", "go.mod", "goroutines", "goroutine", "go test", "go channel",
-                             "go race", "go worker pool", "go concurrency", "go cancellation", "go deadlock"),
-     ("goroutine", "goroutines", "concurrency", "channel", "cancel", "cancellation", "race", "deadlock", "leak")),
+                             "go race", "go worker pool", "go concurrency", "go cancellation", "go deadlock",
+                             "go typed error", "errors.as", "errors.is"),
+     ("goroutine", "concurrency", "channel", "cancel", "race", "deadlock", "leak", "typed error", "errors.as", "errors.is")),
     ("staff-debugger-agent", ("rust", "tokio"),
-     ("async", "select", "joinset", "drop", "cancellation", "lifetime", "lifetimes", "concurrency", "deadlock")),
+     ("async", "select", "joinset", "drop", "cancellation", "lifetime", "concurrency", "deadlock",
+      "send/sync", "borrow checker", "ownership")),
     ("staff-debugger-agent", ("node", "node.js", "nodejs", "javascript", "typescript"),
      ("sse", "streams", "streaming", "promise", "promises", "abortcontroller", "async", "flush", "backpressure")),
     ("python-async-await-patterns", ("python", "asyncio", "taskgroup"),
      ("async", "taskgroup", "asyncio", "cancellation", "timeout", "queue", "structured concurrency")),
     ("typescript-strictness-migration", ("typescript", "tsc"),
      ("conditional types", "mapped types", "discriminated union", "public types", "type compatibility",
-      "declaration", "declarations", "strictness", "strict mode", "generic inference", "typed events")),
+      "declaration", "declarations", "strictness", "strict mode", "generic inference", "typed events", "noinfer")),
     ("test-driven-development", ("flaky", "flakiness", "async", "concurrent"),
      ("regression", "tests", "test", "flake", "fake timers")),
     ("database-engineer-agent", ("postgresql", "postgres", "sqlstate"),
      ("serializable", "40001", "write skew", "serialization failure", "idempotency", "transaction isolation")),
+    ("language-specialist-agent", ("kotlin", "jvm", "kotlinx.coroutines"),
+     ("coroutine", "cancellation", "structured concurrency", "virtual time", "thread dump", "jfr")),
+    ("language-specialist-agent", ("c++", "c/c++", "clang", "cpp", "c memory", "c sanitizer"),
+     ("memory safety", "ownership", "undefined behavior", "sanitizer", "asan", "ubsan", "lifetime")),
+    ("property-based-testing", ("property-based", "property based", "stateful property", "fuzzing", "fuzz test"),
+     ("fuzz", "property", "corpus", "generator", "shrink", "invariant")),
 )
 
 

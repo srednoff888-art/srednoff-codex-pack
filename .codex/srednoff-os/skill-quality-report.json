@@ -1331,7 +1331,7 @@
     {
       "name": "language-specialist-agent",
       "description_chars": 134,
-      "body_words": 121,
+      "body_words": 172,
       "findings": [],
       "validation": "structural-only"
     },
@@ -1919,7 +1919,7 @@
     {
       "name": "property-based-testing",
       "description_chars": 122,
-      "body_words": 77,
+      "body_words": 117,
       "findings": [],
       "validation": "structural-only"
     },
@@ -2479,7 +2479,7 @@
     {
       "name": "staff-debugger-agent",
       "description_chars": 124,
-      "body_words": 545,
+      "body_words": 568,
       "findings": [],
       "validation": "structural-only"
     },
@@ -2731,7 +2731,7 @@
     {
       "name": "typescript-strictness-migration",
       "description_chars": 107,
-      "body_words": 155,
+      "body_words": 169,
       "findings": [],
       "validation": "structural-only"
     },

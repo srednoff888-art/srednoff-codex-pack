@@ -190,6 +190,96 @@
       "license": "Node.js repository notices; docs not redistributed",
       "canonical_skill": "staff-debugger-agent",
       "decision": "REFERENCE_ONLY"
+    },
+    {
+      "repository": "rust-lang/nomicon",
+      "revision": "b0bb569883a3e65ab19d4f1adf1b8dbc1629d0a6",
+      "path": "src/send-and-sync.md",
+      "sha256": "836230e655636819ce631910ff3c72d96d9919924c059570881da23eca0dc455",
+      "license": "Apache-2.0 license text verified; reference only",
+      "canonical_skill": "staff-debugger-agent",
+      "decision": "REFERENCE_ONLY"
+    },
+    {
+      "repository": "tokio-rs/tokio",
+      "revision": "0dfdc6ac20029a0c0271626379504318d4f1c7f2",
+      "path": "tokio/src/macros/select.rs",
+      "sha256": "8f183fb17c6c92d9195545eff29c0d309436736dc976f8204a4223084b862488",
+      "license": "MIT",
+      "canonical_skill": "staff-debugger-agent",
+      "decision": "REFERENCE_ONLY"
+    },
+    {
+      "repository": "golang/go",
+      "revision": "3fabb12ed4319bf21867d5ad5ff0032b9f21c8b1",
+      "path": "src/errors/wrap.go",
+      "sha256": "098116636610ae87dd80e49c4dbe6a2b6c37918d7e1af35ded005be621d68a40",
+      "license": "BSD-3-Clause",
+      "canonical_skill": "staff-debugger-agent",
+      "decision": "REFERENCE_ONLY"
+    },
+    {
+      "repository": "golang/go",
+      "revision": "3fabb12ed4319bf21867d5ad5ff0032b9f21c8b1",
+      "path": "src/runtime/race/doc.go",
+      "sha256": "cdfc84978384bc2368238913c18051bcd5f970b87d39b0b407f244dcd0025dc5",
+      "license": "BSD-3-Clause",
+      "canonical_skill": "staff-debugger-agent",
+      "decision": "REFERENCE_ONLY"
+    },
+    {
+      "repository": "microsoft/TypeScript",
+      "revision": "c63de15a992d37f0d6cec03ac7631872838602cb",
+      "path": "src/lib/es5.d.ts",
+      "sha256": "587eb6543e89bedff1e048b81fd68de5f7a37437e84171d51427f78abc6918ef",
+      "license": "Apache-2.0",
+      "canonical_skill": "typescript-strictness-migration",
+      "decision": "REFERENCE_ONLY"
+    },
+    {
+      "repository": "Kotlin/kotlinx.coroutines",
+      "revision": "7f4d6cf2414937b50291df6169a69afbaf9c5a20",
+      "path": "kotlinx-coroutines-test/README.md",
+      "sha256": "451524b562fbc14983594d067939d81c1a37a9b60740be21a563c4feb8ab6760",
+      "license": "Apache-2.0",
+      "canonical_skill": "language-specialist-agent",
+      "decision": "REFERENCE_ONLY"
+    },
+    {
+      "repository": "llvm/llvm-project",
+      "revision": "87f0227cb60147a26a1eeb4fb06e3b505e9c7261",
+      "path": "clang/docs/AddressSanitizer.rst",
+      "sha256": "0b7831a908662ac500b58afc9df6c9eb4deeba0e6335f76b6e81246337290d25",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "canonical_skill": "language-specialist-agent",
+      "decision": "REFERENCE_ONLY"
+    },
+    {
+      "repository": "isocpp/CppCoreGuidelines",
+      "revision": "5baf9fe252d034e8363217efc6e12c2215f2a442",
+      "path": "CppCoreGuidelines.md",
+      "sha256": "c5740ff14a1e737e27d2e63dd0fc03cc1d38558468a9676209fd99b0d0ddcd17",
+      "license": "Standard C++ Foundation restricted license; no content copied",
+      "canonical_skill": "language-specialist-agent",
+      "decision": "REFERENCE_ONLY"
+    },
+    {
+      "repository": "golang/go",
+      "revision": "3fabb12ed4319bf21867d5ad5ff0032b9f21c8b1",
+      "path": "src/testing/fuzz.go",
+      "sha256": "8e76e141b4494656d5a480482c3ce2b9cd2c956448261d1f252e7ba3c643e58d",
+      "license": "BSD-3-Clause",
+      "canonical_skill": "property-based-testing",
+      "decision": "REFERENCE_ONLY"
+    },
+    {
+      "repository": "google/fuzztest",
+      "revision": "5d586d5c8a67322e2ab0598de18e34e2083bfd28",
+      "path": "doc/fuzz-test-macro.md",
+      "sha256": "7de5ffef910924cb56659b881c2db62ecb57abb5ac3b0cc7e5333d3408124ea0",
+      "license": "Upstream repository license and notices; no content copied",
+      "canonical_skill": "property-based-testing",
+      "decision": "REFERENCE_ONLY"
     }
   ]
 }

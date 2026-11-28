@@ -29,3 +29,26 @@ and after acceptance. Test with a bounded channel of capacity one and explicit
 barriers. A passing clean shutdown is not evidence that aborted work had no
 side effect. Check production features and runtime before enabling Tokio's
 test-time controls or a Loom model.
+
+## Borrowed inputs and thread bounds
+
+- Decide if the lifetime constraint is borrowed-input validity or a task's
+  ability to outlive the caller. If the task need not outlive the caller,
+  await the future in that scope. If it does, transfer owned input; an
+  annotation cannot extend a borrow.
+- Audit values kept live across every await in a spawned future. Keep a
+  non-Send local in a smaller lexical block if it is only needed before
+  suspension. For intentional thread affinity, use the project's local
+  executor pattern; do not assert Send to conceal it.
+- Send allows transfer; Sync means shared references are Send. Arc does not
+  make a non-thread-safe payload safe. Prefer safe ownership and locks;
+  do not introduce unsafe trait implementations to fix these diagnostics.
+- In select, a disabled branch expression may still be evaluated. Avoid
+  starting work in the construction expression when the guard is false;
+  put the side effect inside the future. Do not assume select arms run on
+  different threads or that biased polling is fair.
+
+The bundled std-only test separates a borrowed projection from work moved
+into an owned thread. Run `rustc --test references/rust_ownership.rs -o PATH`
+with an output path outside shipped resources, then run that binary.
+It does not test Tokio runtime behavior.

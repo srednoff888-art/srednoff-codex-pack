@@ -23,3 +23,6 @@ When changing typed event payloads, exported API shapes or conditional
 types, use the local [type contract playbook](references/type-contract-boundaries.md),
 adapted from [WSHObson's worked examples](https://github.com/wshobson/agents/blob/c96b5f6552dba32e4492307493ee613581430715/plugins/javascript-typescript/skills/typescript-advanced-types/references/details.md).
 Runtime decoding and compiler tests prove different properties.
+
+Pinned primary references (open only for the selected topic):
+- [TypeScript 5.9 built-in types](https://github.com/microsoft/TypeScript/blob/c63de15a992d37f0d6cec03ac7631872838602cb/src/lib/es5.d.ts)

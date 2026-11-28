@@ -1696,8 +1696,8 @@
     "description": "Agent profile for focused language-specific review across TypeScript, Python, PHP, Go, Rust, Swift, Kotlin, SQL, Bash, and PowerShell.",
     "path": ".codex/skills/language-specialist-agent",
     "has_openai_yaml": true,
-    "skill_md_bytes": 1063,
-    "content_sha256": "b1abbe04982063cdba8bc91eb7162644b417091347abd46f23d5aeb1776cda7a",
+    "skill_md_bytes": 1888,
+    "content_sha256": "2ec2f83fabaefb4bea170291b9075a7a39c5a89f18e4580f759f6058af0be0fa",
     "instruction_tier": "workflow"
   },
   {
@@ -2452,8 +2452,8 @@
     "description": "Add property-based tests when a domain has meaningful invariants or many input combinations beyond a finite example table.",
     "path": ".codex/skills/property-based-testing",
     "has_openai_yaml": true,
-    "skill_md_bytes": 764,
-    "content_sha256": "0f8037d28da8dbf468c2c245bf220c7f8139559aeac1cd2532cc3fd41b68677f",
+    "skill_md_bytes": 1282,
+    "content_sha256": "ec6c24f09305d67c551c62df270dfb2f2c392e1a4937b36c1b6a8ff9328f115e",
     "instruction_tier": "workflow"
   },
   {
@@ -3181,8 +3181,8 @@
     "description": "Use for root-cause forensics, execution tracing, race conditions, cancellation, async lifecycle and regression reproduction.",
     "path": ".codex/skills/staff-debugger-agent",
     "has_openai_yaml": true,
-    "skill_md_bytes": 5188,
-    "content_sha256": "c332840f687dd7dfcc0738c8cf04df989aeafc2c5ac6d0111c65b5f22bfeebbe",
+    "skill_md_bytes": 5735,
+    "content_sha256": "4e8adb756d2c6d1660608b8585bd19d51d1254831bb2693d626fc50ad3c06c5a",
     "instruction_tier": "workflow"
   },
   {
@@ -3505,8 +3505,8 @@
     "description": "Use this skill for TypeScript strict mode, noImplicitAny, type narrowing, migration sequencing, typed APIs.",
     "path": ".codex/skills/typescript-strictness-migration",
     "has_openai_yaml": true,
-    "skill_md_bytes": 1501,
-    "content_sha256": "d735aa82d95d30257005df26f6a555968fd2cac63adc1fe5116bf9731d08a74e",
+    "skill_md_bytes": 1702,
+    "content_sha256": "2e44f2efb7e0cdd51c2b113dd7a5415135c03fda6170d0003d0d68baaf984f78",
     "instruction_tier": "workflow"
   },
   {

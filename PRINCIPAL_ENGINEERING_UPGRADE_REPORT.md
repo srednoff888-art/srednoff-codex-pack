@@ -208,3 +208,29 @@ This is runtime discovery evidence, not model effectiveness evidence.
 - Go, Rust and TypeScript compiler checks and PostgreSQL runtime schedules
   were not run here: local compiler/client tools were not found. No claim
   of added Kotlin/JVM, C/C++, compiler, fuzzing or formal-verification coverage.
+
+## Specialist continuation from abe5ef8
+
+Reused four canonical skills for Rust/Go ownership and errors, TypeScript
+public contracts, Kotlin/JVM and C/C++ lifetime diagnostics, and stateful
+properties/coverage-guided testing. The lock records ten additional pinned
+primary references; no upstream executable, restricted C++ text, or new
+runtime dependency was shipped. New local fixtures are independently authored.
+
+- Go 1.25.5: the original documented forwarding snippet passed an extracted
+  cancellation test; the new typed-error cancellation test passed ten
+  runs. Race build blocked by missing `gcc` for cgo. All five fuzz seeds
+  passed; the local 5-second CRLF campaign reported 180,780 executions
+  without a property failure.
+- TypeScript 5.9.3: original block type-checked; new example compiled with
+  strict, exact optional and unchecked-index settings and ran on Node 24.
+  Removing negative assertions produced precisely TS2322 and TS2345.
+- Node checked 364 FIFO traces and rejected the LIFO mutation. The native
+  Codex app-server found all four selected skills in a disposable project;
+  the TypeScript runtime and FIFO fixtures ran from installed copies.
+- Rust, Kotlin/JVM and C/C++ fixtures were not compiled: local toolchains
+  not found. No claim about sanitizer runs, real JVM diagnostics, SDK
+  compatibility across releases, or race-free behavior.
+- 75 core tests and 25 existing benchmark tests passed; 3 platform skips.
+  Doctor: 49 OK, 0 FAIL, 1 unchanged old-session warning. Benchmark/Docker
+  and orchestration files unchanged. No push or release.

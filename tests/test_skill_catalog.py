@@ -14,7 +14,8 @@ class CatalogTests(unittest.TestCase):
     def test_engineering_language_and_risk_routes(self):
         selector = catalog.selector_module(catalog.SKILLS)
         names = ("staff-debugger-agent", "test-driven-development", "python-async-await-patterns",
-                 "typescript-strictness-migration", "database-engineer-agent")
+                 "typescript-strictness-migration", "database-engineer-agent",
+                 "language-specialist-agent", "property-based-testing")
         skills = [{"name": name} for name in names]
         cases = (
             ("Rust Tokio cancellation in a bounded service", {"staff-debugger-agent"}),
@@ -24,7 +25,14 @@ class CatalogTests(unittest.TestCase):
             ("Repair public TypeScript declarations and mapped types", {"typescript-strictness-migration"}),
             ("Flaky test without timer dependence", {"test-driven-development"}),
             ("PostgreSQL serializable retry after write skew", {"database-engineer-agent"}),
+            ("Resolve Go typed errors and compare wrapped causes", {"staff-debugger-agent"}),
+            ("Rust lifetime diagnostics when an owned task must be Send/Sync", {"staff-debugger-agent"}),
+            ("Inspect Kotlin coroutine cancellation and JVM thread dumps", {"language-specialist-agent"}),
+            ("C++ review of ownership and UBSan diagnostics", {"language-specialist-agent"}),
+            ("Property-based testing with independent model and fuzz corpus replay", {"property-based-testing"}),
             ("Change a TypeScript button label", set()),
+            ("Change Kotlin app copy", set()),
+            ("Open a C++ file and rewrite its copyright notice", set()),
             ("Go to the race", set()),
         )
         for brief, expected in cases:

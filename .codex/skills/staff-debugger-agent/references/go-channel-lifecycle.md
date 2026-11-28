@@ -44,3 +44,18 @@ Regression: place a barrier before the output handoff, intentionally start
 without a consumer, cancel, and join within a test deadline. Exercise EOF and
 two producers separately. Run the project's selected test with `go test -race`
 where supported; a clean race run does not exclude deadlock or untested races.
+
+## Keep cancellation and typed causes observable
+
+Use `errors.Is` for sentinel semantics (including context cancellation) and
+`errors.As` for a concrete error type. Preserve the chain with `%w` only
+when the wrapped cause should remain part of the consumer contract.
+With joined errors, several causes can match; distinguish classification
+precedence from traversal order and test both orderings when that matters.
+Do not use text equality or `==` for a wrapped cause.
+
+The bundled `go test -race references/go_lifecycle_test.go` example
+intentionally has no downstream receiver, signals cancellation after the
+worker reaches the send boundary, and checks both the typed wrapper and the
+underlying cancellation. Race checks require a supported target and suitable
+toolchain (including CGO where required); run the normal tests separately.

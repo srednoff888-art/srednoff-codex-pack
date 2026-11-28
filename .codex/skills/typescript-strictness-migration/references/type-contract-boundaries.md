@@ -34,3 +34,16 @@ const crossed: Message = { kind: "sent", data: { code: 500 } };
   to one expression. Compare with the pinned compiler and project settings.
   Do not switch on exactOptionalPropertyTypes or noUncheckedIndexedAccess
   across a monorepo just to fix one boundary.
+
+For a public API, pin which argument may infer a type parameter. For
+TypeScript 5.4+, use built-in `NoInfer<T>` on the validation-only argument
+when it must not widen inference. Check the consumer with an invalid value
+and an independently inferred valid value. Compare the emitted .d.ts
+through a real older-consumer build; a source-only build of the producer
+does not exercise downstream inference or optional-field semantics.
+
+Bundled fixture: `tsc --strict --noEmit --target ES2022 references/api_type_contract.ts`
+on TypeScript 5.4+ validates the negative type cases. Independently run
+`node --experimental-strip-types references/api_type_contract.ts` on a
+supporting Node version for runtime decoding. Node strips the type syntax;
+it cannot prove any compile-time assertion.

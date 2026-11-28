@@ -51,3 +51,9 @@ PostHog [#5842](https://github.com/PostHog/posthog-js/pull/5842) is an example o
 - Python: use `python-async-await-patterns` and its TaskGroup reference.
   For scheduling tests across all languages, use the local reference in
   `test-driven-development`.
+
+Pinned primary references (open only for the selected topic):
+- [Rust Send/Sync](https://github.com/rust-lang/nomicon/blob/b0bb569883a3e65ab19d4f1adf1b8dbc1629d0a6/src/send-and-sync.md)
+- [Tokio select](https://github.com/tokio-rs/tokio/blob/0dfdc6ac20029a0c0271626379504318d4f1c7f2/tokio/src/macros/select.rs)
+- [Go error trees](https://github.com/golang/go/blob/3fabb12ed4319bf21867d5ad5ff0032b9f21c8b1/src/errors/wrap.go)
+- [Go race detector](https://github.com/golang/go/blob/3fabb12ed4319bf21867d5ad5ff0032b9f21c8b1/src/runtime/race/doc.go)

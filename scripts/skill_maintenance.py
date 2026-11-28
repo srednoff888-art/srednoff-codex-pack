@@ -28,7 +28,8 @@ def upstream_lock(lock: dict, skills: Path) -> dict:
     known = {item["name"]: Path(item["path"]) for item in index(skills)}
     canonical = {"staff-debugger-agent", "test-driven-development", "principal-code-reviewer-agent",
                  "source-first-api-verifier", "pr-review-response-agent",
-                 "python-async-await-patterns", "typescript-strictness-migration", "database-engineer-agent"}
+                 "python-async-await-patterns", "typescript-strictness-migration", "database-engineer-agent",
+                 "language-specialist-agent", "property-based-testing"}
     identities = set()
     for item in lock["components"]:
         repo, revision, path = item["repository"], item["revision"], item["path"]
