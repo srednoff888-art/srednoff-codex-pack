@@ -13,7 +13,8 @@ permissions:
 jobs:
   windows:
     name: Windows validation
-    runs-on: windows-latest
+    # The VS 2026 image pairs Clang 20 with an MSVC STL that requires Clang 22+.
+    runs-on: windows-2025
     timeout-minutes: 20
     steps:
       - name: Checkout
