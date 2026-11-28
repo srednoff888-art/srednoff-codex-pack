@@ -31,6 +31,12 @@ Use this skill for Programming tasks focused on asyncio correctness: task lifeti
 - Check the usual deadlocks: awaiting while holding a lock, nested event-loop entry, a sync wrapper calling back into the running loop, and unbounded queues with no consumer.
 - Make shutdown explicit: drain queues, cancel children, await completion with a timeout, and close clients.
 
+For TaskGroup, queue accounting, or cancellation, open the local
+[asyncio ownership playbook](references/asyncio-ownership.md). It adapts
+[WSHObson's worked examples](https://github.com/wshobson/agents/blob/c96b5f6552dba32e4492307493ee613581430715/plugins/python-development/skills/async-python-patterns/references/details.md)
+and includes a runnable TaskGroup regression. Do not run examples that need
+external services or dependencies.
+
 ## Guardrails
 
 - Do not call blocking code directly inside a coroutine, and do not use `time.sleep` where `asyncio.sleep` belongs.

@@ -51,7 +51,8 @@ class CompactTests(unittest.TestCase):
         local.write_text(local.read_text() + "\nprivate extension")
         result = self.apply()
         self.assertEqual(result["preserved_custom_skills"], ["owned-skill"])
-        self.assertEqual(Path(catalog.index(self.active)[0]["path"]), local.parent)
+        selected = Path(catalog.index(self.active)[0]["path"])
+        self.assertTrue(selected.samefile(local.parent), f"{selected} is not the active skill {local.parent}")
 
     def test_extra_user_resource_prevents_retirement(self):
         (self.active / "owned-skill/user.txt").write_text("user")

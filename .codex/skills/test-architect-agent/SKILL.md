@@ -15,6 +15,10 @@ Use this agent profile to provide a specialist perspective for design test strat
 4. Produce a concise plan or review with severity, owner, validation, and next action.
 5. When implementation is requested, keep the change scoped and hand off exact files, commands, and checks.
 
+## Deterministic adverse paths
+
+Use a controllable transport, clock, completion gate or scheduler. Exercise both sides of a lifecycle boundary, cancellation before and during work, and a dependency failing after one success. Assert the specific state/error or side effect, not log text alone. For differential checks, keep the same inputs and independently derive the oracle, and preserve the first minimal divergent example.
+
 ## Collaboration Rules
 
 - Use this agent profile as a focused lens, not as a separate uncontrolled actor.

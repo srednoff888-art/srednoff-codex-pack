@@ -2,6 +2,9 @@
 
 This file documents what is currently verified and what is intentionally not promised.
 
+For v2.2.0 see the [Principal Engineering release evidence](RELEASE.md#verified-quality).
+The snapshots below describe earlier versions.
+
 ## November 2026 Verification
 
 Maintenance release `v2.1.2-20261116`, verified 2026-11-16.

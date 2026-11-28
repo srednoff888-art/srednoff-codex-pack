@@ -13,7 +13,8 @@ permissions:
 jobs:
   windows:
     name: Windows validation
-    runs-on: windows-latest
+    # The VS 2026 image pairs Clang 20 with an MSVC STL that requires Clang 22+.
+    runs-on: windows-2022
     timeout-minutes: 20
     steps:
       - name: Checkout
@@ -30,9 +31,20 @@ jobs:
       - name: Skill catalog regressions and freshness
         run: |
           python -m unittest discover -s tests -v
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           python scripts/skill_catalog.py index --relative-base . --output .codex/skill-index.json --check
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           python scripts/skill_catalog.py audit --output .codex/srednoff-os/skill-quality-report.json --check
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           python scripts/skill_maintenance.py inventory --checked-on 2026-11-16 --output .codex/srednoff-os/maintenance-inventory.json --check
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python scripts/engineering_memory.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python scripts/skill_maintenance.py upstream-lock
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+
+      - name: Optional engineering examples
+        run: python scripts/validate_engineering_examples.py
 
       - name: PowerShell parse check
         shell: pwsh
@@ -70,25 +82,41 @@ jobs:
         shell: pwsh
         run: |
           .\scripts\validate-quality-cost-kernel.ps1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           .\scripts\validate-source-registry.ps1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           .\scripts\validate-donor-research.ps1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           .\scripts\validate-docs.ps1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
 
       - name: Srednoff OS evals
         shell: pwsh
         run: |
           .\scripts\test-srednoff-os-selector.ps1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           .\scripts\test-srednoff-os-v211.ps1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           .\scripts\test-srednoff-os-v212.ps1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           .\scripts\test-srednoff-os-security-fixtures.ps1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           .\scripts\test-srednoff-os-profiles.ps1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           .\scripts\test-srednoff-os-quality-modes.ps1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           .\scripts\test-srednoff-os-policies.ps1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           .\scripts\test-srednoff-os-bundles.ps1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           .\scripts\test-srednoff-os-agents.ps1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           .\scripts\test-srednoff-os-ru-cli.ps1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           .\scripts\test-srednoff-os-neuraldeep-registry.ps1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           .\scripts\test-srednoff-os-neuraldeep-importer.ps1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
 
       - name: Fast skill validation
         shell: pwsh
@@ -116,6 +144,11 @@ jobs:
           python scripts/skill_catalog.py index --relative-base . --output .codex/skill-index.json --check
           python scripts/skill_catalog.py audit --output .codex/srednoff-os/skill-quality-report.json --check
           python scripts/skill_maintenance.py inventory --checked-on 2026-11-16 --output .codex/srednoff-os/maintenance-inventory.json --check
+          python scripts/engineering_memory.py
+          python scripts/skill_maintenance.py upstream-lock
+
+      - name: Optional engineering examples
+        run: python scripts/validate_engineering_examples.py
 
       - name: Bash syntax
         shell: bash
@@ -139,21 +172,36 @@ jobs:
         shell: pwsh
         run: |
           ./scripts/validate-quality-cost-kernel.ps1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           ./scripts/validate-source-registry.ps1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           ./scripts/validate-donor-research.ps1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           ./scripts/validate-docs.ps1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
 
       - name: Srednoff OS portable evals
         shell: pwsh
         run: |
           ./scripts/test-srednoff-os-selector.ps1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           ./scripts/test-srednoff-os-v212.ps1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           ./scripts/test-srednoff-os-security-fixtures.ps1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           ./scripts/test-srednoff-os-profiles.ps1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           ./scripts/test-srednoff-os-quality-modes.ps1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           ./scripts/test-srednoff-os-policies.ps1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           ./scripts/test-srednoff-os-bundles.ps1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           ./scripts/test-srednoff-os-agents.ps1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           ./scripts/test-srednoff-os-ru-cli.ps1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           ./scripts/test-srednoff-os-neuraldeep-registry.ps1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           ./scripts/test-srednoff-os-neuraldeep-importer.ps1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }

@@ -59,6 +59,7 @@ class BenchmarkHarnessTests(unittest.TestCase):
                 "CODEX_THREAD_ID": "thread",
                 "CODEX_PERMISSION_PROFILE": "read-only",
                 "CODEX_INTERNAL_ORIGINATOR_OVERRIDE": "desktop",
+                "UNRELATED_WORKSPACE_SECRET": "synthetic",
                 "PATH": "example",
             },
             clear=True,
@@ -70,6 +71,7 @@ class BenchmarkHarnessTests(unittest.TestCase):
         self.assertNotIn("CODEX_THREAD_ID", environment)
         self.assertNotIn("CODEX_PERMISSION_PROFILE", environment)
         self.assertNotIn("CODEX_INTERNAL_ORIGINATOR_OVERRIDE", environment)
+        self.assertNotIn("UNRELATED_WORKSPACE_SECRET", environment)
 
     def test_codex_home_rejects_context_contaminants(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:

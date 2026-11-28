@@ -1,5 +1,71 @@
 # Srednoff OS Public Release Note
 
+## v2.2.0: Principal Engineering Edition
+
+An engineering operating layer for Codex that routes technical work from
+root cause and regression proof to reviewable evidence. It retains the
+existing UI, 3D, web, mobile and marketing workflows.
+
+- **GOD MODE:** use the explicit `GOD MODE:` prefix for the critical
+  engineering profile: deep budget, up to 32 capabilities, concrete selected
+  packs and named validation requirements. Explicit `TURBO` can be combined
+  with GOD MODE for a 48-capability ceiling without bypassing safety.
+- **Specializations:** bilingual language and risk routing for codebase
+  investigation, async and concurrency, API/SDK compatibility, cross-language
+  review, reliability and property-based testing.
+- **Upstream-first:** 31 pinned components with license metadata and
+  distinct adaptation/reference decisions. See the
+  [research inventory](UPSTREAM_ENGINEERING_RESEARCH.md) and
+  [provenance lock](registry/UPSTREAM_SKILLS_LOCK.json).
+- **Handoff and memory:** verify cross-model handoff V2 against Git and test
+  evidence. Failure Memory stores versioned candidates and digest-bound
+  reviews; it does not autonomously modify skills or apply lessons.
+- **Security and validation:** executable contract and regression checks,
+  preserved hook policies, Windows and Ubuntu workflow validation, and
+  separate reporting of unavailable example toolchains.
+
+### Verified quality
+
+| Check | Evidence |
+|---|---|
+| Skills and selector catalog | 416 indexed skills; 4,500 script-only capability records |
+| Application tests | Windows: 77 passed, 1 platform skip; Ubuntu: 78 passed |
+| Benchmark harness | Windows: 25 passed, 2 skips; Ubuntu: 26 passed, 1 skip |
+| Selector and security | 61/61 selector evals; 18/18 security fixtures |
+| Local Doctor | 49 OK, 0 FAIL; 1 WARN for unsynchronized historical projects |
+| Upstream records | 31 pinned components; lock validation is not legal clearance |
+| Hosted CI | [Windows and Ubuntu, exact revision](https://github.com/srednoff888-art/srednoff-os/actions/workflows/ci.yml) |
+| Engineering examples | Node.js, Python asyncio, TypeScript runtime, Go and Go seed tests, Rust and C++ on hosted runners; standalone TypeScript compilation and Kotlin checks blocked on the hosted images |
+
+Technical examples cover individual invariants, not every supported
+toolchain or language. Benchmark harness tests do not measure programming
+quality. The PostHog pilot uses a static policy arm, not the actual OS
+runtime; a controlled full-OS comparison has not been performed.
+
+### Upgrade
+
+Use the fresh installer only for a new Codex home. Existing installations
+should supply the exact previous public distribution as the three-way base
+(for example, a separate checkout of `v2.1.2-20261116` if that is the installed
+package). Run from the new checkout, replacing `PREVIOUS`:
+
+```powershell
+$CodexHome = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME ".codex" }
+python scripts/update_installed_library.py --package . --previous-package PREVIOUS --home "$CodexHome"
+# Review the dry-run conflicts and proposed file count before adding --apply.
+```
+
+Apply using the same command with `--apply`, then check Status and Doctor from
+the installed scripts. The updater backs up changed files, preserves
+personal instructions and modified files, and reports unresolved conflicts.
+Use `--project-installation` with the target project path as `--home` to
+upgrade a managed project separately. Open a fresh Codex session to verify
+native discovery; an existing chat may retain its old context. Neither a
+selected profile nor a passing gate authorizes a push, merge or release.
+
+[Full changelog](CHANGELOG.md) · [Engineering workflow](docs/principal-engineering.md) ·
+[English README](README.md) · [Русский README](README.ru.md)
+
 ## November Maintenance: v2.1.2-20261116
 
 By **Ivan Srednoff (Иван Среднёв)**, [Srednoff.agency](https://srednoff.agency).

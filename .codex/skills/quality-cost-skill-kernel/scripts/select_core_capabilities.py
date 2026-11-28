@@ -1085,6 +1085,69 @@ def map_existing_skills(record: dict, skill_index: list[dict], limit: int = 3) -
     return mapped
 
 
+PRINCIPAL_BRIEF_ALIASES = (
+    ("staff-debugger-agent", ("root-cause forensics", "race-condition hunter", "async lifecycle")),
+    ("test-driven-development", ("regression-first engineering", "red-green proof")),
+    ("principal-code-reviewer-agent", ("adversarial diff review",)),
+    ("production-review", ("blast-radius analysis",)),
+    ("api-contract-test-generator", ("backward-compatibility guardian",)),
+    ("cross-language-test-gate", ("cross-sdk parity",)),
+    ("source-first-api-verifier", ("mcp protocol conformance", "mcp async lifecycle")),
+    ("pr-review-response-agent", ("mcp ci diagnosis", "github checks diagnosis", "review thread resolution")),
+)
+
+ENGINEERING_LANGUAGE_RULES = (
+    ("staff-debugger-agent", ("golang", "go.mod", "goroutines", "goroutine", "go test", "go channel",
+                             "go race", "go worker pool", "go concurrency", "go cancellation", "go deadlock",
+                             "go typed error", "errors.as", "errors.is"),
+     ("goroutine", "concurrency", "channel", "cancel", "race", "deadlock", "leak", "typed error", "errors.as", "errors.is")),
+    ("staff-debugger-agent", ("rust", "tokio"),
+     ("async", "select", "joinset", "drop", "cancellation", "lifetime", "concurrency", "deadlock",
+      "send/sync", "borrow checker", "ownership")),
+    ("staff-debugger-agent", ("node", "node.js", "nodejs", "javascript", "typescript"),
+     ("sse", "streams", "streaming", "promise", "promises", "abortcontroller", "async", "flush", "backpressure")),
+    ("python-async-await-patterns", ("python", "asyncio", "taskgroup"),
+     ("async", "taskgroup", "asyncio", "cancellation", "timeout", "queue", "structured concurrency")),
+    ("typescript-strictness-migration", ("typescript", "tsc"),
+     ("conditional types", "mapped types", "discriminated union", "public types", "type compatibility",
+      "declaration", "declarations", "strictness", "strict mode", "generic inference", "typed events", "noinfer")),
+    ("test-driven-development", ("flaky", "flakiness", "async", "concurrent"),
+     ("regression", "tests", "test", "flake", "fake timers")),
+    ("database-engineer-agent", ("postgresql", "postgres", "sqlstate"),
+     ("serializable", "40001", "write skew", "serialization failure", "idempotency", "transaction isolation")),
+    ("language-specialist-agent", ("kotlin", "jvm", "kotlinx.coroutines"),
+     ("coroutine", "cancellation", "structured concurrency", "virtual time", "thread dump", "jfr")),
+    ("language-specialist-agent", ("c++", "c/c++", "clang", "cpp", "c memory", "c sanitizer"),
+     ("memory safety", "ownership", "undefined behavior", "sanitizer", "asan", "ubsan", "lifetime")),
+    ("property-based-testing", ("property-based", "property based", "stateful property", "fuzzing", "fuzz test"),
+     ("fuzz", "property", "corpus", "generator", "shrink", "invariant")),
+)
+
+RUSSIAN_ENGINEERING_RULES = (
+    ("staff-debugger-agent",
+     ("golang", "go", "горутин", "rust", "tokio", "node", "typescript", "javascript"),
+     ("асинхрон", "жизненный цикл задач", "жизненного цикла задач", "отмена контекста",
+      "отмена задач", "отмена запроса", "гонк", "гонок", "взаимоблокиров", "дедлок",
+      "утечк горутин", "утечка горутин", "утечки горутин", "обёртыван", "обертыван",
+      "оборачиван", "цепочк ошибок", "владен", "безопасность памяти", "потоков")),
+    ("python-async-await-patterns", ("python", "питон", "asyncio", "taskgroup"),
+     ("асинхрон", "отмен", "жизненн", "утечк задач", "очеред", "таймаут")),
+    ("typescript-strictness-migration", ("typescript", "тайпскрипт", "tsc"),
+     ("совместимост типов", "совместимость типов", "совместимости типов", "вывод типов",
+      "деклараци", "условн тип", "условные тип", "дискриминируем")),
+    ("language-specialist-agent", ("kotlin", "котлин", "jvm", "c++", "c/c++", "clang"),
+     ("корутин", "сопрограм", "отмен", "утечк", "владен", "безопасност памят",
+      "безопасность памяти", "неопределённ", "неопределенн", "санитайзер", "дамп поток")),
+    ("database-engineer-agent", ("postgresql", "postgres", "постгрес", "sqlstate"),
+     ("изоляци", "сериализац", "идемпотент", "аномали транзакц")),
+    ("test-driven-development", ("регрессион", "регрессия", "регрессий"),
+     ("тест", "провер", "воспроизвед")),
+    ("property-based-testing", ("фаззинг", "фазз-тест", "фаззинг-тест", "тестирование на основе свойств",
+                                "тестирование свойств", "тесты на свойства", "генеративное тестирование"),
+     ("фазз", "фаззинг", "свойств", "генератив", "инвариант", "корпус")),
+)
+
+
 def apply_direct_skill_aliases(enriched: list[dict], skill_index: list[dict], brief_haystack: str) -> None:
     if not enriched:
         return
@@ -1092,10 +1155,17 @@ def apply_direct_skill_aliases(enriched: list[dict], skill_index: list[dict], br
     target = enriched[0].setdefault("mapped_skills", [])
     direct: list[dict] = []
     direct_names: set[str] = set()
-    for skill_name, triggers in DIRECT_SKILL_ALIASES:
+    candidates = [(name, any(contains_term(brief_haystack, term) for term in terms))
+                  for name, terms in (*DIRECT_SKILL_ALIASES, *PRINCIPAL_BRIEF_ALIASES)]
+    candidates.extend(
+        (name, all(any(contains_term(brief_haystack, term) for term in terms)
+                   for terms in (languages, risks)))
+        for name, languages, risks in (*ENGINEERING_LANGUAGE_RULES, *RUSSIAN_ENGINEERING_RULES)
+    )
+    for skill_name, matched in candidates:
         if skill_name in direct_names:
             continue
-        if not any(contains_term(brief_haystack, trigger) for trigger in triggers):
+        if not matched:
             continue
         skill = skills_by_name.get(skill_name)
         if not skill:
@@ -1279,7 +1349,7 @@ def main() -> int:
         skills_root = default_root.parent
     skill_index = load_skill_index(skill_index_path, skills_root)
     skill_names = {str(skill.get("name", "")) for skill in skill_index}
-    for skill_name, _ in DIRECT_SKILL_ALIASES:
+    for skill_name, _ in (*DIRECT_SKILL_ALIASES, *PRINCIPAL_BRIEF_ALIASES):
         if skill_name not in skill_names:
             close = difflib.get_close_matches(skill_name, skill_names, n=3)
             print(

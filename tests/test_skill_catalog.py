@@ -1,6 +1,9 @@
 import importlib.util
 import json
 from pathlib import Path
+import shutil
+import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -11,6 +14,114 @@ spec.loader.exec_module(catalog)
 
 
 class CatalogTests(unittest.TestCase):
+    def test_engineering_language_and_risk_routes(self):
+        selector = catalog.selector_module(catalog.SKILLS)
+        names = ("staff-debugger-agent", "test-driven-development", "python-async-await-patterns",
+                 "typescript-strictness-migration", "database-engineer-agent",
+                 "language-specialist-agent", "property-based-testing")
+        skills = [{"name": name} for name in names]
+        cases = (
+            ("Rust Tokio cancellation in a bounded service", {"staff-debugger-agent"}),
+            ("Cancellation while a Go worker pool is blocked", {"staff-debugger-agent"}),
+            ("Node.js stream backpressure and promise rejection", {"staff-debugger-agent"}),
+            ("TaskGroup cancellation in a Python queue", {"python-async-await-patterns"}),
+            ("Repair public TypeScript declarations and mapped types", {"typescript-strictness-migration"}),
+            ("Flaky test without timer dependence", {"test-driven-development"}),
+            ("PostgreSQL serializable retry after write skew", {"database-engineer-agent"}),
+            ("Resolve Go typed errors and compare wrapped causes", {"staff-debugger-agent"}),
+            ("Rust lifetime diagnostics when an owned task must be Send/Sync", {"staff-debugger-agent"}),
+            ("Inspect Kotlin coroutine cancellation and JVM thread dumps", {"language-specialist-agent"}),
+            ("C++ review of ownership and UBSan diagnostics", {"language-specialist-agent"}),
+            ("Property-based testing with independent model and fuzz corpus replay", {"property-based-testing"}),
+            ("Change a TypeScript button label", set()),
+            ("Change Kotlin app copy", set()),
+            ("Open a C++ file and rewrite its copyright notice", set()),
+            ("Go: утечка горутин, гонки и отмена контекста", {"staff-debugger-agent"}),
+            ("Go обёртывание ошибок и цепочка ошибок", {"staff-debugger-agent"}),
+            ("Rust владение, безопасность памяти и взаимоблокировка", {"staff-debugger-agent"}),
+            ("Node.js потоковая обработка и асинхронный жизненный цикл задач", {"staff-debugger-agent"}),
+            ("Python отмена задач и asyncio", {"python-async-await-patterns"}),
+            ("TypeScript совместимость типов и декларации", {"typescript-strictness-migration"}),
+            ("Проверить изоляцию транзакций PostgreSQL", {"database-engineer-agent"}),
+            ("Напиши регрессионные тесты для ошибки", {"test-driven-development"}),
+            ("Фаззинг корпуса и тестирование на основе свойств", {"property-based-testing"}),
+            ("Kotlin корутины и отмена", {"language-specialist-agent"}),
+            ("Исправить подпись кнопки TypeScript", set()),
+            ("Возраст и память героя", set()),
+            ("Переведи текст о гоночном автомобиле", set()),
+            ("Go to the race", set()),
+        )
+        for brief, expected in cases:
+            with self.subTest(brief=brief):
+                result = [{}]
+                selector.apply_direct_skill_aliases(result, skills, selector.normalize(brief))
+                self.assertEqual({item["name"] for item in result[0]["mapped_skills"]}, expected)
+
+    @unittest.skipUnless(shutil.which("pwsh") or shutil.which("powershell"), "PowerShell required")
+    def test_explicit_god_routes_and_installs_different_workflow(self):
+        plain_project = self.root / "plain"
+        god_project = self.root / "god"
+        plain_project.mkdir()
+        god_project.mkdir()
+
+        def run(project, brief, *extra):
+            process = subprocess.run([sys.executable, str(SCRIPT), "profile", "--project", str(project),
+                                      "--brief", brief, "--install", *extra],
+                                     capture_output=True, text=True, timeout=60)
+            self.assertEqual(process.returncode, 0, process.stdout + process.stderr)
+            return json.loads((project / ".agent/skill-profile.json").read_text(encoding="utf-8"))
+
+        plain = run(plain_project, "SDK compatibility")
+        god = run(god_project, "GOD MODE: SDK compatibility", "--budget", "balanced")
+        self.assertEqual(plain["budget"], "balanced")
+        self.assertEqual(god["budget"], "deep")
+        self.assertEqual(god["max_skills"], god["routing"]["max_capabilities"])
+        self.assertIn("publication-approval", god["routing"]["validation_gates"])
+        self.assertIn("independent-review", god["routing"]["validation_gates"])
+        self.assertEqual(god["omitted_routed_packs"], [])
+        self.assertNotEqual(god["selected"], plain["selected"])
+        for name in ("staff-debugger-agent", "test-driven-development", "api-contract-test-generator"):
+            self.assertIn(name, god["selected"])
+            self.assertTrue((god_project / ".agents/skills" / name / "SKILL.md").is_file())
+        turbo = catalog.route_task(god_project, "GOD MODE: TURBO")
+        self.assertEqual((turbo["budget"], turbo["max_capabilities"]), ("turbo", 48))
+        capped = run(god_project, "GOD MODE: Python tests", "--max-skills", "4")
+        self.assertTrue(capped["omitted_routed_packs"])
+        self.assertEqual(capped["selected"][:3],
+                         ["staff-debugger-agent", "test-driven-development", "principal-code-reviewer-agent"])
+
+    def test_successive_profiles_report_retention_and_preserve_user_content(self):
+        first = self.skill("first")
+        second = self.skill("second")
+        user = self.root / ".agents/skills/user-owned/SKILL.md"
+        user.parent.mkdir(parents=True)
+        user.write_text("user content", encoding="utf-8")
+        catalog.install_profile(self.skills, self.root, self.profile(first))
+        retained = self.root / ".agents/skills/first/SKILL.md"
+        retained.write_text("user revised the old managed skill", encoding="utf-8")
+        next_profile = self.profile(second)
+        catalog.install_profile(self.skills, self.root, next_profile)
+        self.assertEqual(next_profile["installation"]["selected_skills"], 1)
+        self.assertEqual(next_profile["installation"]["project_native_entrypoints"], 3)
+        self.assertEqual(next_profile["installation"]["retained_managed_entrypoints"], ["first"])
+        self.assertEqual(user.read_text(encoding="utf-8"), "user content")
+        self.assertEqual(retained.read_text(encoding="utf-8"), "user revised the old managed skill")
+
+    def test_bounded_native_profile_installs_selected_language_resources(self):
+        brief = "Python TaskGroup cancellation, Rust Tokio async and public TypeScript declarations"
+        profile = catalog.select_profile(catalog.SKILLS, self.root, brief, "deep", 6)
+        catalog.install_profile(catalog.SKILLS, self.root, profile)
+        expected = {
+            "staff-debugger-agent": "tokio-task-ownership.md",
+            "python-async-await-patterns": "test_asyncio_ownership.py",
+            "typescript-strictness-migration": "type-contract-boundaries.md",
+        }
+        for name, filename in expected.items():
+            self.assertIn(name, profile["selected"])
+            installed = self.root / ".agents" / "skills" / name / "references"
+            self.assertTrue((installed / filename).is_file())
+            self.assertTrue((installed / "THIRD_PARTY_NOTICES.md").is_file())
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name)

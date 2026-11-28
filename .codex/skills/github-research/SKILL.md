@@ -23,6 +23,10 @@ When this skill triggers, do the following:
 6. Reject unsafe or stale patterns.
 7. Produce a concise decision.
 
+## Contribution policy
+
+Read the target repository's current contributing guide and AI/contribution disclosure terms before proposing a patch. Search existing issues and competing PRs for the same cause. Record restrictions that prevent submission; a verified technical fix is not submission authorization.
+
 Output:
 
 ```md

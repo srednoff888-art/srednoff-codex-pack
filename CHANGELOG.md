@@ -1,5 +1,21 @@
 # Changelog
 
+## v2.2.0 - Principal Engineering Edition (2026-11-28)
+
+- Connect explicit GOD MODE to the installed native workflow with actual
+  router budgets, packs and validation gates. Record retained native skills
+  without pruning user files; add Russian engineering routing cases.
+- Ship the focused Principal Engineering Pack: root-cause forensics,
+  regression-first work, concurrency, compatibility, adversarial review,
+  and 31 pinned upstream components.
+- Add evidence-based quality checks, Cross-model handoff V2 and controlled
+  Engineering Failure Memory. Do not promote unverified records.
+- Propagate individual CI check failures, resolve Windows path aliases by
+  filesystem identity in the compact-discovery test, and use a Windows
+  runner with a compatible C++ toolchain.
+- Report runnable and blocked examples separately; scope the static
+  benchmark pilot as harness evidence, not a full OS comparison.
+
 ## 2026-11-16
 
 ### Added

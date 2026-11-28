@@ -14,6 +14,20 @@ import mcp_capability_diff as mcp
 
 
 class MaintenanceTests(unittest.TestCase):
+    def test_upstream_lock_rejects_missing_adaptation_and_reciprocal_redistribution(self):
+        lockfile = catalog.ROOT / "registry/UPSTREAM_SKILLS_LOCK.json"
+        lock = json.loads(lockfile.read_text(encoding="utf-8"))
+        self.assertEqual(maintenance.upstream_lock(lock, catalog.SKILLS)["components"], len(lock["components"]))
+        removed = copy.deepcopy(lock)
+        removed["components"].pop(0)
+        with self.assertRaisesRegex(ValueError, "differs from pinned links"):
+            maintenance.upstream_lock(removed, catalog.SKILLS)
+        vendor = copy.deepcopy(lock)
+        item = next(row for row in vendor["components"] if row["license"] == "CC-BY-SA-4.0")
+        item["decision"] = "ADAPT"
+        with self.assertRaisesRegex(ValueError, "unapproved"):
+            maintenance.upstream_lock(vendor, catalog.SKILLS)
+
     def test_security_harness_rejects_broken_hook_responses(self):
         shell = shutil.which("pwsh") or shutil.which("powershell")
         if not shell:

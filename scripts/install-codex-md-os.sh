@@ -123,7 +123,7 @@ fi
 
 cat <<EOF
 
-Codex MD OS installed.
+Srednoff OS v2.2.0 installed.
 
 Add it to a project:
   $template_dir/scripts/init-codex-project.sh /path/to/project

@@ -90,7 +90,7 @@ if (Test-JsonFile -Path $VersionFile) {
         [int]$Baseline.skill_records -eq $ExpectedSkillRecords -and
         [int]$Baseline.agent_records -eq $ExpectedAgentRecords
     )
-    $VersionOk = $Version -eq "v2.1.2" -and $BaselineOk
+    $VersionOk = ($Version -in @("v2.2.0", "v2.1.2")) -and $BaselineOk
     Add-Check -Name "version" -Status ($(if ($VersionOk) { "OK" } else { "WARN" })) -Detail "version=$Version; kernel_records=$($Baseline.kernel_records); skill_records=$($Baseline.skill_records); agent_records=$($Baseline.agent_records)"
 } else {
     Add-Check -Name "version" -Status "FAIL" -Detail "Missing or invalid version manifest"
@@ -394,9 +394,25 @@ if ((Test-Path -LiteralPath $MaintenanceScript) -and (Test-Path -LiteralPath $Ma
     $MaintenanceOutput = & python $MaintenanceScript inventory --skills-root $MaintenanceRoot --sources $MaintenanceSources --checked-on $Inventory.checked_on --output $MaintenanceInventory --check 2>&1
     $MaintenanceState = if ($LASTEXITCODE -eq 0) { "OK" } elseif (@($Index).Count -gt [int]$Inventory.skills) { "WARN" } else { "FAIL" }
     Add-Check -Name "maintenance-evidence" -Status $MaintenanceState -Detail (($MaintenanceOutput | Out-String).Trim())
+    $UpstreamLock = Join-Path $ProjectRoot "registry\UPSTREAM_SKILLS_LOCK.json"
+    if (Test-Path -LiteralPath $UpstreamLock -PathType Leaf) {
+        $UpstreamOutput = & python $MaintenanceScript upstream-lock --skills-root $SkillRoot --upstream-lock $UpstreamLock 2>&1
+        $UpstreamOk = $LASTEXITCODE -eq 0
+        Add-Check -Name "upstream-engineering-lock" -Status ($(if ($UpstreamOk) { "OK" } else { "FAIL" })) -Detail (($UpstreamOutput | Out-String).Trim())
+    }
 }
 
 if ($RunEvals) {
+    $FailureMemory = Join-Path $ScriptDir "engineering_memory.py"
+    if ((Test-Path -LiteralPath $FailureMemory -PathType Leaf) -and
+        (Test-Path -LiteralPath (Join-Path $ProjectRoot "registry\engineering-failures.json") -PathType Leaf)) {
+        $MemoryOutput = & python $FailureMemory --package $ProjectRoot 2>&1
+        $MemoryOk = $LASTEXITCODE -eq 0
+        Add-Check -Name "engineering-failure-memory" -Status ($(if ($MemoryOk) { "OK" } else { "FAIL" })) -Detail (($MemoryOutput | Out-String).Trim())
+        $ContractsOutput = & python (Join-Path $ProjectRoot "evals\principal_contracts.py") 2>&1
+        $ContractsOk = $LASTEXITCODE -eq 0
+        Add-Check -Name "engineering-contract-fixtures" -Status ($(if ($ContractsOk) { "OK" } else { "FAIL" })) -Detail (($ContractsOutput | Out-String).Trim())
+    }
     $EvalScript = Resolve-LocalOrHome "scripts\test-srednoff-os-selector.ps1" "scripts\test-srednoff-os-selector.ps1" "Leaf"
     if (Test-Path -LiteralPath $EvalScript -PathType Leaf) {
         $global:LASTEXITCODE = 0
@@ -525,7 +541,7 @@ $Overall = if ($FailCount -gt 0) { "FAIL" } elseif ($WarnCount -gt 0) { "WARN" }
 
 $Result = [ordered]@{
     name = "Srednoff OS doctor"
-    version = "v2.1.2"
+    version = "v2.2.0"
     status = $Overall
     project = $ProjectRoot
     generated_at = (Get-Date).ToUniversalTime().ToString("o")
@@ -540,7 +556,7 @@ $Result = [ordered]@{
 if ($Json) {
     $Result | ConvertTo-Json -Depth 8
 } else {
-    Write-Output "Srednoff OS v2.1.2 doctor: $Overall | ok=$($Result.summary.ok) warn=$WarnCount fail=$FailCount"
+    Write-Output "Srednoff OS $($Result.version) doctor: $Overall | ok=$($Result.summary.ok) warn=$WarnCount fail=$FailCount"
     $CheckItems | Format-Table status, name, detail -AutoSize
 }
 

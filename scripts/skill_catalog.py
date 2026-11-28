@@ -13,12 +13,14 @@ import os
 from pathlib import Path
 import re
 import shutil
+import subprocess
 from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / ".codex" / "skills" if (ROOT / ".codex" / "skills").exists() else ROOT / "skills"
 POLICY = ROOT / ".codex" / "srednoff-os" / "skill-contracts.json"
 NAME = re.compile(r"^[a-z0-9][a-z0-9-]{0,63}$")
+GOD_COMMAND = re.compile(r"\AGOD[ \t]+MODE(?:[ \t]*:|[ \t]*(?:\r?\n|\Z))", re.I)
 DISCOVERY_ANCHORS = {"github-research", "product-builder", "production-review", "quality-cost-skill-kernel"}
 LEGACY_LAYOUTS = {
     "agentic-seo-skill": "seo",
@@ -206,7 +208,7 @@ def selector_module(skills: Path):
 
 
 def select_profile(skills: Path, project: Path, brief: str, budget: str, maximum: int,
-                   max_entrypoint_chars: int | None = None) -> dict:
+                   max_entrypoint_chars: int | None = None, packs: tuple[str, ...] = ()) -> dict:
     if not 1 <= maximum <= 48:
         raise ValueError("max-skills must be between 1 and 48")
     if max_entrypoint_chars is not None and max_entrypoint_chars < 1:
@@ -222,7 +224,7 @@ def select_profile(skills: Path, project: Path, brief: str, budget: str, maximum
         skills_index, intent, budget,
     )
     # Explicit matches take precedence; generic mappings provide bounded support.
-    ordered = [
+    ordered = [{"name": name} for name in packs] + [
         skill for record in selected for skill in record.get("mapped_skills", [])
         if skill.get("reason") == "direct-brief-alias"
     ]
@@ -233,6 +235,8 @@ def select_profile(skills: Path, project: Path, brief: str, budget: str, maximum
             ordered.append(candidates[0])
     chosen, seen, omitted = [], set(), []
     folders = {item["name"]: Path(item["path"]) for item in skills_index}
+    if missing := set(packs) - folders.keys():
+        raise ValueError(f"unavailable routed skill packs: {', '.join(sorted(missing))}")
     used_chars = 0
     for skill in ordered:
         if skill["name"] in seen:
@@ -314,6 +318,42 @@ def install_profile(skills: Path, project: Path, profile: dict) -> None:
     for name, files in profile["files"].items():
         ownership[name] = files
     save_json(state_path, {"schema_version": 1, "files": ownership})
+    manifests = [path for path in destination.rglob("SKILL.md") if path.is_file()]
+    installed = {path.parent.name for path in manifests if path.parent.parent == destination}
+    retained = sorted((set(ownership) & installed) - set(profile["selected"]))
+    profile["installation"] = {
+        "selected_skills": len(profile["selected"]),
+        "project_native_entrypoints": len(manifests),
+        "retained_managed_entrypoints": retained,
+        "scope": "project .agents/skills only; Codex may also discover other scopes",
+    }
+
+
+def route_task(project: Path, brief: str) -> dict:
+    shell = shutil.which("pwsh") or shutil.which("powershell")
+    if not shell:
+        raise ValueError("routed profiles require PowerShell; no balanced fallback")
+    env = dict(os.environ, SREDNOFF_ROUTE_SCRIPT=str(ROOT / "scripts/srednoff-os-domain-router.ps1"),
+               SREDNOFF_ROUTE_PROJECT=str(project), SREDNOFF_ROUTE_BRIEF=brief)
+    cmd = ("$ErrorActionPreference='Stop'; "
+           "[Console]::OutputEncoding=[Text.UTF8Encoding]::new($false); "
+           "& $env:SREDNOFF_ROUTE_SCRIPT -ProjectPath $env:SREDNOFF_ROUTE_PROJECT "
+           "-Brief $env:SREDNOFF_ROUTE_BRIEF -Json")
+    try:
+        response = subprocess.run([shell, "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", cmd],
+                                  env=env, check=True, capture_output=True, encoding="utf-8", timeout=25)
+        route = json.loads(response.stdout)
+        if (route["budget"] not in {"lean", "balanced", "deep", "turbo"}
+                or type(route["max_capabilities"]) is not int or not 1 <= route["max_capabilities"] <= 48
+                or any(not isinstance(route[k], list) or not all(isinstance(x, str) for x in route[k])
+                       for k in ("skill_packs", "validation_gates"))):
+            raise ValueError("invalid routing payload")
+        if GOD_COMMAND.match(brief.strip()) and (not route["god_mode"] or route["budget"] not in {"deep", "turbo"}):
+            raise ValueError("GOD MODE was not activated by the router")
+    except (OSError, subprocess.SubprocessError, KeyError, TypeError, ValueError) as exc:
+        raise ValueError("task routing failed; no balanced fallback") from exc
+    return {k: route[k] for k in ("mode", "god_mode", "turbo", "budget", "max_capabilities",
+                                   "skill_packs", "validation_gates")}
 
 
 def main() -> int:
@@ -327,9 +367,10 @@ def main() -> int:
     parser.add_argument("--project", type=Path, default=Path("."))
     parser.add_argument("--brief", default="")
     parser.add_argument("--budget", choices=["lean", "balanced", "deep", "turbo"], default="balanced")
-    parser.add_argument("--max-skills", type=int, default=12)
+    parser.add_argument("--max-skills", type=int)
     parser.add_argument("--max-entrypoint-chars", type=int)
     parser.add_argument("--install", action="store_true")
+    parser.add_argument("--route", action="store_true", help="Use the existing OS router for the profile")
     args = parser.parse_args()
     try:
         if args.action == "index":
@@ -340,10 +381,22 @@ def main() -> int:
             project = args.project.resolve()
             if not project.is_dir():
                 raise ValueError("project directory does not exist")
-            result = select_profile(args.skills_root, project, args.brief, args.budget, args.max_skills,
-                                    args.max_entrypoint_chars)
+            route = route_task(project, args.brief) if args.route or GOD_COMMAND.match(args.brief.strip()) else None
+            maximum = args.max_skills if args.max_skills is not None else (route["max_capabilities"] if route else 12)
+            if route:
+                maximum = min(maximum, route["max_capabilities"])
+            result = select_profile(args.skills_root, project, args.brief, route["budget"] if route else args.budget,
+                                    maximum, args.max_entrypoint_chars, tuple(route["skill_packs"]) if route else ())
+            if route:
+                result["routing"] = route
+                result["omitted_routed_packs"] = sorted(set(route["skill_packs"]) - set(result["selected"]))
+                if result["omitted_routed_packs"]:
+                    print("Routed workflow incomplete: " + ", ".join(result["omitted_routed_packs"]))
             if args.install:
                 install_profile(args.skills_root, project, result)
+                retained = result["installation"]["retained_managed_entrypoints"]
+                if retained:
+                    print(f"Native cache retained {len(retained)} managed entrypoint(s) from earlier profiles.")
             if not args.output and not (project / ".agent").resolve().is_relative_to(project):
                 raise ValueError("profile output escapes project")
             args.output = args.output or project / ".agent" / "skill-profile.json"

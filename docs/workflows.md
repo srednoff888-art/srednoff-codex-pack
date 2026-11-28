@@ -30,11 +30,11 @@ Maintenance changes must update release evidence when they affect public behavio
 2. Keep scope narrow.
 3. Add or update deterministic validation.
 4. Run local validation.
-5. Install into `$HOME/.codex`.
-6. Sync old project roots when relevant.
-7. Commit and push.
-8. Wait for GitHub Actions.
-9. Mark checkpoint done only after green CI.
+5. Test installation in a disposable root before touching active settings.
+6. Install or sync active roots only within the requested scope.
+7. Commit locally when requested. Push or open a PR only when explicitly authorized.
+8. If an authorized remote action triggered CI, wait and record the result.
+9. Report local evidence separately when hosted CI has not run.
 
 ## TURBO Mode
 

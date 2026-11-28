@@ -11,3 +11,11 @@ Express a domain invariant independently of the implementation before writing ge
 - Keep failure seeds and minimized examples for regression reproduction.
 ## Acceptance
 Show that a known faulty implementation or mutation fails the property. Report execution budget, seed, smallest failing input, and any untested domain.
+
+For command sequences, generator filtering or corpus replay, use the local
+[stateful and fuzz testing playbook](references/fuzz-and-stateful-properties.md)
+and inspect its runnable oracle before applying the method.
+
+Pinned primary references (open only for the selected topic):
+- [Go testing.F](https://github.com/golang/go/blob/3fabb12ed4319bf21867d5ad5ff0032b9f21c8b1/src/testing/fuzz.go)
+- [Google FuzzTest](https://github.com/google/fuzztest/blob/5d586d5c8a67322e2ab0598de18e34e2083bfd28/doc/fuzz-test-macro.md)

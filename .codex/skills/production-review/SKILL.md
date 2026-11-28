@@ -22,6 +22,12 @@ Review the project as if it is going live today.
 11. User-facing regressions.
 12. Dependency/security risks.
 
+## Blast radius and rollback
+
+From the actual diff, enumerate entrypoints, callers, schemas, jobs, persistence and deployment consumers. Inspect public imports plus indirect adapters, including environment/config inheritance, background processing and old clients. Record each affected boundary, likely failure mode and its smallest check. Separate observed dependencies from suspected ones.
+
+For a patch confined to an explicit file list, use `python scripts/engineering_evidence.py --project PATH scope --allow relative/path` from the OS package. Scope proves only Git path containment, not that runtime impact is confined to those files. Check backward compatibility at deploy overlap and identify irreversible side effects before recommending rollback.
+
 ## Severity
 
 Use:

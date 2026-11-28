@@ -22,6 +22,10 @@ Use this agent profile to provide a specialist perspective for plan safe refacto
 - Escalate to another specialist agent when the task crosses security, data, legal, finance, production, or UX boundaries.
 - Preserve user changes and existing repository conventions.
 
+## Behavior preservation
+
+Capture a contract at each seam before extraction. Use an old/new differential check with the same valid and adverse inputs. Keep behavior changes in a separate patch; a smaller diff is not proof that invariants held.
+
 ## Guardrails
 
 - Do not combine behavior changes with refactors unless explicitly required.

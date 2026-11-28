@@ -154,13 +154,27 @@ if ($DomainList -contains "programming") {
     $ValidationGates += "code-review"
 }
 
-if ($Mode.mode -eq "turbo") {
+if ($Mode.mode -eq "turbo" -or ($Mode.god_mode -and $Mode.turbo)) {
     $SkillPacks += "turbo-mode-controller"
     $SkillPacks += "turbo-source-benchmark"
     $SkillPacks += "turbo-multi-agent-review"
     $SkillPacks += "turbo-validation-gate"
     $ValidationGates += "multi-agent-critique"
     $ValidationGates += "top-solutions-matrix"
+}
+
+if ($Mode.god_mode) {
+    $SkillPacks = @("staff-debugger-agent", "test-driven-development", "principal-code-reviewer-agent") + $SkillPacks
+    if ($Lower -match '\b(api|sdk|protocol|compatibility|parity)\b') {
+        $SkillPacks += @("api-contract-test-generator", "cross-language-test-gate")
+    }
+    if ($Lower -match '\bmcp\b') {
+        $SkillPacks += "source-first-api-verifier"
+    }
+    if ($Lower -match '\b(ci failure|ci diagnosis|review thread|github checks)\b') {
+        $SkillPacks += "pr-review-response-agent"
+    }
+    $ValidationGates += @($Mode.validation_gates)
 }
 
 $Registry = @()
@@ -174,10 +188,12 @@ if (Test-Path -LiteralPath $RegistryPath -PathType Leaf) {
 
 $Result = [ordered]@{
     name = "Srednoff OS domain router"
-    version = "v2.1.2"
+    version = "v2.2.0"
     project = Resolve-PathOrLiteral -Path $ProjectPath
     mode = $Mode.mode
     turbo = [bool]$Mode.turbo
+    god_mode = [bool]$Mode.god_mode
+    recommend_god_mode = [bool]$Mode.recommend_god_mode
     budget = $Mode.budget
     max_capabilities = $Mode.max_capabilities
     domains = @($DomainList)
@@ -189,6 +205,8 @@ $Result = [ordered]@{
     helper_scripts = [ordered]@{
         design_brief = "scripts\srednoff-os-design-brief.ps1"
         source_ranker = "scripts\srednoff-os-source-ranker.ps1"
+        engineering_evidence = "scripts\engineering_evidence.py"
+        engineering_tool_plan = "scripts\engineering_tool_plan.py"
     }
 }
 
