@@ -34,3 +34,20 @@ PostHog [#5842](https://github.com/PostHog/posthog-js/pull/5842) is an example o
 - Do not perform destructive, paid, production, publishing, account-changing, or externally visible actions without explicit user confirmation.
 - Do not expose secrets, private keys, tokens, cookies, private analytics, personal data, or confidential business data.
 - If validation is impossible, state why and provide a concrete manual verification path.
+
+## Select one language reference
+
+- Go: [channel lifecycle](references/go-channel-lifecycle.md) for blocked
+  sends, worker joins and cancellation, adapted from [Samber's channels example](https://github.com/samber/cc-skills-golang/blob/d68d80aec298e1b74b37c2a472c002b5217248b3/skills/golang-concurrency/references/channels-and-select.md).
+- Rust/Tokio: [task ownership](references/tokio-task-ownership.md) for
+  select/drop semantics, task joins and backpressure, adapted from
+  [WSHObson's Tokio examples](https://github.com/wshobson/agents/blob/c96b5f6552dba32e4492307493ee613581430715/plugins/systems-programming/skills/rust-async-patterns/references/details.md).
+- Node/JavaScript/TypeScript: [stream and Promise lifecycle](references/node-stream-lifecycle.md),
+  with a local snapshot/late-arrival test. Verify IO against the pinned Node 24
+  [stream](https://github.com/nodejs/node/blob/c7d10158bc31036de6783d66beaaaf551e3167aa/doc/api/stream.md)
+  and [process](https://github.com/nodejs/node/blob/c7d10158bc31036de6783d66beaaaf551e3167aa/doc/api/process.md)
+  docs or the project's actual runtime. For TypeScript type-system work,
+  prefer `typescript-strictness-migration` rather than this runtime guide.
+- Python: use `python-async-await-patterns` and its TaskGroup reference.
+  For scheduling tests across all languages, use the local reference in
+  `test-driven-development`.

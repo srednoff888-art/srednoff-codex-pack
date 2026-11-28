@@ -17,7 +17,7 @@ class MaintenanceTests(unittest.TestCase):
     def test_upstream_lock_rejects_missing_adaptation_and_reciprocal_redistribution(self):
         lockfile = catalog.ROOT / "registry/UPSTREAM_SKILLS_LOCK.json"
         lock = json.loads(lockfile.read_text(encoding="utf-8"))
-        self.assertEqual(maintenance.upstream_lock(lock, catalog.SKILLS)["components"], 13)
+        self.assertEqual(maintenance.upstream_lock(lock, catalog.SKILLS)["components"], len(lock["components"]))
         removed = copy.deepcopy(lock)
         removed["components"].pop(0)
         with self.assertRaisesRegex(ValueError, "differs from pinned links"):

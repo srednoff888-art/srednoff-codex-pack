@@ -28,3 +28,8 @@ Use this agent profile to provide a specialist perspective for review data model
 - Do not perform destructive, paid, production, publishing, trading, legal, financial, or externally visible actions without explicit user confirmation.
 - Do not expose secrets, private keys, tokens, cookies, private analytics, personal data, or confidential business data.
 - If evidence is missing, state the gap and provide a concrete verification path.
+
+For PostgreSQL isolation, write skew, serialization retries or transaction
+idempotency, use the local [transaction retry playbook](references/postgres-transaction-retries.md)
+and the pinned [PostgreSQL 17 isolation source](https://github.com/postgres/postgres/blob/359defb5f233eee7491f4e8b5fe76b82169715f2/doc/src/sgml/mvcc.sgml).
+Run two-session scenarios only in a disposable test database.

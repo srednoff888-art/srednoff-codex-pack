@@ -11,6 +11,43 @@ spec.loader.exec_module(catalog)
 
 
 class CatalogTests(unittest.TestCase):
+    def test_engineering_language_and_risk_routes(self):
+        selector = catalog.selector_module(catalog.SKILLS)
+        names = ("staff-debugger-agent", "test-driven-development", "python-async-await-patterns",
+                 "typescript-strictness-migration", "database-engineer-agent")
+        skills = [{"name": name} for name in names]
+        cases = (
+            ("Rust Tokio cancellation in a bounded service", {"staff-debugger-agent"}),
+            ("Cancellation while a Go worker pool is blocked", {"staff-debugger-agent"}),
+            ("Node.js stream backpressure and promise rejection", {"staff-debugger-agent"}),
+            ("TaskGroup cancellation in a Python queue", {"python-async-await-patterns"}),
+            ("Repair public TypeScript declarations and mapped types", {"typescript-strictness-migration"}),
+            ("Flaky test without timer dependence", {"test-driven-development"}),
+            ("PostgreSQL serializable retry after write skew", {"database-engineer-agent"}),
+            ("Change a TypeScript button label", set()),
+            ("Go to the race", set()),
+        )
+        for brief, expected in cases:
+            with self.subTest(brief=brief):
+                result = [{}]
+                selector.apply_direct_skill_aliases(result, skills, selector.normalize(brief))
+                self.assertEqual({item["name"] for item in result[0]["mapped_skills"]}, expected)
+
+    def test_bounded_native_profile_installs_selected_language_resources(self):
+        brief = "Python TaskGroup cancellation, Rust Tokio async and public TypeScript declarations"
+        profile = catalog.select_profile(catalog.SKILLS, self.root, brief, "deep", 6)
+        catalog.install_profile(catalog.SKILLS, self.root, profile)
+        expected = {
+            "staff-debugger-agent": "tokio-task-ownership.md",
+            "python-async-await-patterns": "test_asyncio_ownership.py",
+            "typescript-strictness-migration": "type-contract-boundaries.md",
+        }
+        for name, filename in expected.items():
+            self.assertIn(name, profile["selected"])
+            installed = self.root / ".agents" / "skills" / name / "references"
+            self.assertTrue((installed / filename).is_file())
+            self.assertTrue((installed / "THIRD_PARTY_NOTICES.md").is_file())
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name)

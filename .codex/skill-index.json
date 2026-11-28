@@ -868,8 +868,8 @@
     "description": "Agent profile for review data models, migrations, indexes, constraints, query plans, transactions, and backup/rollback implications. Use when Codex needs a specialist agent perspective for planning, implementation, review, debugging, validation, or handoff in this domain.",
     "path": ".codex/skills/database-engineer-agent",
     "has_openai_yaml": true,
-    "skill_md_bytes": 1787,
-    "content_sha256": "a643607bea9ee158338af7d1c2bc42fa34a662c4bf8573f29c4f33432f70b494",
+    "skill_md_bytes": 2181,
+    "content_sha256": "9e7d4cfbb9c411f2960de74f18def553482a693b7ab4c6d517d895ef36a69db7",
     "instruction_tier": "workflow"
   },
   {
@@ -2488,8 +2488,8 @@
     "description": "Use this skill for asyncio design and repair - TaskGroup, structured concurrency, cancellation and timeouts, blocking calls inside the event loop, and the deadlocks they cause.",
     "path": ".codex/skills/python-async-await-patterns",
     "has_openai_yaml": false,
-    "skill_md_bytes": 3104,
-    "content_sha256": "a302d3ca11070afe4c745626a03790b568d987816e4c5e270f1f7bc7b6201389",
+    "skill_md_bytes": 3543,
+    "content_sha256": "8f8936a6c847ed40f41a4b91e68f8fdd4bef66f440ac5998d074184f8a0a39db",
     "instruction_tier": "workflow"
   },
   {
@@ -3181,8 +3181,8 @@
     "description": "Use for root-cause forensics, execution tracing, race conditions, cancellation, async lifecycle and regression reproduction.",
     "path": ".codex/skills/staff-debugger-agent",
     "has_openai_yaml": true,
-    "skill_md_bytes": 3798,
-    "content_sha256": "11b42e0f58cae7a45a2324eb368e8361e4c8df67a1f6735bb00c0a49a020dcc5",
+    "skill_md_bytes": 5188,
+    "content_sha256": "c332840f687dd7dfcc0738c8cf04df989aeafc2c5ac6d0111c65b5f22bfeebbe",
     "instruction_tier": "workflow"
   },
   {
@@ -3379,8 +3379,8 @@
     "description": "Use this skill for unit tests, regression tests, red-green-refactor workflow, testable design.",
     "path": ".codex/skills/test-driven-development",
     "has_openai_yaml": true,
-    "skill_md_bytes": 2191,
-    "content_sha256": "62f5dfe50c8c23ee722ee0e5a26192b9837f8a05d469c3d5d46662a6666186fd",
+    "skill_md_bytes": 2503,
+    "content_sha256": "fcbf654248fbf965f2f0924e88158a6328255b270d8ee354b4a0146e20d5cbc4",
     "instruction_tier": "workflow"
   },
   {
@@ -3505,8 +3505,8 @@
     "description": "Use this skill for TypeScript strict mode, noImplicitAny, type narrowing, migration sequencing, typed APIs.",
     "path": ".codex/skills/typescript-strictness-migration",
     "has_openai_yaml": true,
-    "skill_md_bytes": 1068,
-    "content_sha256": "add6e7be5a86dd8a1cc1416eb7918ec4f94be3deb41f3d14e6176a831ccaa6a5",
+    "skill_md_bytes": 1501,
+    "content_sha256": "d735aa82d95d30257005df26f6a555968fd2cac63adc1fe5116bf9731d08a74e",
     "instruction_tier": "workflow"
   },
   {

@@ -1,0 +1,28 @@
+# Python asyncio: ownership and cancellation
+
+Adapted from Seth Hobson's MIT resource acquisition and producer/consumer
+examples; see [third-party notices](THIRD_PARTY_NOTICES.md).
+
+- `TaskGroup` and `asyncio.timeout()` require Python 3.11+. In a group,
+  the first non-cancellation failure cancels siblings and the group waits
+  for their cleanup. On exit, inspect the exception group, not just its
+  wrapper. Plain `gather` does not enforce the same sibling cancellation.
+- Pair each successful `queue.get()` with exactly one `task_done()` in
+  `finally`; do not call it if cancellation happened before acquisition.
+  Queue accounting does not prove the item was processed durably. Define
+  retry or acknowledgement separately before calling a drain "complete".
+- Prefer an async context manager for resource exit. Cleanup must run even
+  when cancellation intersects connection acquisition. Do not suppress
+  cancellation or leave cleanup unowned in a detached task.
+- Cancellation of an await on `to_thread` does not forcibly stop already
+  running synchronous work. Bound that work separately; preserve its
+  side-effect ownership. Timeouts and concurrency limits solve different
+  problems; a semaphore is not a rate limiter.
+- Confirm exception-group and cancellation-count behavior on the target
+  minor release before using a test about simultaneous internal/external
+  cancellation. Start with the single-cancellation invariant.
+
+From this skill directory run
+`python references/test_asyncio_ownership.py` on Python 3.11+.
+The fixture forces "sibling entered" before failure and proves group exit
+does not occur before cancellation cleanup.

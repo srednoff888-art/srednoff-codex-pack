@@ -118,6 +118,78 @@
       "license": "repository mixed; docs not redistributed",
       "canonical_skill": "source-first-api-verifier",
       "decision": "REFERENCE_ONLY"
+    },
+    {
+      "repository": "samber/cc-skills-golang",
+      "revision": "d68d80aec298e1b74b37c2a472c002b5217248b3",
+      "path": "skills/golang-concurrency/references/channels-and-select.md",
+      "sha256": "3435dee63817a2829b48fbfbaebe25bbb448008d4d06e0e739c2f070b78328ab",
+      "license": "MIT",
+      "canonical_skill": "staff-debugger-agent",
+      "decision": "ADAPT"
+    },
+    {
+      "repository": "wshobson/agents",
+      "revision": "c96b5f6552dba32e4492307493ee613581430715",
+      "path": "plugins/systems-programming/skills/rust-async-patterns/references/details.md",
+      "sha256": "cd8a987c59cf704b7a2145e0dea6891b10194e7304b894bd14a5692d9fdfa76d",
+      "license": "MIT",
+      "canonical_skill": "staff-debugger-agent",
+      "decision": "ADAPT"
+    },
+    {
+      "repository": "wshobson/agents",
+      "revision": "c96b5f6552dba32e4492307493ee613581430715",
+      "path": "plugins/javascript-typescript/skills/typescript-advanced-types/references/details.md",
+      "sha256": "036a1dd41283384f086ac0eeb4f63c899b042ad68815a8ce00afebf606b55c44",
+      "license": "MIT",
+      "canonical_skill": "typescript-strictness-migration",
+      "decision": "ADAPT"
+    },
+    {
+      "repository": "wshobson/agents",
+      "revision": "c96b5f6552dba32e4492307493ee613581430715",
+      "path": "plugins/python-development/skills/async-python-patterns/references/details.md",
+      "sha256": "c5a97988fb96562bdcf436ba4e022e8e67df46e69f373fe3a93315bcd2a8474c",
+      "license": "MIT",
+      "canonical_skill": "python-async-await-patterns",
+      "decision": "ADAPT"
+    },
+    {
+      "repository": "obra/superpowers",
+      "revision": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "path": "skills/systematic-debugging/condition-based-waiting.md",
+      "sha256": "e89fec8400d6cd50f43407cec9fab50976ba4d55d0ec2eb51c0bd68036b54c26",
+      "license": "MIT",
+      "canonical_skill": "test-driven-development",
+      "decision": "ADAPT"
+    },
+    {
+      "repository": "nodejs/node",
+      "revision": "c7d10158bc31036de6783d66beaaaf551e3167aa",
+      "path": "doc/api/stream.md",
+      "sha256": "0d7384e981380954f1f7ef871c2497380fb91c99e814927f7f941c5067792a89",
+      "license": "Node.js repository notices; docs not redistributed",
+      "canonical_skill": "staff-debugger-agent",
+      "decision": "REFERENCE_ONLY"
+    },
+    {
+      "repository": "postgres/postgres",
+      "revision": "359defb5f233eee7491f4e8b5fe76b82169715f2",
+      "path": "doc/src/sgml/mvcc.sgml",
+      "sha256": "b0dafb2a3fd2d9204deb075ed2cb2d74b6496523bb5d4867a2f4a3d9758a6314",
+      "license": "PostgreSQL License; docs not redistributed",
+      "canonical_skill": "database-engineer-agent",
+      "decision": "REFERENCE_ONLY"
+    },
+    {
+      "repository": "nodejs/node",
+      "revision": "c7d10158bc31036de6783d66beaaaf551e3167aa",
+      "path": "doc/api/process.md",
+      "sha256": "a6bf8bfdbed98570f5c4e0ebd9d0c56b7d0e2905604c278642924d9d7428de4d",
+      "license": "Node.js repository notices; docs not redistributed",
+      "canonical_skill": "staff-debugger-agent",
+      "decision": "REFERENCE_ONLY"
     }
   ]
 }

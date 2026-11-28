@@ -29,3 +29,7 @@ For Go, consult [Samber's testing playbook](https://github.com/samber/cc-skills-
 ## Constraints
 
 - Do not add brittle tests that only assert implementation details.
+
+For flakes and async ordering, use the local [condition-based regression
+guide](references/condition-based-regressions.md), adapted from
+[Superpowers' waiting methodology](https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/systematic-debugging/condition-based-waiting.md).

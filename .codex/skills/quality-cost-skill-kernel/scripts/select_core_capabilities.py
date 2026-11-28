@@ -1096,6 +1096,25 @@ PRINCIPAL_BRIEF_ALIASES = (
     ("pr-review-response-agent", ("mcp ci diagnosis", "github checks diagnosis", "review thread resolution")),
 )
 
+ENGINEERING_LANGUAGE_RULES = (
+    ("staff-debugger-agent", ("golang", "go.mod", "goroutines", "goroutine", "go test", "go channel",
+                             "go race", "go worker pool", "go concurrency", "go cancellation", "go deadlock"),
+     ("goroutine", "goroutines", "concurrency", "channel", "cancel", "cancellation", "race", "deadlock", "leak")),
+    ("staff-debugger-agent", ("rust", "tokio"),
+     ("async", "select", "joinset", "drop", "cancellation", "lifetime", "lifetimes", "concurrency", "deadlock")),
+    ("staff-debugger-agent", ("node", "node.js", "nodejs", "javascript", "typescript"),
+     ("sse", "streams", "streaming", "promise", "promises", "abortcontroller", "async", "flush", "backpressure")),
+    ("python-async-await-patterns", ("python", "asyncio", "taskgroup"),
+     ("async", "taskgroup", "asyncio", "cancellation", "timeout", "queue", "structured concurrency")),
+    ("typescript-strictness-migration", ("typescript", "tsc"),
+     ("conditional types", "mapped types", "discriminated union", "public types", "type compatibility",
+      "declaration", "declarations", "strictness", "strict mode", "generic inference", "typed events")),
+    ("test-driven-development", ("flaky", "flakiness", "async", "concurrent"),
+     ("regression", "tests", "test", "flake", "fake timers")),
+    ("database-engineer-agent", ("postgresql", "postgres", "sqlstate"),
+     ("serializable", "40001", "write skew", "serialization failure", "idempotency", "transaction isolation")),
+)
+
 
 def apply_direct_skill_aliases(enriched: list[dict], skill_index: list[dict], brief_haystack: str) -> None:
     if not enriched:
@@ -1104,10 +1123,17 @@ def apply_direct_skill_aliases(enriched: list[dict], skill_index: list[dict], br
     target = enriched[0].setdefault("mapped_skills", [])
     direct: list[dict] = []
     direct_names: set[str] = set()
-    for skill_name, triggers in (*DIRECT_SKILL_ALIASES, *PRINCIPAL_BRIEF_ALIASES):
+    candidates = [(name, any(contains_term(brief_haystack, term) for term in terms))
+                  for name, terms in (*DIRECT_SKILL_ALIASES, *PRINCIPAL_BRIEF_ALIASES)]
+    candidates.extend(
+        (name, all(any(contains_term(brief_haystack, term) for term in terms)
+                   for terms in (languages, risks)))
+        for name, languages, risks in ENGINEERING_LANGUAGE_RULES
+    )
+    for skill_name, matched in candidates:
         if skill_name in direct_names:
             continue
-        if not any(contains_term(brief_haystack, trigger) for trigger in triggers):
+        if not matched:
             continue
         skill = skills_by_name.get(skill_name)
         if not skill:

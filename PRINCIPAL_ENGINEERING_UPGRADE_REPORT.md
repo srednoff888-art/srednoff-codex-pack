@@ -178,3 +178,33 @@ upstream lock validator. No global installation changed.
 - Release evidence is still incomplete: no verified live Docker boundary,
   isolated agent-side runtime, historical PostHog build, or live provider
   comparison. No release or remote changes were authorized in this phase.
+
+## Engineering intelligence continuation
+
+Four existing engineering skills and the database specialist now ship
+task-local playbooks, not just upstream links. Topics: Go blocked channel
+handoff, Tokio task/future ownership, Node stream and Promise completion,
+Python TaskGroup/queue cleanup, TypeScript event/payload correlation,
+PostgreSQL write skew and retry ownership, and deterministic condition-based
+tests. See the [immutable component lock](registry/UPSTREAM_SKILLS_LOCK.json)
+for exact source and license scope. Adapted MIT material carries local
+third-party notices. No upstream scripts, hooks, dependencies or agents
+were installed or run. Benchmark infrastructure was not changed.
+
+Language/risk routing reuses the existing selector and preserves the
+negative cases for an ordinary Go phrase and a TypeScript UI label edit.
+A disposable profile installed the updated native skills with their
+resources. Codex CLI 0.171.0-alpha.13.2 app-server `skills/list` found
+all five updated entries enabled from that project's `.agents/skills`.
+This is runtime discovery evidence, not model effectiveness evidence.
+
+- Verified all 8 new upstream hashes again against pinned GitHub files;
+  the resulting lock contains 21 components.
+- Doctor: 49 OK, 0 FAIL, 1 unchanged old-session warning. Selector 61/61,
+  security fixtures 18/18, legacy quality modes and GOD MODE passed.
+- Windows core suite: 75 passed, one Unix-only skip. Existing benchmark
+  suite: 25 passed, two Linux/Docker skips; no benchmark infrastructure
+  changed. Node and Python examples each passed from the installed copies.
+- Go, Rust and TypeScript compiler checks and PostgreSQL runtime schedules
+  were not run here: local compiler/client tools were not found. No claim
+  of added Kotlin/JVM, C/C++, compiler, fuzzing or formal-verification coverage.

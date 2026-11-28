@@ -687,7 +687,7 @@
     {
       "name": "database-engineer-agent",
       "description_chars": 272,
-      "body_words": 210,
+      "body_words": 242,
       "findings": [],
       "validation": "structural-only"
     },
@@ -1947,7 +1947,7 @@
     {
       "name": "python-async-await-patterns",
       "description_chars": 176,
-      "body_words": 417,
+      "body_words": 450,
       "findings": [],
       "validation": "structural-only"
     },
@@ -2479,7 +2479,7 @@
     {
       "name": "staff-debugger-agent",
       "description_chars": 124,
-      "body_words": 450,
+      "body_words": 545,
       "findings": [],
       "validation": "structural-only"
     },
@@ -2633,7 +2633,7 @@
     {
       "name": "test-driven-development",
       "description_chars": 94,
-      "body_words": 256,
+      "body_words": 272,
       "findings": [],
       "validation": "structural-only"
     },
@@ -2731,7 +2731,7 @@
     {
       "name": "typescript-strictness-migration",
       "description_chars": 107,
-      "body_words": 125,
+      "body_words": 155,
       "findings": [],
       "validation": "structural-only"
     },
