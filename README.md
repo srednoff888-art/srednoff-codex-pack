@@ -1,12 +1,12 @@
 <p align="center">
-  <img src=".github/assets/srednoff-os-banner.svg" alt="Srednoff OS banner" width="100%">
+  <img src=".github/assets/srednoff-os-banner.svg" alt="Srednoff.Agency Codex Engineering Pack" width="100%">
 </p>
 
-<h1 align="center">Srednoff OS</h1>
+<h1 align="center">Srednoff.Agency &#8212; Codex Engineering Pack</h1>
 
 <p align="center">
-  <strong>Principal Engineering Edition · v2.2.0</strong><br>
-  An engineering operating layer for Codex: focused specialist knowledge, reproducible regression checks, and reviewable evidence.
+  <strong>Better agents. Better engineers.</strong><br>
+  Principal Engineering &amp; Human Knowledge Transfer Edition (development preview).
 </p>
 
 <p align="center">
@@ -46,6 +46,8 @@
 ---
 
 ## Executive Summary
+
+An independent engineering toolkit for Codex, formerly Srednoff OS. It is not affiliated with OpenAI. The latest stable release is still v2.2.0; the next release candidate adds [Engineering Knowledge Transfer](docs/engineering-knowledge.md) and keeps the current release URLs and install paths.
 
 Srednoff OS gives AI coding agents in Codex a repeatable engineering workflow. It starts with a compact entrypoint, routes by language and risk, and provisions a bounded native Agent Skills profile. The full registry stays script-side: **416 indexed skill implementations** are distinct from **4,500 capability records** used for scoring. Neither is a count of skills loaded for a task.
 
@@ -180,6 +182,9 @@ flowchart TB
         K --> M["Adversarial review"]
         M --> EV["Verify evidence"]
         EV --> L["Human-approved publication"]
+        EV -. "EKT enabled" .-> EKT["Private lesson and assessment"]
+        EKT -. "Where policy requires" .-> HG["Human Knowledge Gate"]
+        HG -. "Independent approval required" .-> L
     end
 
     classDef phase fill:#eff6ff,stroke:#2563eb,color:#111827;

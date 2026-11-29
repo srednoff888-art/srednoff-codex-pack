@@ -28,6 +28,12 @@ Use `scripts/skill_maintenance.py` for catalog evidence and discovery/drift
 diagnostics. Evidence levels are distinct: metadata, source review, routing and
 real task validation must not be presented as interchangeable.
 
+For Engineering Knowledge Transfer (EKT), see
+`docs/engineering-knowledge.md`. If enabled by the user or required by project
+policy, capture a private lesson after meaningful engineering changes and
+queue assessment without interrupting implementation. Never read rubrics into
+the learner context or treat progress as publication permission.
+
 ---
 
 # Srednoff OS Startup Notification Rule

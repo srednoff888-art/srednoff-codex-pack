@@ -177,6 +177,14 @@ if ($Mode.god_mode) {
     $ValidationGates += @($Mode.validation_gates)
 }
 
+$Ekt = [regex]::Match($Brief, '(?im)^[ \t]*EKT[ \t]+(QUICK|STANDARD|DEEP|INTERVIEW|BLIND[ \t]+DEBUG|REVIEW|STATUS)(?=[: \t]*$|[ \t]*:)')
+if ($Ekt.Success -and $Ekt.Groups[1].Value -notmatch '^(REVIEW|STATUS)$') {
+    $SkillPacks += @("staff-debugger-agent", "test-driven-development")
+    if ($Ekt.Groups[1].Value -match '^(DEEP|INTERVIEW)$') {
+        $SkillPacks += "principal-code-reviewer-agent"
+    }
+}
+
 $Registry = @()
 if (Test-Path -LiteralPath $RegistryPath -PathType Leaf) {
     $RegistryData = Get-Content -LiteralPath $RegistryPath -Raw -Encoding UTF8 | ConvertFrom-Json
@@ -201,11 +209,13 @@ $Result = [ordered]@{
     connector_suggestions = @($ConnectorSuggestions | Select-Object -Unique)
     skill_packs = @($SkillPacks | Select-Object -Unique)
     validation_gates = @($ValidationGates | Select-Object -Unique)
+    ekt_mode = if ($Ekt.Success) { $Ekt.Groups[1].Value.ToLowerInvariant() -replace '[ \t]+', '-' } else { $null }
     source_candidates = @($Registry)
     helper_scripts = [ordered]@{
         design_brief = "scripts\srednoff-os-design-brief.ps1"
         source_ranker = "scripts\srednoff-os-source-ranker.ps1"
         engineering_evidence = "scripts\engineering_evidence.py"
+        engineering_knowledge = "scripts\engineering_knowledge.py"
         engineering_tool_plan = "scripts\engineering_tool_plan.py"
     }
 }

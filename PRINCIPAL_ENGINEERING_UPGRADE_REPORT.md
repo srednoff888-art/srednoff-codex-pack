@@ -1,5 +1,9 @@
 # Principal Engineering Upgrade Report
 
+The follow-up learning subsystem has its own
+[EKT implementation report](ENGINEERING_KNOWLEDGE_TRANSFER_REPORT.md).
+Prior release evidence below describes the original Principal Engineering Pack.
+
 ## Baseline
 
 - Active implementation checkout: `codex/november-os-refresh`, clean at

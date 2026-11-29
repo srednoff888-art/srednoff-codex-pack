@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Preview private evidence-linked lessons, deterministic practice and spaced
+  review, plus a signed local Human Knowledge Gate.
+- Prepare Codex Engineering Pack branding. Existing release links and stable
+  installation contracts remain unchanged. v2.3.0 is not released.
+
 ## v2.2.0 - Principal Engineering Edition (2026-11-28)
 
 - Connect explicit GOD MODE to the installed native workflow with actual

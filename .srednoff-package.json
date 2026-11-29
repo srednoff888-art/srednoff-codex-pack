@@ -1,6 +1,7 @@
 {
   "schema_version": 1,
   "kind": "srednoff-os-distribution",
+  "public_name": "Srednoff.Agency Codex Engineering Pack",
   "version": "v2.2.0",
   "maintenance_release": "v2.2.0"
 }

@@ -1,4 +1,10 @@
-# Srednoff OS для Codex: Principal Engineering Edition
+# Srednoff.Agency &#8212; Codex Engineering Pack
+
+**Better agents. Better engineers.**
+
+Principal Engineering & Human Knowledge Transfer Edition в разработке.
+Независимый инструментарий для Codex, ранее Srednoff OS; не связан с OpenAI.
+Стабильная версия остаётся v2.2.0. [Передача инженерных знаний](docs/engineering-knowledge.md).
 
 [![Релиз](https://img.shields.io/github/v/release/srednoff888-art/srednoff-os)](https://github.com/srednoff888-art/srednoff-os/releases)
 [![CI](https://img.shields.io/github/actions/workflow/status/srednoff888-art/srednoff-os/ci.yml?branch=main)](https://github.com/srednoff888-art/srednoff-os/actions/workflows/ci.yml)

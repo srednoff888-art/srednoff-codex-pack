@@ -3,6 +3,7 @@
 ExecPlan — это living document, который позволяет Codex вести большую задачу от исследования до production-ready результата.
 
 Active Principal Engineering work: [checkpoint state and evidence](../PRINCIPAL_ENGINEERING_UPGRADE_REPORT.md).
+Active EKT ExecPlan: [development checkpoint](../ENGINEERING_KNOWLEDGE_TRANSFER_REPORT.md).
 Upstream-first checkpoint: [verified upstream references](../UPSTREAM_ENGINEERING_RESEARCH.md)
 and [benchmark status](../ENGINEERING_BENCHMARK_REPORT.md).
 

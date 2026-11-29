@@ -181,6 +181,19 @@ function Write-HookContext {
     Write-Output ($Output | ConvertTo-Json -Compress -Depth 5)
 }
 
+function Test-EktPublicationPolicy {
+    param([string]$Cwd)
+    $Directory = Get-Item -LiteralPath $Cwd -ErrorAction SilentlyContinue
+    while ($Directory -is [System.IO.DirectoryInfo]) {
+        if (Test-Path -LiteralPath (Join-Path $Directory.FullName ".agent/EKT_PUBLICATION_REQUIRED")) {
+            return $true
+        }
+        if (Test-Path -LiteralPath (Join-Path $Directory.FullName ".git")) { break }
+        $Directory = $Directory.Parent
+    }
+    return $false
+}
+
 function Write-Block {
     param([string]$Reason)
     Write-Output (@{ decision = "block"; reason = $Reason } | ConvertTo-Json -Compress)
@@ -207,6 +220,17 @@ if ($SecretFindings.Count -gt 0) {
 if ($DangerFindings.Count -gt 0) {
     $Reason = "Srednoff OS v2.2.0 blocked a high-risk tool action: " + ($DangerFindings -join ", ")
     Write-Ledger -Event $Mode -Cwd $Cwd -Decision "block" -Findings $DangerFindings -Reason "deny"
+    Write-Block -Reason $Reason
+    exit 0
+}
+
+$EktPublication = $Mode -eq "PreToolUse" -and (
+    @($ApprovalFindings | Where-Object { $_ -ne "git_no_verify" }).Count -gt 0 -or
+    $ScanText -match '(?i)\bgh\s+(pr\s+merge|release\s+edit)\b'
+)
+if ($EktPublication -and (Test-EktPublicationPolicy -Cwd $Cwd)) {
+    $Reason = "The project requires the Human Knowledge Gate. An authorized human must verify EKT evidence and publish outside the agent workflow."
+    Write-Ledger -Event $Mode -Cwd $Cwd -Decision "block" -Findings @("ekt_publication_required") -Reason "ekt_policy"
     Write-Block -Reason $Reason
     exit 0
 }
