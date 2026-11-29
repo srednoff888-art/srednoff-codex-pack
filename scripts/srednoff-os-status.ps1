@@ -64,6 +64,25 @@ function Get-SrednoffVersion {
     return "unknown"
 }
 
+function Get-SrednoffHookConfiguration {
+    param([string]$Path)
+    if (-not (Test-Path -LiteralPath $Path -PathType Leaf)) { return "NOT_CONFIGURED" }
+    try {
+        $Config = Get-Content -LiteralPath $Path -Raw -Encoding UTF8 | ConvertFrom-Json
+    } catch {
+        return "INVALID_CONFIG"
+    }
+    foreach ($Event in @("SessionStart", "UserPromptSubmit", "PreToolUse")) {
+        $Entry = @($Config.hooks.$Event | ForEach-Object { $_.hooks } | Where-Object {
+            $_.type -eq "command" -and
+            $_.command -match 'srednoff-os-hook\.ps1\b' -and
+            $_.command -match ("-Mode\s+" + [regex]::Escape($Event) + "\b")
+        })
+        if ($Entry.Count -eq 0) { return "INCOMPLETE_CONFIG" }
+    }
+    return "CONFIGURED"
+}
+
 $ResolvedProject = (Resolve-Path -LiteralPath $ProjectPath -ErrorAction SilentlyContinue)
 $ProjectRoot = if ($ResolvedProject) { $ResolvedProject.Path } else { $ProjectPath }
 $ProjectAgents = Join-Path $ProjectRoot "AGENTS.md"
@@ -76,12 +95,13 @@ if ($SkillIndexCount -eq 0 -and (Test-Path -LiteralPath $SkillRoot -PathType Con
 }
 $ProjectKernelCount = Count-JsonArray -Path $ProjectKernel
 $Version = Get-SrednoffVersion -Path $VersionFile
+$HookConfiguration = Get-SrednoffHookConfiguration -Path $HooksJson
 
 $Checks = [ordered]@{
     GlobalAgents = (Test-Path -LiteralPath $GlobalAgents -PathType Leaf)
     GlobalNamed = (Test-TextContains -Path $GlobalAgents -Pattern "Srednoff OS")
     VersionManifest = ($Version -in @("v2.3.0", "v2.2.0", "v2.1.2"))
-    Hooks = (Test-Path -LiteralPath $HooksJson -PathType Leaf)
+    Hooks = ($HookConfiguration -eq "CONFIGURED")
     Doctor = (Test-Path -LiteralPath $Doctor -PathType Leaf)
     Template = (Test-Path -LiteralPath $TemplateRoot -PathType Container)
     Kernel = ($KernelCount -eq $ExpectedKernelRecords)
@@ -94,11 +114,16 @@ $Checks = [ordered]@{
 
 $Failed = @($Checks.GetEnumerator() | Where-Object { -not $_.Value } | ForEach-Object { $_.Key })
 $Status = if ($Failed.Count -eq 0) { "OK" } else { "WARN" }
+$PackageFailed = @($Failed | Where-Object { $_ -ne "Hooks" -and $_ -notlike "Project*" })
+$PackageStatus = if ($PackageFailed.Count -eq 0) { "OK" } else { "WARN" }
 
 $Result = [ordered]@{
     name = "Srednoff OS"
     version = $Version
     status = $Status
+    package_status = $PackageStatus
+    hook_configuration = $HookConfiguration
+    hook_trust = "NOT_VERIFIED"
     project = $ProjectRoot
     kernel_records = $KernelCount
     project_kernel_records = $ProjectKernelCount
@@ -114,4 +139,4 @@ if ($Json) {
 
 $ProjectState = if ($Checks.ProjectAgents -and $Checks.ProjectKernel) { "project=OK" } else { "project=SYNC_NEEDED" }
 $FailedText = if ($Failed.Count -gt 0) { " | failed=" + ($Failed -join ",") } else { "" }
-Write-Output "Srednoff.Agency Codex Engineering Pack (Srednoff OS) $Version loaded: $Status | $ProjectState | skills=$SkillIndexCount | kernel=$KernelCount | selector=$($Checks.Selector)$FailedText"
+Write-Output "Srednoff.Agency Codex Engineering Pack (Srednoff OS) $Version loaded: $Status | package=$PackageStatus | $ProjectState | hooks=$HookConfiguration | hook_trust=NOT_VERIFIED | skills=$SkillIndexCount | kernel=$KernelCount | selector=$($Checks.Selector)$FailedText"

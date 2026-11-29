@@ -16,6 +16,11 @@ not increase the L0 proficiency level. Explicit completion captured a
 tracked dirty change, and a second call returned IDLE. No real human
 assessment or persistent hook trust was created by this test.
 
+The scenario passed on the installed CLI and separately on the
+checksum-verified upstream stable CLI 0.172.0. Stable-line regression work
+separates package readiness from hook configuration and runtime trust, and
+prioritizes explicit EKT skill packs within the existing native profile cap.
+
 See the [release workflow](https://github.com/srednoff888-art/srednoff-codex-pack/actions/workflows/ci.yml)
 for platform evidence tied to the release commit. Historical run counts
 below must not be substituted for that commit's checks.

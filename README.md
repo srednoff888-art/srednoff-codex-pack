@@ -100,14 +100,19 @@ Verify:
 powershell -ExecutionPolicy Bypass -File "$HOME\.codex\scripts\srednoff-os-status.ps1" -ProjectPath "C:\path\to\project"
 ```
 
-Expected:
+On a fresh profile, expect package readiness separately from hook setup:
 
 ```text
-Srednoff.Agency Codex Engineering Pack (Srednoff OS) v2.3.0 loaded: OK | project=OK | skills=<count> | kernel=4500 | selector=True
+Srednoff.Agency Codex Engineering Pack (Srednoff OS) v2.3.0 loaded: WARN | package=OK | project=OK | hooks=NOT_CONFIGURED | hook_trust=NOT_VERIFIED
 ```
 
 Linux or Bash: run `bash scripts/install-codex-md-os.sh` from the checkout.
 For an existing installation, [use the conflict-preserving updater](RELEASE.md#upgrade).
+Installers preserve hooks. Review and merge only the security groups you
+intend to enable from [hooks.example.json](hooks.example.json), using the actual
+absolute installed script path. Review and trust each handler in Codex.
+`CONFIGURED` means the expected entries were found, not that they have
+runtime trust. The EKT Stop group is opt-in.
 
 ### GOD MODE
 

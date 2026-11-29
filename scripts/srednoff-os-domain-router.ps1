@@ -179,10 +179,11 @@ if ($Mode.god_mode) {
 
 $Ekt = [regex]::Match($Brief, '(?im)^[ \t]*EKT[ \t]+(QUICK|STANDARD|DEEP|INTERVIEW|BLIND[ \t]+DEBUG|REVIEW|STATUS)(?=[: \t]*$|[ \t]*:)')
 if ($Ekt.Success -and $Ekt.Groups[1].Value -notmatch '^(REVIEW|STATUS)$') {
-    $SkillPacks += @("staff-debugger-agent", "test-driven-development")
+    $LearningPacks = @("staff-debugger-agent", "test-driven-development")
     if ($Ekt.Groups[1].Value -match '^(DEEP|INTERVIEW)$') {
-        $SkillPacks += "principal-code-reviewer-agent"
+        $LearningPacks += "principal-code-reviewer-agent"
     }
+    $SkillPacks = @($LearningPacks) + $SkillPacks
 }
 
 $Registry = @()

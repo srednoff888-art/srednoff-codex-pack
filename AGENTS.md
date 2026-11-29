@@ -48,10 +48,12 @@ powershell -ExecutionPolicy Bypass -File "$HOME\.codex\scripts\srednoff-os-statu
 Send one short commentary notification to the user:
 
 ```text
-Srednoff.Agency Codex Engineering Pack (Srednoff OS) v2.3.0 loaded: OK | project=OK | skills=<count> | kernel=4500 | selector=True
+Srednoff.Agency Codex Engineering Pack (Srednoff OS) v2.3.0 loaded: OK | package=OK | project=OK | hooks=CONFIGURED | hook_trust=NOT_VERIFIED
 ```
 
-If the status is `WARN`, initialize/sync writable project folders, then re-check status:
+If project checks warn, initialize/sync the managed project only when appropriate.
+A hook warning needs configuration review, not a project sync; never infer
+runtime trust from the status line. For managed project initialization:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File "$HOME\.codex\templates\codex-md-os\scripts\init-codex-project.ps1" "<project-path>"
