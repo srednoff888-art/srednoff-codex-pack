@@ -123,7 +123,7 @@ fi
 
 cat <<EOF
 
-Srednoff OS v2.2.0 installed.
+Srednoff.Agency Codex Engineering Pack (Srednoff OS) v2.3.0-rc.1 installed.
 
 Add it to a project:
   $template_dir/scripts/init-codex-project.sh /path/to/project

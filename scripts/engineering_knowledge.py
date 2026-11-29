@@ -1,7 +1,7 @@
 """Local EKT workflow. No model calls, remote writes, or publication authority."""
 
 import argparse
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 from datetime import date, timedelta
 import hashlib
 import json
@@ -11,6 +11,7 @@ import re
 import sqlite3
 import subprocess
 import sys
+import tempfile
 
 from engineering_evidence import git, local_file, read_json, repository_root, snapshot, unique_object
 
@@ -69,12 +70,17 @@ def private_root(home, project):
     return root
 
 
-@contextmanager
-def database(root):
+def database_path(root):
     root.mkdir(mode=0o700, parents=True, exist_ok=True)
     path = root / "progress.sqlite3"
     if path.is_symlink() or path.resolve() != path or (path.exists() and path.stat().st_nlink != 1):
         raise ValueError("learning database must be an ordinary private file")
+    return path
+
+
+@contextmanager
+def database(root):
+    path = database_path(root)
     fd = os.open(path, os.O_CREAT | os.O_RDWR, 0o600)
     os.close(fd)
     conn = sqlite3.connect(path, isolation_level=None)
@@ -83,6 +89,8 @@ def database(root):
         conn.execute("PRAGMA secure_delete = ON")
         conn.execute("BEGIN IMMEDIATE")
         version = conn.execute("PRAGMA user_version").fetchone()[0]
+        if version == 1:
+            backup_database(root, expected=1)
         if version == 0:
             if conn.execute("SELECT 1 FROM sqlite_master WHERE type='table'").fetchone():
                 raise ValueError("unrecognized unversioned database")
@@ -101,7 +109,14 @@ def database(root):
                 level INTEGER NOT NULL CHECK(level BETWEEN 1 AND 5),
                 digest TEXT NOT NULL, assessed TEXT NOT NULL)""")
             conn.execute("PRAGMA user_version = 1")
-        elif version != 1:
+            version = 1
+        if version == 1:
+            conn.execute("""CREATE TABLE completion_task (
+                project TEXT PRIMARY KEY, base TEXT NOT NULL, competency TEXT NOT NULL)""")
+            conn.execute("""CREATE TABLE completion_artifact (
+                lesson TEXT PRIMARY KEY REFERENCES lesson(id) ON DELETE CASCADE, body TEXT NOT NULL)""")
+            conn.execute("PRAGMA user_version = 2")
+        elif version != 2:
             raise ValueError("unsupported learning database version")
         yield conn
         conn.commit()
@@ -157,6 +172,28 @@ def lesson(project, identity, competency, requested, risk, novel, sections, evid
 
 def next_review(today, streak):
     return (today + timedelta(days=INTERVALS[min(max(streak, 0), len(INTERVALS) - 1)])).isoformat()
+
+
+def backup_database(root, expected=None):
+    """Copy one consistent SQLite snapshot to a new private file."""
+    path = database_path(root)
+    if not path.is_file():
+        raise ValueError("learning database not found")
+    fd, name = tempfile.mkstemp(prefix="progress-backup-", suffix=".sqlite3", dir=root)
+    os.close(fd)
+    target = Path(name)
+    try:
+        with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)) as source:
+            with closing(sqlite3.connect(target)) as copied:
+                source.backup(copied, pages=128, sleep=0.05)
+                version = copied.execute("PRAGMA user_version").fetchone()[0]
+                if (version not in {1, 2} or (expected is not None and version != expected)
+                        or copied.execute("PRAGMA quick_check").fetchone() != ("ok",)):
+                    raise ValueError("backup integrity check failed")
+    except BaseException:
+        target.unlink(missing_ok=True)
+        raise
+    return target.name
 
 
 def identity_digest(identity):
@@ -248,7 +285,7 @@ def assessment_statement(root, lesson_id, identity, conn, today, signers):
     return level, digest
 
 
-def publication_gate(root, lesson_id, identity, conn, today, signers, destination):
+def publication_gate(root, lesson_id, identity, conn, today, signers, destination, remote_before=None):
     pattern = (r"https://[a-z0-9][a-z0-9.-]{0,252}(?::[0-9]{1,5})?"
                r"/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+#refs/(heads|tags)/[A-Za-z0-9_./-]{1,180}")
     if len(destination or "") > 600 or not re.fullmatch(pattern, destination or ""):
@@ -260,11 +297,71 @@ def publication_gate(root, lesson_id, identity, conn, today, signers, destinatio
         "git_fingerprint": identity_digest(identity), "assessment_sha256": digest,
         "action": "publish", "destination": destination, "day": today.isoformat(),
     }
+    if remote_before is not None:
+        expected["remote_before"] = remote_before
+        nonce = document.get("approval_nonce")
+        if not isinstance(nonce, str) or not SHA.fullmatch(nonce):
+            raise ValueError("pre-push approval requires an externally issued nonce")
+        expected["approval_nonce"] = nonce
     if document != expected or level < 3:
         raise ValueError("approval scope or independently assessed level insufficient")
     return {"status": "PASS", "assessment": "signed supervisor assertion",
             "authorization": "explicit signed publication approval",
-            "scope": "valid only under the externally managed signers trust policy"}
+            "scope": "valid only under the externally managed signers trust policy"}, expected.get("approval_nonce")
+
+
+def prepush_scope(project, identity, destination, remote_url, stream):
+    """Validate Git's stdin ref tuple; do not invoke a network operation."""
+    raw = stream.read(4097)
+    rows = raw.splitlines()
+    if len(raw) > 4096 or len(rows) != 1:
+        raise ValueError("one update ref per approval is required")
+    fields = rows[0].split()
+    if len(fields) != 4 or not destination or "#" not in destination:
+        raise ValueError("malformed publication scope")
+    _, local_oid, remote_ref, old_oid = fields
+    target, ref = destination.rsplit("#", 1)
+    if (remote_url != target or remote_ref != ref
+            or local_oid != identity["revision"] or not re.fullmatch(r"[0-9a-f]+", old_oid)
+            or len(old_oid) != len(local_oid)
+            or snapshot(project)["paths"]):
+        raise ValueError("remote, ref, expected commit or clean checkout does not match")
+    try:
+        redirects = git(project, "config", "--get-urlmatch", "http.followRedirects", target).strip().lower()
+    except subprocess.CalledProcessError as exc:
+        raise ValueError("redirect policy is missing") from exc
+    if redirects != b"false" or "GIT_SSL_NO_VERIFY" in os.environ:
+        raise ValueError("verified HTTPS with redirects disabled is required")
+    try:
+        tls = git(project, "config", "--type=bool", "--get-urlmatch", "http.sslVerify", target).strip()
+    except subprocess.CalledProcessError as exc:
+        if exc.returncode != 1:
+            raise ValueError("could not check TLS verification policy") from exc
+    else:
+        if tls != b"true":
+            raise ValueError("Git TLS verification must remain enabled")
+    return old_oid
+
+
+def consume_approval(project, home, directory, nonce):
+    if directory is None or not directory.is_absolute():
+        raise ValueError("an absolute publisher-owned replay directory is required")
+    ledger = directory.resolve(strict=True)
+    if (not ledger.is_dir() or ledger.is_relative_to(home.resolve())
+            or ledger.is_relative_to(repository_root(project).resolve())):
+        raise ValueError("replay directory must be outside the project and learning home")
+    path = ledger / nonce
+    fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+    if os.name != "nt":
+        parent_fd = os.open(ledger, os.O_RDONLY)
+        try:
+            os.fsync(parent_fd)
+        finally:
+            os.close(parent_fd)
 
 
 def main(argv=None):
@@ -280,17 +377,20 @@ def main(argv=None):
     generate.add_argument("--risk", choices=("low", "medium", "high"), default="low")
     generate.add_argument("--novel", action="store_true")
     generate.add_argument("--render", action="store_true", help="Print private lesson text in a private terminal only")
-    for name in ("status", "review", "export", "delete"):
+    for name in ("status", "review", "export", "delete", "backup"):
         command = actions.add_parser(name)
         if name == "delete":
             command.add_argument("--confirm-id", required=True)
-    for name in ("exercise", "submit", "attest", "gate"):
+    for name in ("exercise", "submit", "attest", "gate", "pre-push"):
         command = actions.add_parser(name)
         command.add_argument("id")
-        if name in {"attest", "gate"}:
+        if name in {"attest", "gate", "pre-push"}:
             command.add_argument("--trusted-signers", type=Path)
-        if name == "gate":
+        if name in {"gate", "pre-push"}:
             command.add_argument("--destination")
+        if name == "pre-push":
+            command.add_argument("--remote-url", required=True)
+            command.add_argument("--replay-directory", type=Path, required=True)
         if name == "submit":
             response = command.add_mutually_exclusive_group(required=True)
             response.add_argument("--completed", action="store_true", help="Self-report completion; no proficiency attributed")
@@ -300,6 +400,9 @@ def main(argv=None):
     today = date.today()
     try:
         root = private_root(args.home, args.project)
+        if args.action == "backup":
+            print(json.dumps({"status": "PASS", "backup": backup_database(root)}))
+            return 0
         with database(root) as conn:
             if args.action == "lesson":
                 if not args.input.resolve().is_relative_to(root):
@@ -343,7 +446,11 @@ def main(argv=None):
                 current = fingerprint(args.project, base)
                 if current["revision"] != revision or identity_digest(current) != patch:
                     raise ValueError("lesson is stale for the current Git state")
-                verify_refs(args.project, json.loads(evidence))
+                refs = json.loads(evidence)
+                if refs:
+                    verify_refs(args.project, refs)
+                elif conn.execute("SELECT 1 FROM completion_artifact WHERE lesson=?", (args.id,)).fetchone() is None:
+                    raise ValueError("lesson has neither files nor a generated artifact")
                 if args.action == "exercise":
                     conn.execute("UPDATE lesson SET delivered=COALESCE(delivered,?) WHERE id=?",
                                  (today.isoformat(), args.id))
@@ -382,9 +489,13 @@ def main(argv=None):
                 else:
                     try:
                         signers = trusted_signers(args.project, args.home, args.trusted_signers)
-                        obj = publication_gate(root, args.id, current, conn, today, signers, args.destination)
+                        old_oid = (prepush_scope(args.project, current, args.destination, args.remote_url, sys.stdin)
+                                   if args.action == "pre-push" else None)
+                        obj, nonce = publication_gate(root, args.id, current, conn, today, signers, args.destination, old_oid)
                         if fingerprint(args.project, base) != current:
                             raise ValueError("patch changed during verification")
+                        if nonce is not None:
+                            consume_approval(args.project, args.home, args.replay_directory, nonce)
                     except (OSError, ValueError, TypeError, subprocess.SubprocessError):
                         obj = {"status": "BLOCKED", "reason": "no independently trusted assessment or publication approval"}
         print(json.dumps(obj, ensure_ascii=True, indent=2))

@@ -196,7 +196,7 @@ if (Test-Path -LiteralPath $RegistryPath -PathType Leaf) {
 
 $Result = [ordered]@{
     name = "Srednoff OS domain router"
-    version = "v2.2.0"
+    version = "v2.3.0-rc.1"
     project = Resolve-PathOrLiteral -Path $ProjectPath
     mode = $Mode.mode
     turbo = [bool]$Mode.turbo
@@ -216,6 +216,7 @@ $Result = [ordered]@{
         source_ranker = "scripts\srednoff-os-source-ranker.ps1"
         engineering_evidence = "scripts\engineering_evidence.py"
         engineering_knowledge = "scripts\engineering_knowledge.py"
+        engineering_knowledge_completion = "scripts\engineering_knowledge_completion.py"
         engineering_tool_plan = "scripts\engineering_tool_plan.py"
     }
 }

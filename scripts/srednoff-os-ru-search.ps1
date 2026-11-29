@@ -56,7 +56,7 @@ if (Test-Path -LiteralPath $IndexPath -PathType Leaf) {
 
 $Result = [ordered]@{
     name = "Srednoff OS RU search"
-    version = "v2.2.0"
+    version = "v2.3.0-rc.1"
     query = $Query
     project = $Root
     mode = "read-only"

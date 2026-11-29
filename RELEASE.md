@@ -1,6 +1,6 @@
 # Srednoff OS Public Release Note
 
-The **Srednoff.Agency Codex Engineering Pack** development preview does not
+The local **Srednoff.Agency Codex Engineering Pack v2.3.0-rc.1** does not
 replace the stable release below. See [EKT](docs/engineering-knowledge.md)
 and the [verification report](ENGINEERING_KNOWLEDGE_TRANSFER_REPORT.md).
 

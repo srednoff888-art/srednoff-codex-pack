@@ -1,6 +1,6 @@
 # Engineering Knowledge Transfer
 
-EKT is a local development preview. It separates engineering evidence,
+EKT is part of the local v2.3.0 release candidate. It separates engineering evidence,
 instruction, practice results and a human's authorization to publish.
 It neither calls a model nor switches providers.
 Use Russian explanations for Russian-speaking learners, retaining the original
@@ -55,8 +55,33 @@ GOD MODE and TURBO keep their existing risk budgets. EKT routes to
 `principal-code-reviewer-agent`. Explanations, root-cause tutoring, English
 and architecture defense reuse those skills plus this procedure; scheduling
 and progress run in the CLI. The catalog and discovery anchors are unchanged.
-No app hook automatically persists a lesson; the agent must explicitly run the
-workflow after opt-in. Plain documentation changes do not create a lesson.
+Plain documentation changes do not create a lesson.
+
+### Automatic completion and fallback
+
+Run `python scripts/engineering_knowledge_completion.py begin` at a clean
+pre-task checkout. To adopt work in progress, supply `--base FULL_SHA`.
+One task can be armed per checkout; `cancel` discards only that pending task.
+With the optional native hook, a `Stop` event for an armed repository attempts
+completion only after a clean, different commit. It does not infer task
+completion from wording, read the conversation, or request another turn.
+One SQLite transaction consumes the task and creates a deterministic lesson.
+The lesson records Git facts and exercises, explicitly marking root cause,
+impact, trade-offs and test outcomes unknown unless separately documented.
+
+To enable, merge the `Stop` group from `hooks.example.json` into the existing
+Codex hooks configuration after replacing the path and reviewing trust (do not
+replace existing security hooks or bypass trust):
+
+```json
+{"hooks":{"Stop":[{"hooks":[{"type":"command","command":"python \"ABSOLUTE_PATH_TO/engineering_knowledge_completion.py\" stop","timeout":30}]}]}}
+```
+
+The default installer never edits or trusts these hooks. Use
+`python scripts/engineering_knowledge_completion.py complete` to finish
+explicitly, including staged or tracked unstaged changes. Untracked files,
+conflicts and gitlinks must be resolved first. Use `show LESSON_ID` in a
+private terminal; it can include private filenames, not source bodies.
 
 Candidate prompts do not include answers. Keep assessor code and lesson
 solution artifacts out of the candidate context; the local source is not
@@ -102,6 +127,73 @@ The publishing operator must verify that the actual remote and ref match the
 declared destination. Repositories with gitlinks are blocked. EKT does not
 verify what occurred during supervision or who controlled a private key.
 The existing publication authorization still applies.
+
+### Optional local Git enforcement
+
+The independent publishing operator owns the checkout, trusted signer
+file, wrapper and signing key custody. The key, SSH agent socket, signing
+service and remote publisher token must not be available to Codex, including
+through inherited environment, accessible files or shared accounts. Configure
+the shipped `scripts/ekt-pre-push.sh` hook only on that independent account;
+do not install it over an existing hook. Chain the existing checks and preserve
+their stdin. The operator must set its `EKT_*` environment in a trusted launcher
+and use the reviewed verifier outside the candidate checkout. An agent running
+the same command with its own config does not gain any remote permission.
+
+Pass Git's pre-push stdin unchanged to:
+
+```sh
+python /trusted/engineering_knowledge.py --project . --home /private/profile pre-push LESSON_ID --trusted-signers /trusted/allowed-signers --replay-directory /trusted/replay-ledger --destination 'https://github.com/OWNER/REPO.git#refs/heads/main' --remote-url "$2"
+```
+
+The signed publication statement also requires `remote_before` (the remote
+OID from Git's pre-push row, all zeros for a new ref) and a unique, random
+32-byte `approval_nonce` encoded as 64 lowercase hex characters. The hook
+checks one update for the clean assessed HEAD, exact transport URL (including
+any `.git` suffix), exact ref and expected previous remote tip. It consumes
+the nonce before Git attempts transport; a failed push requires fresh approval.
+Use ordinary non-force updates and protect the replay ledger against removal.
+The verifier never owns or accesses a signing key.
+
+Disable Git HTTPS redirects **before Git starts**, because Git can make an
+initial HTTP request before the hook. Use the following trusted launcher
+configuration with the exact signed URL. Remove URL-specific conflicting
+settings, and do not allow caller-controlled credential or TLS configuration.
+
+```sh
+git -c "http.${APPROVED_URL}.followRedirects=false" -c "http.${APPROVED_URL}.sslVerify=true" push "$APPROVED_URL" "HEAD:$APPROVED_REF"
+```
+
+The hook also checks effective URL-matched Git configuration and refuses
+redirects or disabled TLS verification. Use a single persistent replay ledger
+for the independent publishing identity. The launcher, trust file, ledger,
+verifier and credentials must be owned by that identity, not the agent.
+See [Git HTTPS configuration](https://git-scm.com/docs/git-config#Documentation/git-config.txt-httpfollowRedirects).
+
+### Optional remote enforcement
+
+For repositories you control, configure a ruleset on the exact protected
+branches and tags: require PRs and non-bypassable review/status checks, block
+force updates and deletions, and grant the separate publication identity the
+minimum required permissions. If the remote requires EKT, require a check
+owned by an independently installed GitHub App that validates the signed
+base/ref and exact candidate SHA from trusted configuration; do not run the
+verifier or load signing credentials from the candidate branch. Send only a
+minimal approval receipt, never the database, transcripts or drafts.
+This is a deployment recipe, not a provisioned service. Owner bypass policies,
+other remotes, arbitrary shell/connector endpoints, and external upstream
+merge paths remain outside local control.
+
+### Private progress recovery
+
+`engineering_knowledge.py backup` creates a new consistent SQLite backup
+in the private learning directory. Stop all EKT readers/writers before
+recovering; keep the damaged file separately, check the backup using
+`PRAGMA quick_check`, and restore it to `progress.sqlite3`. Do not use a
+bare file copy as a live backup. The backup command does not migrate. Before
+the first write transaction migrates v1 to v2, it saves a checked v1 snapshot
+for rollback; unknown versions fail. Historical display levels are not publication
+evidence: pre-push re-verifies both signed records and the current Git state.
 This is a named local gate, not server-side PR protection. It does not
 intercept arbitrary Git/HTTP/connector paths. A repository owner can add the
 empty tracked marker `.agent/EKT_PUBLICATION_REQUIRED`. With the updated

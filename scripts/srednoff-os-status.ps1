@@ -80,7 +80,7 @@ $Version = Get-SrednoffVersion -Path $VersionFile
 $Checks = [ordered]@{
     GlobalAgents = (Test-Path -LiteralPath $GlobalAgents -PathType Leaf)
     GlobalNamed = (Test-TextContains -Path $GlobalAgents -Pattern "Srednoff OS")
-    VersionManifest = ($Version -in @("v2.2.0", "v2.1.2"))
+    VersionManifest = ($Version -in @("v2.3.0-rc.1", "v2.2.0", "v2.1.2"))
     Hooks = (Test-Path -LiteralPath $HooksJson -PathType Leaf)
     Doctor = (Test-Path -LiteralPath $Doctor -PathType Leaf)
     Template = (Test-Path -LiteralPath $TemplateRoot -PathType Container)
@@ -114,4 +114,4 @@ if ($Json) {
 
 $ProjectState = if ($Checks.ProjectAgents -and $Checks.ProjectKernel) { "project=OK" } else { "project=SYNC_NEEDED" }
 $FailedText = if ($Failed.Count -gt 0) { " | failed=" + ($Failed -join ",") } else { "" }
-Write-Output "Srednoff OS $Version loaded: $Status | $ProjectState | skills=$SkillIndexCount | kernel=$KernelCount | selector=$($Checks.Selector)$FailedText"
+Write-Output "Srednoff.Agency Codex Engineering Pack (Srednoff OS) $Version loaded: $Status | $ProjectState | skills=$SkillIndexCount | kernel=$KernelCount | selector=$($Checks.Selector)$FailedText"

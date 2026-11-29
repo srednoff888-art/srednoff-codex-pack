@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>Better agents. Better engineers.</strong><br>
-  Principal Engineering &amp; Human Knowledge Transfer Edition (development preview).
+  Principal Engineering &amp; Human Knowledge Transfer Edition (v2.3.0 release candidate).
 </p>
 
 <p align="center">
@@ -47,7 +47,7 @@
 
 ## Executive Summary
 
-An independent engineering toolkit for Codex, formerly Srednoff OS. It is not affiliated with OpenAI. The latest stable release is still v2.2.0; the next release candidate adds [Engineering Knowledge Transfer](docs/engineering-knowledge.md) and keeps the current release URLs and install paths.
+An independent engineering toolkit for Codex, formerly Srednoff OS. It is not affiliated with OpenAI. The latest published stable release is still v2.2.0. The local v2.3.0 candidate adds [Engineering Knowledge Transfer](docs/engineering-knowledge.md) and keeps current release URLs and install paths.
 
 Srednoff OS gives AI coding agents in Codex a repeatable engineering workflow. It starts with a compact entrypoint, routes by language and risk, and provisions a bounded native Agent Skills profile. The full registry stays script-side: **416 indexed skill implementations** are distinct from **4,500 capability records** used for scoring. Neither is a count of skills loaded for a task.
 

@@ -2,7 +2,62 @@
 
 Brand target: **Srednoff.Agency Codex Engineering Pack**. Edition: Principal
 Engineering & Human Knowledge Transfer. The stable runtime version stays
-`v2.2.0` until release criteria are met. No remote changes are in scope.
+`v2.2.0` until release criteria are met. The local package identifies as
+`v2.3.0-rc.1`. No remote changes are in scope.
+
+## Release candidate continuation
+
+- Opt-in Git completion capture and an explicit `begin` / `complete` fallback:
+  `scripts/engineering_knowledge_completion.py`, `hooks.example.json`.
+- SQLite v2 migration with a v1 snapshot, generated receipts, private backup,
+  and exclusive replay receipts: `scripts/engineering_knowledge.py`.
+- Independent publisher's exact-ref Git pre-push wrapper:
+  `scripts/ekt-pre-push.sh`. Remote ruleset setup is a deployment recipe.
+- Regression coverage: `tests/test_engineering_knowledge.py`; setup,
+  custody and unavoidable bypasses: `docs/engineering-knowledge.md`.
+
+### Upgrade and rollback
+
+Use a reviewed local RC checkout and an exact v2.2.0 public checkout. Set
+`$Previous` and `$Candidate` to those paths and `$InstallHome` to the target
+Codex home. Stop Codex and take a private backup of the home first:
+
+```powershell
+python "$Candidate/scripts/update_installed_library.py" --package "$Candidate" --previous-package "$Previous" --home "$InstallHome"
+python "$Candidate/scripts/update_installed_library.py" --package "$Candidate" --previous-package "$Previous" --home "$InstallHome" --apply
+python "$Candidate/scripts/update_installed_library.py" --package "$Previous" --previous-package "$Candidate" --home "$InstallHome"
+python "$Candidate/scripts/update_installed_library.py" --package "$Previous" --previous-package "$Candidate" --home "$InstallHome" --apply
+```
+
+The last two commands are rollback, not part of normal upgrade. Review both
+dry-runs first. The updater preserves custom files and does not remove
+RC-only files. Remove only the opt-in Stop configuration when rolling back.
+For an older EKT development checkout, restore its private v1 snapshot
+offline if its reader cannot use v2. v2.2.0 itself shipped without EKT.
+
+### RC evidence before hosted CI
+
+| Check | Result |
+|---|---|
+| Local Codex CLI `0.171.0-alpha.13.2`: generated app-server schema; isolated `hooks/list` | Exit 0. Runtime exposed Stop and discovered the actual command handler without errors; trust remained ungranted. A live model turn invoking Stop was NOT_RUN. Synthetic Stop behavior and explicit completion are covered by tests. [Codex hook contract](https://learn.chatgpt.com/docs/hooks). |
+| Exact published v2.2.0 archive to isolated RC upgrade | Exit 0. Fresh installer copied the four checked helper/hook scripts byte-for-byte and registered no hooks; upgrade changed 57 files and preserved one customization conflict; reverse update restored v2.2.0 with 47 changes. All 5 personal/config/hook/skill/private-state fixtures were byte-identical. |
+| `python -m unittest discover -s tests -p test_engineering_knowledge.py -k prepush -v` | Exit 0; 2 tests passed. Signed fixture, exact HTTPS endpoint/refs/old OID, replay rejection, URL-specific redirect settings and TLS enforcement; no real publication or human attestation. |
+| Final `python -m unittest discover -s tests -v` and `python -m unittest discover -s benchmarks -p "test_*.py" -v` | Exit 0 each; application 90 passed / 1 platform skip; harness 25 passed / 2 environment skips. |
+| Skill index, audit, maintenance inventory, upstream lock, failure memory, kernel/source/donor/docs validators, fast skill validation | Exit 0 each. 416 skills, 4,500 script-only records, 31 pinned upstream mappings; no memory promotion. |
+| `python scripts/validate_engineering_examples.py` | Exit 0, PARTIAL: Python, Node, TypeScript runtime passed. TypeScript compiler, Go, Rust, C++ and Kotlin checks blocked by local toolchain availability. |
+| `scripts/srednoff-os-status.ps1 -ProjectPath .` and `scripts/srednoff-os-doctor.ps1 -ProjectPath . -RunEvals -Json` | Exit 0. RC status OK; Doctor 49 OK, 1 WARN (historical project entrypoints), 0 FAIL. Selector 61/61, security fixtures 18/18, quality modes 5/5 plus GOD MODE. |
+| `scripts/srednoff-os-mode-router.ps1 -Brief ... -Json` | Exit 0. GOD MODE deep/32, TURBO turbo/48, GOD MODE + TURBO turbo/48. |
+| PowerShell AST, PSScriptAnalyzer, Git Bash syntax, hook JSON and banner XML | Exit 0; four shell files parsed. ShellCheck NOT_RUN locally (not installed). |
+| Independent static review | Applied shipped hook examples, external publisher custody, exact URL matching, one-use receipts, v1 backup before migration and before-Git redirect policy. Narrow redirect re-review found no remaining P1 under the documented independent-publisher boundary. |
+| Hosted Windows/Ubuntu CI and mandatory remote review status | NOT_RUN; no publication, tag, push or rename performed. |
+
+Disposition: **locally validated release candidate**, not a published stable
+release. A real trusted Stop invocation, hosted CI and the optional remote
+enforcement deployment remain separate checks. Local enforcement is binding
+only on the independent publisher's supported workflow; a user who controls
+that environment can change or bypass the local policy. Recorded historical
+competency levels are not re-attested by a dashboard read, and fixture
+signatures do not demonstrate actual human proficiency.
 
 ## ExecPlan
 
@@ -12,8 +67,9 @@ Engineering & Human Knowledge Transfer. The stable runtime version stays
   bounded EKT routing.
 - [x] Verify contribution identities and add a scoped curriculum and public
   branding preview.
-- [ ] Close integration, adversarial review and supported platform evidence.
-- [ ] Prepare v2.3.0 only after the full release criteria pass.
+- [x] Prepare local v2.3.0-rc.1, review its trust boundaries and verify the
+  isolated Windows install, upgrade and rollback.
+- [ ] Run hosted CI and decide whether to publish v2.3.0 after authorization.
 
 ## Local changes
 
@@ -35,7 +91,7 @@ Engineering & Human Knowledge Transfer. The stable runtime version stays
   this report: preview branding and
   explicit separation from the historical stable release.
 
-## Remaining work
+## Original checkpoint limitations
 
 The local gate does not intercept raw publication through all tools. An
 independent, protected signer trust policy and repository/operator enforcement
@@ -46,7 +102,9 @@ automatic model grading or verified spoken evaluation. The initial curriculum
 uses checked public PR metadata and selected changed code/tests. It is not a
 comprehensive live replay of upstreams, history or maintainer comments.
 No new runtime model switching, skill aliases, or default exported human
-handoff fields were added.
+handoff fields were added. The release candidate changes above supersede
+the original explicit-only completion path and add exact local Git pre-push
+verification. Independently operated remote enforcement remains optional.
 
 ## Capability disposition
 

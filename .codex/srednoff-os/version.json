@@ -1,11 +1,12 @@
 {
   "name": "Srednoff OS",
-  "version": "v2.2.0",
-  "edition": "Principal Engineering Edition",
-  "maintenance_release": "v2.2.0",
+  "version": "v2.3.0-rc.1",
+  "edition": "Principal Engineering & Human Knowledge Transfer Edition",
+  "maintenance_release": "v2.3.0-rc.1",
   "maintained_at": "2026-11-28",
   "installable_skills": 416,
-  "released_at": "2026-11-28",
+  "released_at": null,
+  "previous_stable_released_at": "2026-11-28",
   "baseline": {
     "kernel_records": 4500,
     "skill_records": 3300,

@@ -2,7 +2,7 @@
 
 **Better agents. Better engineers.**
 
-Principal Engineering & Human Knowledge Transfer Edition в разработке.
+Principal Engineering & Human Knowledge Transfer Edition, кандидат v2.3.0.
 Независимый инструментарий для Codex, ранее Srednoff OS; не связан с OpenAI.
 Стабильная версия остаётся v2.2.0. [Передача инженерных знаний](docs/engineering-knowledge.md).
 
