@@ -51,7 +51,7 @@ function Write-Ledger {
     New-Item -ItemType Directory -Force -Path $LogDir | Out-Null
     $Entry = [ordered]@{
         ts = (Get-Date).ToUniversalTime().ToString("o")
-        version = "v2.3.0-rc.1"
+        version = "v2.3.0"
         event = $Event
         cwd = $Cwd
         decision = $Decision
@@ -211,14 +211,14 @@ $DangerFindings = if ($Mode -eq "PreToolUse") { Find-DangerousToolSignals -Text 
 $ApprovalFindings = if ($Mode -eq "PreToolUse") { Find-ApprovalRequiredSignals -Text $ScanText } else { @() }
 
 if ($SecretFindings.Count -gt 0) {
-    $Reason = "Srednoff.Agency Codex Engineering Pack (Srednoff OS) v2.3.0-rc.1 blocked a likely secret in $Mode input: " + ($SecretFindings -join ", ")
+    $Reason = "Srednoff.Agency Codex Engineering Pack (Srednoff OS) v2.3.0 blocked a likely secret in $Mode input: " + ($SecretFindings -join ", ")
     Write-Ledger -Event $Mode -Cwd $Cwd -Decision "block" -Findings $SecretFindings -Reason "secret"
     Write-Block -Reason $Reason
     exit 0
 }
 
 if ($DangerFindings.Count -gt 0) {
-    $Reason = "Srednoff.Agency Codex Engineering Pack (Srednoff OS) v2.3.0-rc.1 blocked a high-risk tool action: " + ($DangerFindings -join ", ")
+    $Reason = "Srednoff.Agency Codex Engineering Pack (Srednoff OS) v2.3.0 blocked a high-risk tool action: " + ($DangerFindings -join ", ")
     Write-Ledger -Event $Mode -Cwd $Cwd -Decision "block" -Findings $DangerFindings -Reason "deny"
     Write-Block -Reason $Reason
     exit 0
@@ -236,7 +236,7 @@ if ($EktPublication -and (Test-EktPublicationPolicy -Cwd $Cwd)) {
 }
 
 if ($ApprovalFindings.Count -gt 0) {
-    $Reason = "Srednoff.Agency Codex Engineering Pack (Srednoff OS) v2.3.0-rc.1 requires explicit user confirmation before this externally visible or bypass-prone action: " + ($ApprovalFindings -join ", ")
+    $Reason = "Srednoff.Agency Codex Engineering Pack (Srednoff OS) v2.3.0 requires explicit user confirmation before this externally visible or bypass-prone action: " + ($ApprovalFindings -join ", ")
     Write-Ledger -Event $Mode -Cwd $Cwd -Decision "ask" -Findings $ApprovalFindings -Reason "ask"
     Write-Ask -Reason $Reason
     exit 0
@@ -247,7 +247,7 @@ if ($Mode -eq "SessionStart") {
     try {
         $Status = & $StatusScript -ProjectPath $Cwd
     } catch {
-        $Status = "Srednoff.Agency Codex Engineering Pack (Srednoff OS) v2.3.0-rc.1 loaded: WARN | status script failed: $($_.Exception.Message)"
+        $Status = "Srednoff.Agency Codex Engineering Pack (Srednoff OS) v2.3.0 loaded: WARN | status script failed: $($_.Exception.Message)"
     }
     Write-Ledger -Event $Mode -Cwd $Cwd -Decision "allow" -Findings @() -Reason "session_start"
     Write-HookContext -Event "SessionStart" -Context "$Status. Use the Srednoff OS selector before substantial work; keep the 4500-record kernel script-only."
@@ -257,5 +257,5 @@ if ($Mode -eq "SessionStart") {
 Write-Ledger -Event $Mode -Cwd $Cwd -Decision "allow" -Findings @() -Reason "clean"
 
 if ($Mode -eq "PreToolUse") {
-    Write-HookContext -Event "PreToolUse" -Context "Srednoff.Agency Codex Engineering Pack (Srednoff OS) v2.3.0-rc.1 preflight passed: no high-confidence secrets or blocked destructive patterns detected."
+    Write-HookContext -Event "PreToolUse" -Context "Srednoff.Agency Codex Engineering Pack (Srednoff OS) v2.3.0 preflight passed: no high-confidence secrets or blocked destructive patterns detected."
 }

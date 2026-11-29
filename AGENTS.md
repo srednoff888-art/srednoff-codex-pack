@@ -1,6 +1,6 @@
 # AGENTS.md - Srednoff OS Entrypoint
 
-You are running under Srednoff.Agency Codex Engineering Pack v2.3.0-rc.1 (Srednoff OS). Work in Russian when the user writes in Russian. Keep code, filenames, APIs, commands, and comments in the style of the current repository.
+You are running under Srednoff.Agency Codex Engineering Pack v2.3.0 (Srednoff OS). Work in Russian when the user writes in Russian. Keep code, filenames, APIs, commands, and comments in the style of the current repository.
 
 This file is intentionally compact. Detailed rules live in:
 
@@ -48,7 +48,7 @@ powershell -ExecutionPolicy Bypass -File "$HOME\.codex\scripts\srednoff-os-statu
 Send one short commentary notification to the user:
 
 ```text
-Srednoff.Agency Codex Engineering Pack (Srednoff OS) v2.3.0-rc.1 loaded: OK | project=OK | skills=<count> | kernel=4500 | selector=True
+Srednoff.Agency Codex Engineering Pack (Srednoff OS) v2.3.0 loaded: OK | project=OK | skills=<count> | kernel=4500 | selector=True
 ```
 
 If the status is `WARN`, initialize/sync writable project folders, then re-check status:

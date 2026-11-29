@@ -93,7 +93,7 @@ foreach ($Source in $Sources) {
 $IssueItems = @($Issues.ToArray())
 $Result = [ordered]@{
     name = "Srednoff OS source registry validator"
-    version = "v2.3.0-rc.1"
+    version = "v2.3.0"
     registry = $RegistryPath
     sources = $Sources.Count
     issues = $IssueItems.Count

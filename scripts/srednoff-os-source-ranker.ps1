@@ -216,7 +216,7 @@ $Ranked = @($Ranked | Sort-Object score -Descending | Select-Object -First $Max)
 
 $Result = [ordered]@{
     name = "Srednoff OS source ranker"
-    version = "v2.3.0-rc.1"
+    version = "v2.3.0"
     project = Resolve-PathOrLiteral -Path $ProjectPath
     mode = $Mode.mode
     domains = @($DomainList)

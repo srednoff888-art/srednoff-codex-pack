@@ -1,9 +1,24 @@
-# Engineering Knowledge Transfer: Development Checkpoint
+# Engineering Knowledge Transfer: v2.3.0 Release Record
 
-Brand target: **Srednoff.Agency Codex Engineering Pack**. Edition: Principal
-Engineering & Human Knowledge Transfer. The stable runtime version stays
-`v2.2.0` until release criteria are met. The local package identifies as
-`v2.3.0-rc.1`. No remote changes are in scope.
+**Srednoff.Agency Codex Engineering Pack**, Principal Engineering & Human
+Knowledge Transfer. Finalization starts from locally validated
+`77be324ae361c19e6ef06df34bac4b7cf5206a86`. The release branch is versioned
+`v2.3.0`; publication is a separate gate. The RC evidence below is
+historical and not a substitute for CI on the release revision.
+
+## Stable-line acceptance
+
+An isolated Codex CLI turn completed against a loopback Responses fixture
+with no API key, no external model call and a reviewed one-shot hook trust
+scope. The actual Stop handler persisted exactly one evidence-linked lesson.
+The exercise issued without its answer; a deterministic fixture answer did
+not increase the L0 proficiency level. Explicit completion captured a
+tracked dirty change, and a second call returned IDLE. No real human
+assessment or persistent hook trust was created by this test.
+
+See the [release workflow](https://github.com/srednoff888-art/srednoff-codex-pack/actions/workflows/ci.yml)
+for platform evidence tied to the release commit. Historical run counts
+below must not be substituted for that commit's checks.
 
 ## Release candidate continuation
 
@@ -165,8 +180,8 @@ GitHub description draft: **Independent Codex engineering toolkit for
 evidence-first development and human engineering practice. Better agents.
 Better engineers.**
 
-Future commands, **not executed**, after explicit owner approval and verified
-slug availability:
+Repository migration commands, to run only by an authorized owner after
+verifying slug availability:
 
 ```powershell
 gh api -X PATCH repos/srednoff888-art/srednoff-os -f name=srednoff-codex-pack

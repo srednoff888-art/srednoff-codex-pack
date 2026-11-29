@@ -1,11 +1,11 @@
 # Changelog
 
-## v2.3.0-rc.1 (local candidate, unpublished)
+## v2.3.0
 
 - Preview private evidence-linked lessons, deterministic practice and spaced
   review, plus a signed local Human Knowledge Gate.
-- Prepare Codex Engineering Pack branding. Existing release links and stable
-  installation contracts remain unchanged. v2.3.0 is not released.
+- Adopt Codex Engineering Pack branding and the `srednoff-codex-pack` slug.
+  Preserve Git history, command names and installed paths.
 - Add opt-in Git completion capture with a Codex Stop adapter, explicit
   completion fallback, SQLite migration and backups, and scoped pre-push checks.
 

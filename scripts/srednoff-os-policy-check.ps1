@@ -75,7 +75,7 @@ foreach ($File in $PolicyFiles) {
 
 $Result = [ordered]@{
     name = "Srednoff OS policy check"
-    version = "v2.3.0-rc.1"
+    version = "v2.3.0"
     root = $Root
     matched = @($Matches).Count
     policies = @($Matches)

@@ -1,8 +1,21 @@
 # Srednoff OS Public Release Note
 
-The local **Srednoff.Agency Codex Engineering Pack v2.3.0-rc.1** does not
-replace the stable release below. See [EKT](docs/engineering-knowledge.md)
-and the [verification report](ENGINEERING_KNOWLEDGE_TRANSFER_REPORT.md).
+## v2.3.0: Principal Engineering & Human Knowledge Transfer
+
+**Srednoff.Agency Codex Engineering Pack.** Better agents. Better engineers.
+The existing repository uses the new `srednoff-codex-pack` slug; internal
+commands and managed installation paths remain compatible.
+
+- EKT captures an opt-in private lesson after a clean engineering commit,
+  or uses explicit completion on hosts without a trusted Stop hook.
+- Human Competency Memory keeps practice and signed historical levels in
+  SQLite, with separate backup and recovery. It is not a proficiency guarantee.
+- Independent publishers can enforce a signed, one-use Git transition
+  without giving the agent a signing key or remote credentials.
+
+See [EKT usage and trust boundaries](docs/engineering-knowledge.md) and the
+[verification, upgrade, and rollback report](ENGINEERING_KNOWLEDGE_TRANSFER_REPORT.md).
+The prior v2.2.0 release evidence follows.
 
 ## v2.2.0: Principal Engineering Edition
 
@@ -38,7 +51,7 @@ existing UI, 3D, web, mobile and marketing workflows.
 | Selector and security | 61/61 selector evals; 18/18 security fixtures |
 | Local Doctor | 49 OK, 0 FAIL; 1 WARN for unsynchronized historical projects |
 | Upstream records | 31 pinned components; lock validation is not legal clearance |
-| Hosted CI | [Windows and Ubuntu, exact revision](https://github.com/srednoff888-art/srednoff-os/actions/workflows/ci.yml) |
+| Hosted CI | [Windows and Ubuntu workflow](https://github.com/srednoff888-art/srednoff-codex-pack/actions/workflows/ci.yml) |
 | Engineering examples | Node.js, Python asyncio, TypeScript runtime, Go and Go seed tests, Rust and C++ on hosted runners; standalone TypeScript compilation and Kotlin checks blocked on the hosted images |
 
 Technical examples cover individual invariants, not every supported

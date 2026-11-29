@@ -1,6 +1,6 @@
 # Engineering Knowledge Transfer
 
-EKT is part of the local v2.3.0 release candidate. It separates engineering evidence,
+EKT is part of v2.3.0. It separates engineering evidence,
 instruction, practice results and a human's authorization to publish.
 It neither calls a model nor switches providers.
 Use Russian explanations for Russian-speaking learners, retaining the original

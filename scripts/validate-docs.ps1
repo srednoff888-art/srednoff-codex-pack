@@ -70,7 +70,7 @@ if (Test-Path -LiteralPath $IndexPath -PathType Leaf) {
 $IssueItems = @($Issues.ToArray())
 $Result = [ordered]@{
     name = "Srednoff OS docs validator"
-    version = "v2.3.0-rc.1"
+    version = "v2.3.0"
     docs_root = $DocsRoot
     docs = $RequiredDocs.Count
     issues = $IssueItems.Count

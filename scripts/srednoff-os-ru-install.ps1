@@ -34,7 +34,7 @@ foreach ($CatalogFile in @("skills.json", "mcp.json", "cli.json")) {
 
 $Result = [ordered]@{
     name = "Srednoff OS RU install wrapper"
-    version = "v2.3.0-rc.1"
+    version = "v2.3.0"
     project = $Root
     mode = "blocked-without-confirmation"
     executed = $false
