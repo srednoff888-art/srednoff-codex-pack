@@ -61,6 +61,19 @@ class BootstrapTests(unittest.TestCase):
         self.ps(REPO / "scripts/install-codex-md-os.ps1")
         self.assertTrue(instructions.read_text(encoding="utf-8-sig").startswith("Personal instructions stay."))
         self.assert_compact(self.home / "skills", self.home / "skill-index.json")
+        status_script = self.home / "scripts/srednoff-os-status.ps1"
+        def status():
+            return json.loads(self.ps(status_script, "-ProjectPath", REPO, "-Json").stdout)
+        result = status()
+        self.assertEqual((result["package_status"], result["status"], result["hook_configuration"]),
+                         ("OK", "WARN", "NOT_CONFIGURED"))
+        hooks = self.home / "hooks.json"
+        hooks.write_text('{"hooks":{}}', encoding="utf-8")
+        self.assertEqual(status()["hook_configuration"], "INCOMPLETE_CONFIG")
+        hooks.write_text((REPO / "hooks.example.json").read_text(encoding="utf-8"), encoding="utf-8")
+        result = status()
+        self.assertEqual(result["hook_configuration"], "CONFIGURED")
+        self.assertEqual(result["hook_trust"], "NOT_VERIFIED")
         before = hashlib.sha256(instructions.read_bytes()).hexdigest()
         self.ps(REPO / "scripts/install-codex-md-os.ps1", success=False)
         self.assertEqual(before, hashlib.sha256(instructions.read_bytes()).hexdigest())

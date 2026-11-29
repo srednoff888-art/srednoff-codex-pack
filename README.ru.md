@@ -1,7 +1,13 @@
-# Srednoff OS для Codex: Principal Engineering Edition
+# Srednoff.Agency &#8212; Codex Engineering Pack
 
-[![Релиз](https://img.shields.io/github/v/release/srednoff888-art/srednoff-os)](https://github.com/srednoff888-art/srednoff-os/releases)
-[![CI](https://img.shields.io/github/actions/workflow/status/srednoff888-art/srednoff-os/ci.yml?branch=main)](https://github.com/srednoff888-art/srednoff-os/actions/workflows/ci.yml)
+**Better agents. Better engineers.**
+
+Principal Engineering & Human Knowledge Transfer Edition, v2.3.0.
+Независимый инструментарий для Codex, ранее Srednoff OS; не связан с OpenAI.
+[Передача инженерных знаний](docs/engineering-knowledge.md): приватные уроки по Git, практика технического английского и отдельная подтверждаемая оценка.
+
+[![Релиз](https://img.shields.io/github/v/release/srednoff888-art/srednoff-codex-pack)](https://github.com/srednoff888-art/srednoff-codex-pack/releases)
+[![CI](https://img.shields.io/github/actions/workflow/status/srednoff888-art/srednoff-codex-pack/ci.yml?branch=main)](https://github.com/srednoff888-art/srednoff-codex-pack/actions/workflows/ci.yml)
 [![MIT](https://img.shields.io/badge/license-MIT-111827)](LICENSE)
 [English README](README.md)
 
@@ -15,9 +21,9 @@ SEO, PPC и российские интеграции.
 ## Быстрый старт
 
 ```powershell
-git clone https://github.com/srednoff888-art/srednoff-os.git
-cd srednoff-os
-git checkout v2.2.0
+git clone https://github.com/srednoff888-art/srednoff-codex-pack.git
+cd srednoff-codex-pack
+git checkout v2.3.0
 powershell -ExecutionPolicy Bypass -File .\scripts\install-codex-md-os.ps1
 ```
 
@@ -25,6 +31,11 @@ powershell -ExecutionPolicy Bypass -File .\scripts\install-codex-md-os.ps1
 установлена, используйте [трёхстороннее обновление](RELEASE.md#upgrade),
 а не установщик для чистого профиля. Оно сохраняет пользовательские правки и
 показывает конфликты. [Инициализация проекта и статус](README.md#quick-start).
+
+В чистом профиле `package=OK` может сочетаться с `hooks=NOT_CONFIGURED`.
+Установщик не активирует хуки: добавьте нужные группы из
+[примера](hooks.example.json), проверьте абсолютные пути и отдельно
+подтвердите доверие в Codex. Для EKT Stop требуется отдельное включение.
 
 ## GOD MODE
 
@@ -47,6 +58,22 @@ python scripts/skill_catalog.py profile --project . --brief "GOD MODE: Go, ут�
 | GOD MODE | Явный префикс: критический инженерный маршрут, `deep` до 32. Вместе с `TURBO`: до 48 с сохранением инженерных требований |
 
 ## Как работает маршрутизация
+
+### Режимы обучения
+
+| Команда | Когда использовать |
+|---|---|
+| `EKT QUICK` | Коротко разобрать инвариант, изменение и один проверочный вопрос |
+| `EKT STANDARD` | Разобрать задачу, тест и ограничения за один подход |
+| `EKT DEEP` | Сравнить архитектурные решения и проверить конкурирующие причины |
+| `EKT INTERVIEW` | Защитить реальные изменения и объяснить компромиссы на английском |
+| `EKT BLIND DEBUG` | Самостоятельно разобрать задачу без показа решения |
+| `EKT REVIEW` | Посмотреть упражнения, которые пора повторить |
+| `EKT STATUS` | Посмотреть локальный прогресс и очередь оценок |
+
+Начните инженерную задачу с `GOD MODE:`, если нужна строгая постановка
+инвариантов и доказательств. Добавьте `TURBO` явно, если нужна максимальная
+глубина проверки. Ни один режим не даёт права публикации.
 
 ```mermaid
 flowchart TB

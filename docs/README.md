@@ -17,6 +17,7 @@ This directory is the public documentation layer for Srednoff OS v2.2.0.
 | [Benchmark v2 plan](benchmark-v2-plan.md) | Measurement integrity, arm definitions, selector ROI, and public-claim gates |
 | [Principal Engineering](principal-engineering.md) | GOD MODE, regression gates, Git evidence, memory, and handoff V2 |
 | [Release and upgrade](../RELEASE.md) | Verified release checks, installation, and known limits |
+| [Engineering Knowledge Transfer](engineering-knowledge.md) | Private lessons, exercises, review and the local approval gate |
 | [Growth, Web, and Mini Apps pack](growth-web-miniapps-skill-pack.md) | 54 selector-first skills for paid media, SEO, websites, Telegram, and Mini Apps |
 
 ## Documentation Principles

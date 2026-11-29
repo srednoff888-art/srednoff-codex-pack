@@ -352,8 +352,11 @@ def route_task(project: Path, brief: str) -> dict:
             raise ValueError("GOD MODE was not activated by the router")
     except (OSError, subprocess.SubprocessError, KeyError, TypeError, ValueError) as exc:
         raise ValueError("task routing failed; no balanced fallback") from exc
-    return {k: route[k] for k in ("mode", "god_mode", "turbo", "budget", "max_capabilities",
+    result = {k: route[k] for k in ("mode", "god_mode", "turbo", "budget", "max_capabilities",
                                    "skill_packs", "validation_gates")}
+    if route.get("ekt_mode"):
+        result["ekt_mode"] = route["ekt_mode"]
+    return result
 
 
 def main() -> int:
@@ -381,7 +384,9 @@ def main() -> int:
             project = args.project.resolve()
             if not project.is_dir():
                 raise ValueError("project directory does not exist")
-            route = route_task(project, args.brief) if args.route or GOD_COMMAND.match(args.brief.strip()) else None
+            ekt = re.search(r"^[ \t]*EKT[ \t]+(?:QUICK|STANDARD|DEEP|INTERVIEW|BLIND[ \t]+DEBUG|REVIEW|STATUS)(?=[: \t]*$|[ \t]*:)",
+                            args.brief, re.IGNORECASE | re.MULTILINE)
+            route = route_task(project, args.brief) if args.route or GOD_COMMAND.match(args.brief.strip()) or ekt else None
             maximum = args.max_skills if args.max_skills is not None else (route["max_capabilities"] if route else 12)
             if route:
                 maximum = min(maximum, route["max_capabilities"])

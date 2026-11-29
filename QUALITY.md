@@ -2,6 +2,9 @@
 
 This file documents what is currently verified and what is intentionally not promised.
 
+The local EKT preview reports new evidence separately in the
+[EKT report](ENGINEERING_KNOWLEDGE_TRANSFER_REPORT.md).
+
 For v2.2.0 see the [Principal Engineering release evidence](RELEASE.md#verified-quality).
 The snapshots below describe earlier versions.
 

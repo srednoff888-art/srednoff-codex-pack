@@ -8,7 +8,7 @@
             "type": "command",
             "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"$HOME\\.codex\\scripts\\srednoff-os-hook.ps1\" -Mode SessionStart",
             "timeout": 30,
-            "statusMessage": "Srednoff OS v2.1.2 status check"
+            "statusMessage": "Codex Engineering Pack status check"
           }
         ]
       }
@@ -20,7 +20,7 @@
             "type": "command",
             "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"$HOME\\.codex\\scripts\\srednoff-os-hook.ps1\" -Mode UserPromptSubmit",
             "timeout": 30,
-            "statusMessage": "Srednoff OS v2.1.2 prompt preflight"
+            "statusMessage": "Codex Engineering Pack prompt preflight"
           }
         ]
       }
@@ -33,7 +33,19 @@
             "type": "command",
             "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"$HOME\\.codex\\scripts\\srednoff-os-hook.ps1\" -Mode PreToolUse",
             "timeout": 30,
-            "statusMessage": "Srednoff OS v2.1.2 tool preflight"
+            "statusMessage": "Codex Engineering Pack tool preflight"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"ABSOLUTE_PATH_TO/engineering_knowledge_completion.py\" stop",
+            "timeout": 30,
+            "statusMessage": "Capture opted-in engineering evidence"
           }
         ]
       }

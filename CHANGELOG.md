@@ -1,5 +1,14 @@
 # Changelog
 
+## v2.3.0
+
+- Preview private evidence-linked lessons, deterministic practice and spaced
+  review, plus a signed local Human Knowledge Gate.
+- Adopt Codex Engineering Pack branding and the `srednoff-codex-pack` slug.
+  Preserve Git history, command names and installed paths.
+- Add opt-in Git completion capture with a Codex Stop adapter, explicit
+  completion fallback, SQLite migration and backups, and scoped pre-push checks.
+
 ## v2.2.0 - Principal Engineering Edition (2026-11-28)
 
 - Connect explicit GOD MODE to the installed native workflow with actual

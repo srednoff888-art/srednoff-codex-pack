@@ -94,3 +94,10 @@ GitHub/Docs:
 Следующие шаги:
 - 
 ```
+# EKT publication gate
+
+If the contribution policy requires human understanding, run the bound
+`engineering_knowledge.py gate` check immediately before the approved
+publication operation. FAIL, BLOCKED, missing policy evidence or a changed
+patch stops the supported workflow. The local check is not server enforcement
+and cannot authorize commands on its own. See `docs/engineering-knowledge.md`.

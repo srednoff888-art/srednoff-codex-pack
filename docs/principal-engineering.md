@@ -1,5 +1,9 @@
 # Principal engineering workflow
 
+For opted-in learning after an engineering task, follow
+[Engineering Knowledge Transfer](engineering-knowledge.md). Keep human
+records separate from Git evidence, failure memory and the V2 handoff.
+
 Start the task brief with `GOD MODE:` to opt in to the existing router's
 critical engineering workflow. A critical task can be recommended for the
 mode without activating it. GOD MODE uses the deep selector budget unless

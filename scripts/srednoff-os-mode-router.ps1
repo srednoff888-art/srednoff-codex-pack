@@ -126,7 +126,7 @@ if ($IsGod) {
 
 $Result = [ordered]@{
     name = "Srednoff OS mode router"
-    version = "v2.2.0"
+    version = "v2.3.0"
     mode = $Mode
     quality_mode = [string]$Quality.quality_mode
     budget = $Budget

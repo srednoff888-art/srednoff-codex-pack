@@ -58,6 +58,22 @@ class CatalogTests(unittest.TestCase):
                 self.assertEqual({item["name"] for item in result[0]["mapped_skills"]}, expected)
 
     @unittest.skipUnless(shutil.which("pwsh") or shutil.which("powershell"), "PowerShell required")
+    def test_capped_ekt_profile_retains_learning_packs_before_language_packs(self):
+        subprocess.run([
+            sys.executable, str(catalog.ROOT / "scripts/skill_catalog.py"), "profile",
+            "--project", str(self.root), "--brief", "EKT DEEP: Go async lifecycle and regression practice",
+            "--max-skills", "6", "--install",
+        ], check=True, capture_output=True, timeout=60)
+        profile = json.loads((self.root / ".agent/skill-profile.json").read_text(encoding="utf-8"))
+        core = ["staff-debugger-agent", "test-driven-development", "principal-code-reviewer-agent"]
+        self.assertEqual(profile["routing"]["ekt_mode"], "deep")
+        self.assertEqual(profile["selected"][:3], core)
+        self.assertLessEqual(len(profile["selected"]), 6)
+        self.assertEqual(profile["omitted_routed_packs"], ["cross-language-test-gate"])
+        for name in core:
+            self.assertTrue((self.root / ".agents/skills" / name / "SKILL.md").is_file())
+
+    @unittest.skipUnless(shutil.which("pwsh") or shutil.which("powershell"), "PowerShell required")
     def test_explicit_god_routes_and_installs_different_workflow(self):
         plain_project = self.root / "plain"
         god_project = self.root / "god"

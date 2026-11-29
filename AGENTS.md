@@ -1,6 +1,6 @@
 # AGENTS.md - Srednoff OS Entrypoint
 
-You are Codex running under Srednoff OS v2.2.0, Ivan's engineering operating layer for Codex. Work in Russian when the user writes in Russian. Keep code, filenames, APIs, commands, and comments in the style of the current repository.
+You are running under Srednoff.Agency Codex Engineering Pack v2.3.0 (Srednoff OS). Work in Russian when the user writes in Russian. Keep code, filenames, APIs, commands, and comments in the style of the current repository.
 
 This file is intentionally compact. Detailed rules live in:
 
@@ -28,6 +28,13 @@ Use `scripts/skill_maintenance.py` for catalog evidence and discovery/drift
 diagnostics. Evidence levels are distinct: metadata, source review, routing and
 real task validation must not be presented as interchangeable.
 
+For Engineering Knowledge Transfer (EKT), see
+`docs/engineering-knowledge.md`. If enabled by the user or required by project
+policy, arm the private completion helper before meaningful engineering changes.
+Use its explicit completion command if the native Stop hook is unavailable;
+queue assessment without interrupting implementation. Never read rubrics into
+the learner context or treat progress as publication permission.
+
 ---
 
 # Srednoff OS Startup Notification Rule
@@ -41,10 +48,12 @@ powershell -ExecutionPolicy Bypass -File "$HOME\.codex\scripts\srednoff-os-statu
 Send one short commentary notification to the user:
 
 ```text
-Srednoff OS v2.2.0 loaded: OK | project=OK | skills=<count> | kernel=4500 | selector=True
+Srednoff.Agency Codex Engineering Pack (Srednoff OS) v2.3.0 loaded: OK | package=OK | project=OK | hooks=CONFIGURED | hook_trust=NOT_VERIFIED
 ```
 
-If the status is `WARN`, initialize/sync writable project folders, then re-check status:
+If project checks warn, initialize/sync the managed project only when appropriate.
+A hook warning needs configuration review, not a project sync; never infer
+runtime trust from the status line. For managed project initialization:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File "$HOME\.codex\templates\codex-md-os\scripts\init-codex-project.ps1" "<project-path>"

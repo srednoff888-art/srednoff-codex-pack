@@ -31,6 +31,9 @@ Personal or organization-specific state belongs in local profiles, not the publi
 - connector credentials and account-scoped configuration;
 - private automation state;
 - local model/provider preferences.
+- EKT lesson drafts, human progress databases, assessment artifacts and
+  authorization signatures. Treat the supervisor trust policy as externally
+  administered; never copy it or private signing keys into the distribution.
 
 Until the formal `profiles/` system exists, personal state should remain under `$HOME\.codex` or another local-only path excluded from git.
 

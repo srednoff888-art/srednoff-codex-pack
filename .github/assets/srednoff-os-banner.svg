@@ -1,6 +1,6 @@
 <svg width="1280" height="420" viewBox="0 0 1280 420" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
-  <title id="title">Srednoff OS banner</title>
-  <desc id="desc">A professional technical banner for Srednoff OS showing Codex workflow routing, quality gates, source provenance, and release evidence.</desc>
+  <title id="title">Srednoff.Agency Codex Engineering Pack</title>
+  <desc id="desc">Better agents. Better engineers. Engineering workflow routing, quality gates, and knowledge transfer.</desc>
   <defs>
     <linearGradient id="surface" x1="0" y1="0" x2="1280" y2="420" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#07111F"/>
@@ -33,10 +33,10 @@
   <path d="M77 326C205 230 320 200 448 233C572 265 617 122 750 120C877 118 913 250 1030 211C1104 186 1139 113 1200 86" stroke="#E2E8F0" stroke-width="1" stroke-linecap="round" opacity="0.16"/>
 
   <g opacity="0.9">
-    <text x="78" y="100" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" font-weight="800" letter-spacing="3" fill="#67E8F9">CODING AGENT OPERATING LAYER</text>
-    <text x="76" y="163" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="68" font-weight="900" fill="#F8FAFC">Srednoff OS</text>
-    <text x="80" y="206" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="23" font-weight="650" fill="#CBD5E1">Quality/cost routing for Codex projects</text>
-    <text x="80" y="245" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="560" fill="#94A3B8">startup checks / source provenance / safety gates / release evidence</text>
+    <text x="78" y="100" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="21" font-weight="800" fill="#67E8F9">SREDNOFF.AGENCY</text>
+    <text x="76" y="163" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="46" font-weight="900" fill="#F8FAFC">Codex Engineering Pack</text>
+    <text x="80" y="206" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="23" font-weight="650" fill="#CBD5E1">Better agents. Better engineers.</text>
+    <text x="80" y="245" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="560" fill="#94A3B8">principal engineering / human knowledge transfer</text>
   </g>
 
   <g>
